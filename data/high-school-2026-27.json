@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-11-28T14:12:24.481Z",
+  "generatedAt": "2026-11-28T17:27:27.344Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1286,7 +1286,7 @@
           "schoolId": "notre-dame-prep-ny",
           "season": 2027,
           "date": "2027-01-31",
-          "opponent": "St Albans Prep (NY)",
+          "opponent": "St Albans Prep (MA)",
           "location": "Notre Dame",
           "venue": "home",
           "timeZone": "America/New_York",
@@ -1321,7 +1321,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-11-28T03:19:39.661Z"
+      "fetchedAt": "2026-11-28T17:27:27.344Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1916,38 +1916,47 @@
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
-      "source": "official",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 14
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -1956,12 +1965,6 @@
       "sourceDate": "2026-11-13",
       "lastCheckedAt": "2026-11-20T20:13:31.889Z",
       "attempts": 11
-    },
-    "notre-dame-prep-ny:neprep-9808148": {
-      "startsAt": "2026-11-14 15:00:00",
-      "sourceDate": "2026-11-14",
-      "lastCheckedAt": "2026-11-20T15:13:26.865Z",
-      "attempts": 12
     },
     "phelps-national:phelps-8519": {
       "startsAt": "2026-11-14 21:00:00",
@@ -2056,8 +2059,8 @@
     "notre-dame-prep-ny:neprep-9534434": {
       "startsAt": "2026-11-21 17:00:00",
       "sourceDate": "2026-11-21",
-      "lastCheckedAt": "2026-11-27T17:29:13.106Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-11-28T17:27:27.344Z",
+      "attempts": 11
     },
     "peddie-varsity:peddie-47021": {
       "startsAt": "2026-11-21 18:45:00",
@@ -2180,7 +2183,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-11-28T03:19:39.661Z",
+      "attemptedAt": "2026-11-28T17:27:27.344Z",
       "status": "ok"
     },
     "link-hs-elite": {
