@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-11-29T17:41:30.220Z",
+  "generatedAt": "2026-11-29T18:43:29.319Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1321,7 +1321,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-11-29T02:06:02.010Z"
+      "fetchedAt": "2026-11-29T18:43:29.319Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1916,39 +1916,47 @@
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
-      "source": "official",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 14
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2063,8 +2071,8 @@
     "notre-dame-prep-ny:neprep-9159073": {
       "startsAt": "2026-11-22 18:30:00",
       "sourceDate": "2026-11-22",
-      "lastCheckedAt": "2026-11-28T18:57:28.389Z",
-      "attempts": 11
+      "lastCheckedAt": "2026-11-29T18:43:29.319Z",
+      "attempts": 12
     },
     "peddie-varsity:mp-9f04297d-c530-4ee6-8ff4-03df129ef9d1": {
       "startsAt": "2026-11-22 12:00:00",
@@ -2157,7 +2165,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-11-29T02:06:02.010Z",
+      "attemptedAt": "2026-11-29T18:43:29.319Z",
       "status": "ok"
     },
     "link-hs-elite": {
