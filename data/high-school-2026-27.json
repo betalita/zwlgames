@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-11-30T15:52:37.205Z",
+  "generatedAt": "2026-11-30T20:14:05.966Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -882,7 +882,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-11-30T15:52:37.205Z"
+      "fetchedAt": "2026-11-30T20:14:05.966Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1939,9 +1939,15 @@
     {
       "schoolId": "veritas-national",
       "source": "nike-eybl",
-      "status": "pending",
+      "status": "warning",
+      "message": "Nike player and team shooting disagree"
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 1
     },
     {
       "schoolId": "veritas-national",
@@ -1973,12 +1979,6 @@
     }
   ],
   "postgameChecks": {
-    "link-hs-elite:20e308fef76f087a1c4eedd963c3e40d": {
-      "startsAt": "2026-11-15 18:30:00",
-      "sourceDate": "2026-11-15",
-      "lastCheckedAt": "2026-11-22T18:31:59.617Z",
-      "attempts": 12
-    },
     "notre-dame-prep-ny:neprep-9752664": {
       "startsAt": "2026-11-16 12:00:00",
       "sourceDate": "2026-11-16",
@@ -2120,8 +2120,8 @@
     "veritas-national:nike-e881ad10-6303-5fab-a532-259bc7ccce7c": {
       "startsAt": "2026-11-23 20:00:00",
       "sourceDate": "2026-11-23",
-      "lastCheckedAt": "2026-11-29T20:13:30.425Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-11-30T20:14:05.966Z",
+      "attempts": 7
     },
     "link-hs-elite:0a0885caad1b788c5a28b612dfb41eeb": {
       "startsAt": "2026-11-27 12:00:00",
@@ -2150,7 +2150,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-11-30T15:52:37.205Z",
+      "attemptedAt": "2026-11-30T20:14:05.966Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
