@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-01T06:42:39.665Z",
+  "generatedAt": "2026-12-02T05:15:23.033Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -648,11 +648,11 @@
           "scheduleStatus": null
         },
         {
-          "id": "c17feb5ae29d242f1647c4d5cefa74d8",
+          "id": "450fcb11e2e9b6543226bd8062edf39b",
           "schoolId": "providence-tn-varsity",
           "season": 2027,
           "date": "2026-12-18",
-          "opponent": "BGA",
+          "opponent": "BGA *SENIOR NGT - Climb, Pep Band, Cheer",
           "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
           "state": "pre",
           "venue": "home",
@@ -741,7 +741,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-01T05:14:23.502Z"
+      "fetchedAt": "2026-12-02T05:15:23.033Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1540,7 +1540,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-01T05:14:23.502Z"
+      "fetchedAt": "2026-12-02T05:15:23.033Z"
     },
     {
       "schoolId": "phelps-national",
@@ -1954,55 +1954,83 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
+      "message": null,
+      "games": 5
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "maxpreps",
       "status": "ok",
       "message": null,
-      "games": 1
+      "games": 6
     },
     {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "error",
+      "message": "invalid Ballfrog result"
     },
     {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 16
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2070,12 +2098,6 @@
       "lastCheckedAt": "2026-11-29T05:13:17.029Z",
       "attempts": 11
     },
-    "peddie-varsity:peddie-47022": {
-      "startsAt": "2026-11-22 16:45:00",
-      "sourceDate": "2026-11-22",
-      "lastCheckedAt": "2026-11-23T16:59:29.270Z",
-      "attempts": 7
-    },
     "peddie-varsity:mp-0818f1a6-c4d7-4fa1-bc1f-271206218f8d": {
       "startsAt": "2026-11-21 12:00:00",
       "sourceDate": "2026-11-21",
@@ -2099,12 +2121,6 @@
       "sourceDate": "2026-11-22",
       "lastCheckedAt": "2026-11-29T08:55:39.369Z",
       "attempts": 8
-    },
-    "wasatch-national:nike-6feefaab-3595-520b-bd23-475ca398abf2": {
-      "startsAt": "2026-11-24 00:00:00",
-      "sourceDate": "2026-11-23",
-      "lastCheckedAt": "2026-11-24T02:14:47.956Z",
-      "attempts": 1
     },
     "veritas-national:mp-3099d503-8efc-49eb-83ce-19d39d1db51d": {
       "startsAt": "2026-11-24 12:00:00",
@@ -2139,14 +2155,14 @@
     "link-hs-elite:d07bc6785b535f01dd80cfe9a62deadc": {
       "startsAt": "2026-11-24 12:00:00",
       "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-12-01T05:14:23.502Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
+      "attempts": 11
     },
     "providence-tn-varsity:mp-ea3813e1-3564-4f49-987e-de3c461a2740": {
       "startsAt": "2026-11-24 12:00:00",
       "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-12-01T05:14:23.502Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
+      "attempts": 11
     },
     "veritas-national:nike-e881ad10-6303-5fab-a532-259bc7ccce7c": {
       "startsAt": "2026-11-23 20:00:00",
@@ -2157,14 +2173,20 @@
     "link-hs-elite:0a0885caad1b788c5a28b612dfb41eeb": {
       "startsAt": "2026-11-27 12:00:00",
       "sourceDate": "2026-11-27",
-      "lastCheckedAt": "2026-12-01T05:14:23.502Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
+      "attempts": 8
     },
     "link-hs-elite:a95580387441ca06e63656d89b17b7f0": {
       "startsAt": "2026-11-28 12:00:00",
       "sourceDate": "2026-11-28",
-      "lastCheckedAt": "2026-12-01T05:14:23.502Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
+      "attempts": 7
+    },
+    "providence-tn-varsity:a9a2fe3d8f620800c8b9d52ab9dbd98f": {
+      "startsAt": "2026-12-01 12:00:00",
+      "sourceDate": "2026-12-01",
+      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2177,7 +2199,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-01T05:14:23.502Z",
+      "attemptedAt": "2026-12-02T05:15:23.033Z",
       "status": "ok"
     },
     "veritas-national": {
@@ -2189,7 +2211,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-01T05:14:23.502Z",
+      "attemptedAt": "2026-12-02T05:15:23.033Z",
       "status": "ok"
     },
     "phelps-national": {
