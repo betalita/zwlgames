@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-02T20:10:48.077Z",
+  "generatedAt": "2026-12-02T21:40:53.508Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2070,48 +2070,41 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
       "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 6
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
       "status": "error",
-      "message": "invalid Ballfrog result"
+      "message": "official source HTTP 403"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2262,6 +2255,12 @@
       "sourceDate": "2026-12-01",
       "lastCheckedAt": "2026-12-02T20:10:48.077Z",
       "attempts": 4
+    },
+    "phelps-national:phelps-8523": {
+      "startsAt": "2026-12-02 19:30:00",
+      "sourceDate": "2026-12-02",
+      "lastCheckedAt": "2026-12-02T21:40:53.508Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2290,7 +2289,7 @@
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-02T09:02:50.454Z",
+      "attemptedAt": "2026-12-02T21:40:53.508Z",
       "status": "source_error"
     },
     "peddie-varsity": {
