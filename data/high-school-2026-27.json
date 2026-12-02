@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-02T05:15:23.033Z",
+  "generatedAt": "2026-12-02T08:10:37.452Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -741,7 +741,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-02T05:15:23.033Z"
+      "fetchedAt": "2026-12-02T08:10:37.452Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2000,50 +2000,9 @@
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 16
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
     }
   ],
   "postgameChecks": {
-    "notre-dame-prep-ny:neprep-9752664": {
-      "startsAt": "2026-11-16 12:00:00",
-      "sourceDate": "2026-11-16",
-      "lastCheckedAt": "2026-11-24T05:44:42.206Z",
-      "attempts": 10
-    },
     "providence-tn-varsity:mp-7103774a-0aed-43c0-bb4a-c5e0464f22ff": {
       "startsAt": "2026-11-18 01:00:00",
       "sourceDate": "2026-11-17",
@@ -2185,8 +2144,8 @@
     "providence-tn-varsity:a9a2fe3d8f620800c8b9d52ab9dbd98f": {
       "startsAt": "2026-12-01 12:00:00",
       "sourceDate": "2026-12-01",
-      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-02T08:10:37.452Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2199,7 +2158,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-02T05:15:23.033Z",
+      "attemptedAt": "2026-12-02T08:10:37.452Z",
       "status": "ok"
     },
     "veritas-national": {
