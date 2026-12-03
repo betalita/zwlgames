@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-03T05:11:09.114Z",
+  "generatedAt": "2026-12-03T07:44:46.528Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2070,83 +2070,41 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "phelps-national",
       "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 6
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
       "status": "error",
-      "message": "invalid Ballfrog result"
+      "message": "official source HTTP 403"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "official",
+      "schoolId": "phelps-national",
+      "source": "neprep-finals",
       "status": "ok",
-      "message": null,
-      "games": 16
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "phelps-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "phelps-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2283,8 +2241,8 @@
     "phelps-national:phelps-8523": {
       "startsAt": "2026-12-02 19:30:00",
       "sourceDate": "2026-12-02",
-      "lastCheckedAt": "2026-12-03T03:41:10.037Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-03T07:44:46.528Z",
+      "attempts": 7
     },
     "providence-tn-varsity:mp-8b692b44-410b-40c6-8c2b-98f504dcf22e": {
       "startsAt": "2026-12-01 12:00:00",
@@ -2319,7 +2277,7 @@
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-03T03:41:10.037Z",
+      "attemptedAt": "2026-12-03T07:44:46.528Z",
       "status": "source_error"
     },
     "peddie-varsity": {
