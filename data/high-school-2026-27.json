@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-02T23:40:49.963Z",
+  "generatedAt": "2026-12-03T01:41:03.009Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2112,12 +2112,6 @@
     }
   ],
   "postgameChecks": {
-    "providence-tn-varsity:mp-7103774a-0aed-43c0-bb4a-c5e0464f22ff": {
-      "startsAt": "2026-11-18 01:00:00",
-      "sourceDate": "2026-11-17",
-      "lastCheckedAt": "2026-11-25T01:38:28.622Z",
-      "attempts": 5
-    },
     "phelps-national:phelps-8520": {
       "startsAt": "2026-11-18 21:00:00",
       "sourceDate": "2026-11-18",
@@ -2208,12 +2202,6 @@
       "lastCheckedAt": "2026-12-01T05:14:23.502Z",
       "attempts": 11
     },
-    "veritas-national:nike-85116f58-fd57-5326-81ec-7a3b3f3d2050": {
-      "startsAt": "2026-11-24 21:00:00",
-      "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-11-25T00:08:45.304Z",
-      "attempts": 1
-    },
     "wasatch-national:nike-4b0d3b23-8a03-59c2-9f37-fc4ee83e2ebe": {
       "startsAt": "2026-11-25 00:30:00",
       "sourceDate": "2026-11-24",
@@ -2259,8 +2247,8 @@
     "phelps-national:phelps-8523": {
       "startsAt": "2026-12-02 19:30:00",
       "sourceDate": "2026-12-02",
-      "lastCheckedAt": "2026-12-02T23:40:49.963Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-03T01:41:03.009Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2289,7 +2277,7 @@
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-02T23:40:49.963Z",
+      "attemptedAt": "2026-12-03T01:41:03.009Z",
       "status": "source_error"
     },
     "peddie-varsity": {
