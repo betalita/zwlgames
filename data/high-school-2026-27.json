@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-04T18:42:34.799Z",
+  "generatedAt": "2026-12-04T19:42:25.480Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1572,7 +1572,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-04T18:42:34.799Z"
+      "fetchedAt": "2026-12-04T19:42:25.480Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2011,8 +2011,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-04T18:42:34.799Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-04T19:42:25.480Z",
+      "attempts": 4
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2043,7 +2043,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-04T18:42:34.799Z",
+      "attemptedAt": "2026-12-04T19:42:25.480Z",
       "status": "ok"
     },
     "phelps-national": {
