@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-04T18:12:23.109Z",
+  "generatedAt": "2026-12-04T18:42:34.799Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1572,7 +1572,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-04T18:12:23.109Z"
+      "fetchedAt": "2026-12-04T18:42:34.799Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -1846,62 +1846,6 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
       "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
@@ -2067,8 +2011,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-04T18:12:23.109Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-04T18:42:34.799Z",
+      "attempts": 3
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2099,7 +2043,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-04T18:12:23.109Z",
+      "attemptedAt": "2026-12-04T18:42:34.799Z",
       "status": "ok"
     },
     "phelps-national": {
