@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-05T03:33:38.913Z",
+  "generatedAt": "2026-12-05T04:12:45.413Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1945,83 +1945,54 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T03:12:43.622Z"
+      "fetchedAt": "2026-12-05T04:12:45.413Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
       "games": 16
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2170,8 +2141,8 @@
     "peddie-varsity:peddie-47025": {
       "startsAt": "2026-12-05 00:00:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-05T03:12:43.622Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-05T04:12:45.413Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -2204,7 +2175,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-05T03:12:43.622Z",
+      "attemptedAt": "2026-12-05T04:12:45.413Z",
       "status": "ok"
     }
   }
