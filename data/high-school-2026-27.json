@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-05T04:12:45.413Z",
+  "generatedAt": "2026-12-05T04:57:51.331Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -117,174 +117,32 @@
           "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
           "opponent": "Faith Family",
           "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
-          "sourceNativeId": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-05",
-          "localTime": "17:45",
-          "timeZone": "America/Phoenix",
-          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
-          "opponent": "Dream City Christian",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
-          "sourceNativeId": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-10",
-          "localTime": "16:30",
-          "timeZone": "America/Phoenix",
-          "location": "Millennium High School, Goodyear, AZ",
-          "opponent": "CIA Bella Vista",
-          "opponentSchoolId": "bella-vista",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
-          "sourceNativeId": "nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-29",
-          "localTime": "19:30",
-          "timeZone": "America/Chicago",
-          "location": "336 Ernest Rice Lane, Franklin, TN",
-          "opponent": "Montverde Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-a08d5d25-2221-5bda-9ff7-d177c500a75a",
-          "sourceNativeId": "nike-a08d5d25-2221-5bda-9ff7-d177c500a75a",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-30",
-          "localTime": "18:00",
-          "timeZone": "America/Chicago",
-          "location": "336 Ernest Rice Lane, Franklin, TN",
-          "opponent": "Tennessee Collegiate",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-8b92d6aa-347c-5198-8d9d-6888f382c491",
-          "sourceNativeId": "nike-8b92d6aa-347c-5198-8d9d-6888f382c491",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-01-15",
-          "localTime": "19:00",
-          "timeZone": "America/New_York",
-          "location": "Blake Arena, Springfield, MA",
-          "opponent": "Masters Academy International",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-fa2ac686-77a7-5470-ba9c-ed51aba09f53",
-          "sourceNativeId": "nike-fa2ac686-77a7-5470-ba9c-ed51aba09f53",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-01-17",
-          "localTime": "19:00",
-          "timeZone": "America/New_York",
-          "location": "Blake Arena, Springfield, MA",
-          "opponent": "Monarch Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-05fdbb93-7a34-56c3-9a63-b911ebed93fc",
-          "sourceNativeId": "nike-05fdbb93-7a34-56c3-9a63-b911ebed93fc",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-05",
-          "localTime": "16:00",
-          "timeZone": "America/New_York",
-          "opponent": "Long Island Lutheran",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-0a8a37e2-4555-5c49-885a-83e3123a8a7c",
-          "sourceNativeId": "nike-0a8a37e2-4555-5c49-885a-83e3123a8a7c",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-06",
-          "localTime": "14:00",
-          "timeZone": "America/New_York",
-          "opponent": "Oak Hill Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-49227aab-8082-5e2e-bf11-a0ee179264b0",
-          "sourceNativeId": "nike-49227aab-8082-5e2e-bf11-a0ee179264b0",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-13",
-          "localTime": "12:30",
-          "timeZone": "America/Chicago",
-          "opponent": "The St James",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-ff29d6cb-ec04-5908-944c-728e8aa1d0e8",
-          "sourceNativeId": "nike-ff29d6cb-ec04-5908-944c-728e8aa1d0e8",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-14",
-          "localTime": "12:00",
-          "timeZone": "America/Chicago",
-          "opponent": "Iowa United",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-e412d8b0-e712-5a43-a618-2c31debc33ff",
-          "sourceNativeId": "nike-e412d8b0-e712-5a43-a618-2c31debc33ff",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-21",
-          "timeZone": null,
-          "opponent": "La Lumiere School",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-c70b7c37-9c61-5ba4-bb22-2130e3c4d605",
-          "sourceNativeId": "nike-c70b7c37-9c61-5ba4-bb22-2130e3c4d605",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-02-27",
-          "timeZone": null,
-          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
-          "opponent": "AZ Compass Prep",
-          "venue": "away",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/7ebe1511-3106-5a3c-a8d8-7dba86564d27",
+          "schoolScore": 69,
+          "opponentScore": 66,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "8:47",
+                "PTS": "6",
+                "REB": "0",
+                "AST": "0",
+                "STL": "0",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "2-3",
+                "3PT": "2-3",
+                "FT": "0-0"
+              }
+            }
+          ]
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T02:55:45.004Z"
+      "fetchedAt": "2026-12-05T04:57:51.331Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -1950,49 +1808,62 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
-      "source": "official",
+      "schoolId": "bella-vista",
+      "source": "school-ical",
       "status": "ok",
       "message": null,
-      "games": 16
+      "games": 1
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
+      "schoolId": "bella-vista",
+      "source": "legitgm",
+      "status": "error",
+      "message": "fetch failed"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "nike-eybl",
       "status": "ok",
       "message": null,
-      "games": 2
+      "games": 1
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "bella-vista",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "pending",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 1
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "pending",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 1
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644430968.html"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644430969.html"
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2143,11 +2014,17 @@
       "sourceDate": "2026-12-04",
       "lastCheckedAt": "2026-12-05T04:12:45.413Z",
       "attempts": 4
+    },
+    "bella-vista:nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27": {
+      "startsAt": "2026-12-05 02:45:00",
+      "sourceDate": "2026-12-04",
+      "lastCheckedAt": "2026-12-05T04:57:51.331Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-05T02:55:45.004Z",
+      "attemptedAt": "2026-12-05T04:57:51.331Z",
       "status": "ok"
     },
     "wasatch-national": {
