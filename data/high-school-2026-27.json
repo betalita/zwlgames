@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-05T14:12:58.131Z",
+  "generatedAt": "2026-12-05T15:43:06.595Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1544,7 +1544,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T05:27:51.672Z"
+      "fetchedAt": "2026-12-05T15:43:06.595Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -1818,48 +1818,35 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 4
+      "games": 16
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 7
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "error",
-      "message": "invalid Ballfrog result"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -1990,8 +1977,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-05T03:33:38.913Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-05T15:43:06.595Z",
+      "attempts": 8
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2046,7 +2033,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-05T05:27:51.672Z",
+      "attemptedAt": "2026-12-05T15:43:06.595Z",
       "status": "ok"
     },
     "phelps-national": {
