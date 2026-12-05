@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-05T11:32:56.054Z",
+  "generatedAt": "2026-12-05T12:12:56.670Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1813,52 +1813,58 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T08:12:50.080Z"
+      "fetchedAt": "2026-12-05T12:12:56.670Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
+      "schoolId": "peddie-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
+      "message": null,
+      "games": 16
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2003,8 +2009,8 @@
     "peddie-varsity:peddie-47025": {
       "startsAt": "2026-12-05 00:00:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-05T08:12:50.080Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-05T12:12:56.670Z",
+      "attempts": 7
     },
     "bella-vista:nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27": {
       "startsAt": "2026-12-05 02:45:00",
@@ -2049,7 +2055,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-05T08:12:50.080Z",
+      "attemptedAt": "2026-12-05T12:12:56.670Z",
       "status": "ok"
     }
   }
