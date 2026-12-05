@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-05T03:12:43.622Z",
+  "generatedAt": "2026-12-05T03:33:38.913Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1469,7 +1469,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T02:55:45.004Z"
+      "fetchedAt": "2026-12-05T03:33:38.913Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1676,7 +1676,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T02:55:45.004Z"
+      "fetchedAt": "2026-12-05T03:33:38.913Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -1950,49 +1950,78 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
-      "source": "official",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 16
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 2
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 16
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2123,8 +2152,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-05T00:02:28.839Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-05T03:33:38.913Z",
+      "attempts": 7
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2135,8 +2164,8 @@
     "notre-dame-prep-ny:neprep-9860994": {
       "startsAt": "2026-12-04 23:20:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-05T02:32:44.769Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-05T03:33:38.913Z",
+      "attempts": 4
     },
     "peddie-varsity:peddie-47025": {
       "startsAt": "2026-12-05 00:00:00",
@@ -2163,11 +2192,11 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-05T02:55:45.004Z",
+      "attemptedAt": "2026-12-05T03:33:38.913Z",
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-05T02:55:45.004Z",
+      "attemptedAt": "2026-12-05T03:33:38.913Z",
       "status": "ok"
     },
     "phelps-national": {
