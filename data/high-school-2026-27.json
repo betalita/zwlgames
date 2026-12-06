@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-06T03:23:22.993Z",
+  "generatedAt": "2026-12-06T04:13:28.754Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2031,53 +2031,10 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T03:23:22.993Z"
+      "fetchedAt": "2026-12-06T04:13:28.754Z"
     }
   ],
   "sources": [
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
     {
       "schoolId": "peddie-varsity",
       "source": "official",
@@ -2282,8 +2239,8 @@
     "peddie-varsity:peddie-47030": {
       "startsAt": "2026-12-06 00:00:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-06T03:23:22.993Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-06T04:13:28.754Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
@@ -2316,7 +2273,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-06T03:23:22.993Z",
+      "attemptedAt": "2026-12-06T04:13:28.754Z",
       "status": "ok"
     }
   }
