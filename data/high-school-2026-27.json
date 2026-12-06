@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-06T02:15:39.239Z",
+  "generatedAt": "2026-12-06T02:21:31.768Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -151,8 +151,28 @@
           "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
           "opponent": "Dream City Christian",
           "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/b4ea4255-c854-5758-b7fd-531cc3b31b90",
+          "schoolScore": 61,
+          "opponentScore": 45,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "9:20",
+                "PTS": "3",
+                "REB": "2",
+                "AST": "2",
+                "STL": "1",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "1-4",
+                "3PT": "1-4",
+                "FT": "0-0"
+              }
+            }
+          ]
         },
         {
           "id": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
@@ -304,7 +324,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T19:16:05.682Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -626,7 +646,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T19:16:05.682Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -779,7 +799,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T20:13:10.029Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1090,7 +1110,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-05T19:16:05.682Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1273,8 +1293,10 @@
           "venue": "neutral",
           "timeZone": "America/New_York",
           "localTime": "18:00",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+          "state": "post",
+          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
+          "schoolScore": 58,
+          "opponentScore": 64
         },
         {
           "id": "neprep-9752685",
@@ -1532,7 +1554,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T02:03:19.434Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1739,23 +1761,23 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T02:15:39.239Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     },
     {
       "schoolId": "peddie-varsity",
       "games": [
         {
-          "id": "peddie-47025",
+          "id": "peddie-47030",
           "schoolId": "peddie-varsity",
           "season": 2027,
-          "date": "2026-12-04",
-          "opponent": "The Kiski School (PA)",
+          "date": "2026-12-05",
+          "opponent": "The Phelps School Prep Team (PA)",
           "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
           "state": "pre",
           "venue": "neutral",
           "timeZone": "America/New_York",
           "localTime": "19:00",
-          "sourceNativeId": "peddie-47025",
+          "sourceNativeId": "peddie-47030",
           "scheduleStatus": null
         },
         {
@@ -2008,10 +2030,178 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T00:33:16.887Z"
+      "fetchedAt": "2026-12-06T02:21:31.768Z"
     }
   ],
   "sources": [
+    {
+      "schoolId": "bella-vista",
+      "source": "school-ical",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "maxpreps-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 8
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "error",
+      "message": "invalid Ballfrog result"
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
+      "status": "ok",
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
     {
       "schoolId": "link-hs-elite",
       "source": "official",
@@ -2042,6 +2232,68 @@
     },
     {
       "schoolId": "link-hs-elite",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "patrick-school",
+      "source": "official",
+      "status": "pending",
+      "message": "awaiting a verified schedule for this exact squad",
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
+      "source": "official",
+      "status": "error",
+      "message": "official source HTTP 403"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 16
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2202,35 +2454,35 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-05T19:16:05.682Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-05T19:16:05.682Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-05T20:13:10.029Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-05T19:16:05.682Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-06T02:03:19.434Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-06T02:15:39.239Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-05T19:16:05.682Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-06T00:33:16.887Z",
+      "attemptedAt": "2026-12-06T02:21:31.768Z",
       "status": "ok"
     }
   }
