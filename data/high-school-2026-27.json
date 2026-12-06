@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-06T05:13:24.513Z",
+  "generatedAt": "2026-12-06T06:13:36.389Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1768,17 +1768,17 @@
       "schoolId": "peddie-varsity",
       "games": [
         {
-          "id": "peddie-47030",
+          "id": "peddie-47025",
           "schoolId": "peddie-varsity",
           "season": 2027,
-          "date": "2026-12-05",
-          "opponent": "The Phelps School Prep Team (PA)",
+          "date": "2026-12-04",
+          "opponent": "The Kiski School (PA)",
           "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
           "state": "pre",
           "venue": "neutral",
           "timeZone": "America/New_York",
           "localTime": "19:00",
-          "sourceNativeId": "peddie-47030",
+          "sourceNativeId": "peddie-47025",
           "scheduleStatus": null
         },
         {
@@ -2031,131 +2031,53 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T04:13:28.754Z"
+      "fetchedAt": "2026-12-06T06:13:36.389Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 8
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "error",
-      "message": "invalid Ballfrog result"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
       "games": 16
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2316,8 +2238,8 @@
     "peddie-varsity:peddie-47030": {
       "startsAt": "2026-12-06 00:00:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-06T04:13:28.754Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-06T06:13:36.389Z",
+      "attempts": 4
     },
     "providence-tn-varsity:mp-72bec45d-2e3d-4d87-886d-e936350bde1d": {
       "startsAt": "2026-12-05 12:00:00",
@@ -2356,7 +2278,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-06T04:13:28.754Z",
+      "attemptedAt": "2026-12-06T06:13:36.389Z",
       "status": "ok"
     }
   }
