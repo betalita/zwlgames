@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-07T00:01:22.987Z",
+  "generatedAt": "2026-12-07T00:31:18.607Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1782,18 +1782,21 @@
       "schoolId": "peddie-varsity",
       "games": [
         {
-          "id": "peddie-47030",
+          "id": "peddie-47034",
           "schoolId": "peddie-varsity",
           "season": 2027,
-          "date": "2026-12-05",
-          "opponent": "The Phelps School Prep Team (PA)",
-          "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
-          "state": "pre",
+          "date": "2026-12-06",
+          "opponent": "Life Center Academy (NJ)",
+          "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
+          "state": "post",
           "venue": "neutral",
           "timeZone": "America/New_York",
-          "localTime": "19:00",
-          "sourceNativeId": "peddie-47030",
-          "scheduleStatus": null
+          "localTime": "14:00",
+          "sourceNativeId": "peddie-47034",
+          "scheduleStatus": null,
+          "schoolScore": 87,
+          "opponentScore": 71,
+          "bootstrap": false
         },
         {
           "id": "peddie-47037",
@@ -2045,83 +2048,60 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-06T19:17:37.630Z"
+      "fetchedAt": "2026-12-07T00:31:18.607Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
       "games": 16
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps-identity",
+      "status": "warning",
+      "message": "same-date opponent conflict: 2026-12-06; official Life Center Academy (NJ); supplement Life Center Academy; manual identity check required"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 3
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 1
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2270,8 +2250,8 @@
     "peddie-varsity:peddie-47030": {
       "startsAt": "2026-12-06 00:00:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-06T06:13:36.389Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-07T00:31:18.607Z",
+      "attempts": 5
     },
     "providence-tn-varsity:mp-72bec45d-2e3d-4d87-886d-e936350bde1d": {
       "startsAt": "2026-12-05 12:00:00",
@@ -2316,7 +2296,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-06T19:17:37.630Z",
+      "attemptedAt": "2026-12-07T00:31:18.607Z",
       "status": "ok"
     }
   }
