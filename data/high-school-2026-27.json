@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-07T00:31:18.607Z",
+  "generatedAt": "2026-12-07T01:01:32.096Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1325,7 +1325,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
           "schoolScore": 56,
-          "opponentScore": 77
+          "opponentScore": 77,
+          "players": []
         },
         {
           "id": "neprep-9925103",
@@ -1569,7 +1570,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-07T00:01:22.987Z"
+      "fetchedAt": "2026-12-07T01:01:32.096Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -2053,59 +2054,47 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
-      "source": "official",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 16
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-06; official Life Center Academy (NJ); supplement Life Center Academy; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 3
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
-      "games": 1
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2262,8 +2251,8 @@
     "notre-dame-prep-ny:neprep-9752685": {
       "startsAt": "2026-12-06 20:45:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-07T00:01:22.987Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-07T01:01:32.096Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2284,7 +2273,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-07T00:01:22.987Z",
+      "attemptedAt": "2026-12-07T01:01:32.096Z",
       "status": "ok"
     },
     "link-hs-elite": {
