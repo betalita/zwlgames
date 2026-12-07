@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-07T05:26:24.098Z",
+  "generatedAt": "2026-12-07T07:11:25.909Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2050,53 +2050,57 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-07T03:31:22.891Z"
+      "fetchedAt": "2026-12-07T07:11:25.909Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 5
+      "games": 16
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps-identity",
+      "status": "warning",
+      "message": "same-date opponent conflict: 2026-12-06; official Life Center Academy (NJ); supplement Life Center Academy; manual identity check required"
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "maxpreps",
       "status": "ok",
       "message": null,
-      "games": 8
+      "games": 3
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "error",
-      "message": "invalid Ballfrog result"
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 1
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2257,8 +2261,8 @@
     "peddie-varsity:peddie-47034": {
       "startsAt": "2026-12-06 19:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-07T03:31:22.891Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-07T07:11:25.909Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
@@ -2291,7 +2295,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-07T03:31:22.891Z",
+      "attemptedAt": "2026-12-07T07:11:25.909Z",
       "status": "ok"
     }
   }
