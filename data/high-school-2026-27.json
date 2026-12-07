@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-07T08:56:35.811Z",
+  "generatedAt": "2026-12-07T15:41:46.248Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1777,7 +1777,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-07T02:34:29.450Z"
+      "fetchedAt": "2026-12-07T15:41:46.248Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2055,46 +2055,37 @@
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
+      "message": null,
+      "games": 16
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "error",
       "message": "fetch failed"
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2173,8 +2164,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-06T15:41:15.010Z",
-      "attempts": 9
+      "lastCheckedAt": "2026-12-07T15:41:46.248Z",
+      "attempts": 10
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2271,7 +2262,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-07T02:34:29.450Z",
+      "attemptedAt": "2026-12-07T15:41:46.248Z",
       "status": "ok"
     },
     "phelps-national": {
