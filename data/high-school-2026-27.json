@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-08T23:12:24.720Z",
+  "generatedAt": "2026-12-08T23:42:31.470Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1557,7 +1557,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-08T23:12:24.720Z"
+      "fetchedAt": "2026-12-08T23:42:31.470Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -2181,8 +2181,8 @@
     "notre-dame-prep-ny:neprep-9860994": {
       "startsAt": "2026-12-04 23:20:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-07T23:45:36.897Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-08T23:42:31.470Z",
+      "attempts": 11
     },
     "peddie-varsity:peddie-47025": {
       "startsAt": "2026-12-05 00:00:00",
@@ -2275,7 +2275,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-08T23:12:24.720Z",
+      "attemptedAt": "2026-12-08T23:42:31.470Z",
       "status": "ok"
     },
     "link-hs-elite": {
