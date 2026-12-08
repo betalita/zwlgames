@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-08T05:12:06.905Z",
+  "generatedAt": "2026-12-08T08:39:04.190Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1783,24 +1783,6 @@
       "schoolId": "peddie-varsity",
       "games": [
         {
-          "id": "peddie-47034",
-          "schoolId": "peddie-varsity",
-          "season": 2027,
-          "date": "2026-12-06",
-          "opponent": "Life Center Academy (NJ)",
-          "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
-          "state": "post",
-          "venue": "neutral",
-          "timeZone": "America/New_York",
-          "localTime": "14:00",
-          "sourceNativeId": "peddie-47034",
-          "scheduleStatus": null,
-          "schoolScore": 87,
-          "opponentScore": 71,
-          "bootstrap": false,
-          "players": []
-        },
-        {
           "id": "peddie-47037",
           "schoolId": "peddie-varsity",
           "season": 2027,
@@ -2041,6 +2023,34 @@
           "state": "pre"
         },
         {
+          "id": "mp-af99375a-dac3-4993-af66-4d436b4c5336",
+          "season": 2027,
+          "schoolId": "peddie-varsity",
+          "date": "2026-12-06",
+          "opponent": "Life Center Academy",
+          "venue": "unknown",
+          "sourceUrl": "https://www.maxpreps.com/nj/basketball/game/life-center-academy-burlington-vs-peddie-hightstown/12-6-2026/?c=af99375a-dac3-4993-af66-4d436b4c5336",
+          "state": "pre"
+        },
+        {
+          "id": "peddie-47034",
+          "schoolId": "peddie-varsity",
+          "season": 2027,
+          "date": "2026-12-06",
+          "opponent": "Life Center Academy (NJ)",
+          "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
+          "state": "post",
+          "venue": "neutral",
+          "timeZone": "America/New_York",
+          "localTime": "14:00",
+          "sourceNativeId": "peddie-47034",
+          "scheduleStatus": null,
+          "schoolScore": 87,
+          "opponentScore": 71,
+          "bootstrap": false,
+          "players": []
+        },
+        {
           "id": "peddie-47020",
           "schoolId": "peddie-varsity",
           "season": 2027,
@@ -2060,52 +2070,52 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-08T00:32:40.960Z"
+      "fetchedAt": "2026-12-08T08:39:04.190Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 5
+      "games": 15
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "maxpreps",
       "status": "ok",
       "message": null,
-      "games": 8
+      "games": 4
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "error",
-      "message": "invalid Ballfrog result"
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
       "status": "error",
       "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2260,8 +2270,8 @@
     "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
       "startsAt": "2026-12-04 12:00:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-07T23:45:36.897Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-08T08:39:04.190Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2294,7 +2304,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-08T00:32:40.960Z",
+      "attemptedAt": "2026-12-08T08:39:04.190Z",
       "status": "ok"
     }
   }
