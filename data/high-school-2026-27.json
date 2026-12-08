@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-08T15:42:18.543Z",
+  "generatedAt": "2026-12-08T19:12:22.484Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2070,47 +2070,54 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-08T08:39:04.190Z"
+      "fetchedAt": "2026-12-08T19:12:22.484Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 16
+      "games": 15
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "explicit finals on registered team; matches on existing fixtures",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644503136.html"
-    },
-    {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2259,14 +2266,20 @@
     "peddie-varsity:peddie-47034": {
       "startsAt": "2026-12-06 19:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-07T19:11:48.807Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-08T19:12:22.484Z",
+      "attempts": 5
     },
     "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
       "startsAt": "2026-12-04 12:00:00",
       "sourceDate": "2026-12-04",
       "lastCheckedAt": "2026-12-08T08:39:04.190Z",
       "attempts": 2
+    },
+    "peddie-varsity:mp-af99375a-dac3-4993-af66-4d436b4c5336": {
+      "startsAt": "2026-12-06 12:00:00",
+      "sourceDate": "2026-12-06",
+      "lastCheckedAt": "2026-12-08T19:12:22.484Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2299,7 +2312,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-08T08:39:04.190Z",
+      "attemptedAt": "2026-12-08T19:12:22.484Z",
       "status": "ok"
     }
   }
