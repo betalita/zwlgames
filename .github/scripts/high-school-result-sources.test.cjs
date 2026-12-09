@@ -104,3 +104,35 @@ test('Ballfrog reports disagreement with a MaxPreps final and preserves the fixt
   assert.equal(result.games[0].schoolScore,undefined);
   assert.match(warnings[0], /70-32.*72-32/);
 });
+
+test('official varsity tipoff schedules a Ballfrog final check before the unknown-time window', async () => {
+ const { collect, dueSchools } = require('./high-school-collector.cjs');
+ const schoolId = 'providence-tn-varsity';
+ const start = new Date('2026-12-11T20:00:00Z');
+ const game = fixture({date:'2026-12-11',opponent:'MTCS',
+  sourceUrl:'https://providencechristian.com/calendar/athletics-calendar-list/'});
+ const previous = {schools:[{schoolId,mode:'automatic',fetchedAt:start.toISOString(),games:[game]}]};
+ const matches = [event({id:251784,date:game.date,opponent:'(JV) MTCS',time:'16:30:00',result:null}),
+  event({id:251785,date:game.date,opponent:'(V) MTCS',time:'19:30:00',result:null})];
+ const fetch = final => async url => {
+  if(url !== BALLFROG_URL) throw Error('unavailable');
+  return response(matches[0], {...matches[1],result:final});
+ };
+ const schedule = await collect({now:start,previous,fetchText:fetch(null)});
+ assert.equal(schedule.schools[0].games[0].localTime,'19:30');
+ assert.equal(schedule.schools[0].games[0].state,'pre');
+ const elapsed = new Date('2026-12-12T03:30:00Z');
+ assert.equal(dueSchools(previous,elapsed).size,0);
+ assert.deepEqual([...dueSchools(schedule,elapsed).keys()],[schoolId]);
+ const final = await collect({now:elapsed,previous:schedule,postgameOnly:true,schoolIds:[schoolId],fetchText:fetch('W 71-51')});
+ assert.equal(final.schools[0].games[0].schoolScore,71);
+ assert.equal(final.schools[0].games[0].id,game.id);
+});
+
+test('a malformed Ballfrog result does not block unrelated official finals', () => {
+ const warnings = [];
+ const finals = parseBallfrog(response(event({result:'Retired'}),event({id:2,opponent:'(V) Columbia Academy'})),
+  {onWarning:message=>warnings.push(message)});
+ assert.deepEqual(finals.map(row=>row.opponent),['Columbia Academy']);
+ assert.equal(warnings.length,1);
+});

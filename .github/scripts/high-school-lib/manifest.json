@@ -2,7 +2,7 @@
   "high-school-roster.js": "c9497552d1c80a3cda61603c76ff82972ab9b0ad31b2b603de489bdfaab17dc5",
   "high-school-sources.js": "fb4194f426daa452a027b73192ac6546e0ed4443e2ecfc7a12f3938766f9c1ec",
   "high-school-schedule-seeds.js": "785dd87b4648e47871d5e49b4b417bfd84be8b99969283e6198e539dbb6c73a7",
-  "high-school-records.js": "50d61efa0a736a8be1e7a444e7374fd0943d918e5e1584f51aa90c9fc902911a",
+  "high-school-records.js": "ed159d665898a4712d2322b1978e883bed2460e800e89cd54e7a43810cadd7eb",
   "high-school-snapshot.js": "ddacdb87679eed3156187feabc10fef113d42185ea32726d966ebdd0e1c78de6",
   "high-school-external.js": "e485c83a8c66eda325ff2473598516a0c2e236d1616448c5a8c6a415feb938e1",
   "official-source-fetch.js": "468385019bcc57766ad3bdfef8749c5a4a03b4a1eb5fbb76b2ed79dd1c4f198f",
@@ -11,6 +11,7 @@
   "high-school-neprep.js": "7266156cffb1ead092bad3686bb8879ef4abe68873d8fd6efcc9aebf219dbbab",
   "high-school-postgame.js": "c2dd29c4798a1faf56941aed92bf6ed5b17070c4a05c0db16e753b2099034cd9",
   "high-school-media-evidence.js": "4e0560eb72486f25e49186ac373c910820e24f119118b837f87e2a4a6bb457a7",
-  "high-school-result-sources.js": "b9b226da48e9776f3ce6831fb2dfd05b23e09d5d36ee2fbaf38791840ee0b003",
-  "high-school-nike.js": "e309bfb2dc6b37ea7718c0149400eccc29a8c3a630daac43af9dc865cc702df9"
+  "high-school-result-sources.js": "d4239e3c88dce6287f7df80aeee093db51ff9a2451e8a5750e6d467845c86643",
+  "high-school-nike.js": "e309bfb2dc6b37ea7718c0149400eccc29a8c3a630daac43af9dc865cc702df9",
+  "high-school-tournaments.js": "61e7f1e16ebde8e907cc0b00496df96b6fa631ad6107252be14c691f1d47194e"
 }

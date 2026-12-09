@@ -9,6 +9,11 @@ const { isNikeSource } = require('./high-school-nike');
 const extraHosts = ['nikeeyblscholastic.com', 'grindsession.com', 'grindsession.sportstrack.app',
   'www.maxpreps.com', 'legitgm.com', 'tssaasports.com', 'www.mshsaa.org', 'www.bellavistacollegeprep.com', 'www.neprepbasketball.net'];
 const BALLFROG_URL = 'https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100';
+const reviewedTournamentSources = new Map([
+  ['https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511', 'notre-dame-prep-ny'],
+  ['https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272', 'notre-dame-prep-ny'],
+  ['https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050', 'veritas-national'],
+]);
 // Reviewed media evidence is approved per article and school, not per domain.
 const verifiedMediaSources = new Map([
   ['https://m.zhibo8.com/news/web/nba/2026-11-13/6af68b22f283fnative.htm', 'bella-vista'],
@@ -60,7 +65,7 @@ function sourceUrl(value, schoolId, allowMedia = false, record) {
     Object.entries(nikeFixture).every(([field, expected]) => record[field] === expected);
   const isNike = nikeFixture ? isNikeBoxScore : isNikeSource(url.href, record);
   if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' ||
-      (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike &&
+      (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && reviewedTournamentSources.get(url.href) !== schoolId &&
        verifiedMediaSources.get(url.href) !== schoolId &&
        reviewedResult(url.href)?.schoolId !== schoolId && !(allowMedia && isMediaUrl(url.href))) ||
       url.href.length > 500) throw new Error('unapproved high school source URL');

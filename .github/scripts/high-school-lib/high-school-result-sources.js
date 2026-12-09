@@ -10,7 +10,8 @@ const PREP_TEAMS = {
 };
 const OPPONENT_ALIASES = {
   'wasatch-national': { 'oak cliff faith family academy': 'faith family' },
-  'providence-tn-varsity': { mba: 'montgomery bell academy', mcmallie: 'mccallie' },
+  'providence-tn-varsity': { mba: 'montgomery bell academy', mcmallie: 'mccallie',
+    'middle tennessee christian': 'mtcs', 'middle tennessee christian school': 'mtcs', bga: 'battle ground academy' },
   'peddie-varsity': { 'notre dame (ny)': 'notre dame prep (ny)' },
   'phelps-national': { perkiomen: 'perkiomen school national (pa)', 'springdale prep': 'springdale preparatory school (md)' },
 };
@@ -24,7 +25,7 @@ const REVIEWED_BARTLETT_VARSITY = new Map([
 function matchupKey(schoolId, date, opponent) {
   let name = opponent.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
   if (schoolId === 'providence-tn-varsity') {
-    name = name.replace(/\s*\((?:thanksgiving|bartlett) classic\)?$/, '').replace(/\*$/, '').trim();
+    name = name.replace(/\s*\((?:thanksgiving|bartlett) classic\)?$/, '').replace(/\s*\*(?:senior ngt\b.*)?$/, '').trim();
     if (name === 'hazel green hs') name = 'hazel green';
   }
   return date + ':' + (OPPONENT_ALIASES[schoolId]?.[name] || name);
@@ -37,7 +38,7 @@ function scorePair(winner, team, opponent) {
   return { schoolScore, opponentScore };
 }
 
-function parseBallfrog(input) {
+function parseBallfrog(input, { includeSchedule = false, onWarning = message => { throw Error(message); } } = {}) {
   const data = JSON.parse(input)?.data;
   const events = data?.events;
   if (!Array.isArray(events) || events.length !== data.total_item_count || data.has_more_after || data.next_cursor)
@@ -52,16 +53,27 @@ function parseBallfrog(input) {
     const reviewed = REVIEWED_BARTLETT_VARSITY.get(event.id);
     const opponent = /^\(V\)\s+(.+)$/.exec(event.opponent || '')?.[1]?.trim() ??
       (reviewed?.date === event.date && reviewed.opponent === event.opponent ? event.opponent : null);
-    if (event.event_type !== 'game' || !opponent || event.result == null || /\bscrimmage\b/i.test(opponent)) continue;
-    const result = /^([WL])(?:\s+\((?:\d+)?OT\))?\s+(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(String(event.result).trim());
-    if (!result || !/^20\d\d-\d\d-\d\d$/.test(event.date) ||
-      !Number.isFinite(Date.parse(event.date)) || new Date(event.date).toISOString().slice(0,10) !== event.date)
-      throw Error('invalid Ballfrog result');
+    if (event.event_type !== 'game' || !opponent || /\bscrimmage\b/i.test(opponent)) continue;
+    if (event.result == null && !includeSchedule) continue;
+    if (!/^20\d\d-\d\d-\d\d$/.test(event.date) ||
+      !Number.isFinite(Date.parse(event.date)) || new Date(event.date).toISOString().slice(0,10) !== event.date) {
+      onWarning('invalid Ballfrog event date for ' + event.id);
+      continue;
+    }
     if (event.date < '2026-07-01' || event.date > '2027-06-30') continue;
     const localTime = /^((?:[01]\d|2[0-3]):[0-5]\d):00$/.exec(event.time || '')?.[1];
     const timeZone = ['America/Chicago', 'America/New_York'].includes(event.timezone) ? event.timezone : null;
-    finals.push({ date: event.date, opponent, ...scorePair(result[1], result[2], result[3]),
-      sourceUrl: BALLFROG_URL, ...(localTime && timeZone ? { localTime, timeZone } : {}) });
+    const timing = localTime && timeZone ? { localTime, timeZone } : {};
+    const matchup = { date: event.date, opponent, sourceUrl: BALLFROG_URL, ...timing };
+    if (event.result == null) {
+      if (localTime && timeZone) finals.push(matchup);
+      continue;
+    }
+    const result = /^([WL])(?:\s+\((?:\d+)?OT\))?\s+(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(String(event.result).trim());
+    try {
+      if (!result) throw Error('invalid result');
+      finals.push({ ...matchup, ...scorePair(result[1], result[2], result[3]) });
+    } catch (error) { onWarning(`Ballfrog event ${event.id}: ${error.message}`); }
   }
   return finals;
 }
@@ -86,7 +98,7 @@ function parsePrepFinals(schoolId, html) {
   });
 }
 
-function applyFinals(schoolId, games, finals, { onConflict = () => {} } = {}) {
+function applyFinals(schoolId, games, finals, { now, onConflict = () => {} } = {}) {
   const keyFor = row => matchupKey(schoolId, row.date, row.opponent);
   const byFixture = new Map();
   for (const final of finals) {
@@ -99,16 +111,29 @@ function applyFinals(schoolId, games, finals, { onConflict = () => {} } = {}) {
     const key = keyFor(game);
     counts.set(key, (counts.get(key) || 0) + 1);
   }
-  let updated = 0, conflicts = 0;
+  let updated = 0, conflicts = 0, tipoffs = 0;
   const result = games.map(game => {
     if (game.schoolId !== schoolId || game.season !== SEASON || game.scheduleStatus) return game;
     const key = keyFor(game);
     const final = byFixture.get(key);
     if (!final || counts.get(key) !== 1) return game;
     const { schoolScore, opponentScore, sourceUrl, localTime, timeZone } = final;
+    const timed = localTime && timeZone ? { ...game, localTime, timeZone } : game;
+    const future = now && (game.date > now.toISOString().slice(0, 10) ||
+      (timed.localTime && Date.parse(require('./high-school-records').gameTime(timed).startsAt.replace(' ', 'T') + 'Z') > now.getTime()));
+    if (schoolScore == null || future) {
+      if (game.state === 'post' || timed.localTime === game.localTime && timed.timeZone === game.timeZone) return game;
+      tipoffs++;
+      return { ...timed, sourceUrl, bootstrap: false };
+    }
     if (game.state === 'post') {
       const disagreement = schoolScore !== game.schoolScore || opponentScore !== game.opponentScore;
-      if (sourceUrl !== BALLFROG_URL || !disagreement || !game.sourceUrl?.startsWith('https://www.maxpreps.com/')) return game;
+      if (sourceUrl !== BALLFROG_URL || !game.sourceUrl?.startsWith('https://www.maxpreps.com/')) return game;
+      if (!disagreement) {
+        if (timed.localTime === game.localTime && timed.timeZone === game.timeZone) return game;
+        tipoffs++;
+        return timed;
+      }
       onConflict(`${game.date} ${game.opponent}: Ballfrog ${schoolScore}-${opponentScore}, MaxPreps ${game.schoolScore}-${game.opponentScore}`);
       const pending = { ...game, state: 'pre' };
       delete pending.schoolScore;
@@ -121,7 +146,7 @@ function applyFinals(schoolId, games, finals, { onConflict = () => {} } = {}) {
     return { ...game, state: 'post', schoolScore, opponentScore, sourceUrl, bootstrap: false,
       ...(localTime && timeZone ? { localTime, timeZone } : {}) };
   });
-  return { games: result, updated, ...(conflicts ? { conflicts } : {}) };
+  return { games: result, updated, ...(conflicts ? { conflicts } : {}), ...(tipoffs ? { tipoffs } : {}) };
 }
 
 module.exports = { BALLFROG_URL, prepUrl, parseBallfrog, parsePrepFinals, applyFinals };

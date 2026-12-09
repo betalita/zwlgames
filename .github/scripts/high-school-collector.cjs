@@ -15,6 +15,7 @@ const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-med
 const {LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
 const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('./high-school-lib/high-school-result-sources');
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
+const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const FILE='data/high-school-2026-27.json';
 const day=value=>new Date(value).toISOString().slice(0,10);
 const same=(a,b)=>a.id===b.id||a.schoolId===b.schoolId&&a.date===b.date&&a.opponent.toLowerCase()===b.opponent.toLowerCase();
@@ -51,6 +52,7 @@ function publishSchool(previous,current,now,onConflict){
    return old;
   };
   if(row.schoolScore!==old.schoolScore||row.opponentScore!==old.opponentScore){
+   if(preferOrganizerScore(old,row))return row;
    if(!officialUpgrade)return conflict('confirmed final score conflict');
    return {...row,evidence:undefined};
   }
@@ -62,7 +64,7 @@ function publishSchool(previous,current,now,onConflict){
    if(prior?.stats&&player.stats&&Object.entries(player.stats).some(([k,v])=>prior.stats[k]!=null&&String(prior.stats[k])!==String(v)))return conflict('confirmed player statistics conflict');
    players.set(player.playerId,prior?.stats&&player.stats?{...prior,...player,stats:{...prior.stats,...player.stats}}:player);
   }
-  return {...row,players:[...players.values()]};
+  return {...row,sourceUrl:organizerFor(old)&&!row.players?.length?old.sourceUrl:row.sourceUrl,players:[...players.values()]};
  });
  for(const old of previous?.games||[])if(old.state==='post'&&!games.some(g=>same(g,old)))games.push(old);
  const mode=games.every(g=>g.bootstrap===true)?'verified-seed':'automatic';
@@ -131,16 +133,17 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   const isWasatch=schoolId==='wasatch-national';
   const scoreSource=isProvidence?BALLFROG_URL:isWasatch?WASATCH_MAXPREPS.url:prepUrl(schoolId);
   const scoreBase=records?.length?records:old?.games;
-  if(scoreSource&&scoreBase?.some(row=>row.schoolId===schoolId&&!row.scheduleStatus&&row.date<=day(now)&&
-      (row.state==='pre'||isProvidence&&row.sourceUrl?.startsWith('https://www.maxpreps.com/')))){
+  if(scoreSource&&scoreBase?.some(row=>row.schoolId===schoolId&&!row.scheduleStatus&&
+      (row.state==='pre'&&(isProvidence||row.date<=day(now))||
+       isProvidence&&row.sourceUrl?.startsWith('https://www.maxpreps.com/')))){
    const provider=isProvidence?'ballfrog':isWasatch?'maxpreps-finals':'neprep-finals';
    try{
     const body=await read(scoreSource);
-    const finals=isProvidence?parseBallfrog(body):isWasatch?
+    const finals=isProvidence?parseBallfrog(body,{includeSchedule:true,onWarning:message=>report(provider,'warning',message)}):isWasatch?
      parseMaxPreps(schoolId,body,scoreSource).filter(row=>row.state==='post'):parsePrepFinals(schoolId,body);
-    const confirmed=applyFinals(schoolId,scoreBase,finals,{onConflict:message=>report(provider,'warning',message)});
-    if(confirmed.updated||confirmed.conflicts)records=confirmed.games;
-    report(provider,'ok','explicit finals on registered team; matches on existing fixtures',confirmed.updated);
+    const confirmed=applyFinals(schoolId,scoreBase,finals,{now,onConflict:message=>report(provider,'warning',message)});
+    if(confirmed.updated||confirmed.conflicts||confirmed.tipoffs)records=confirmed.games;
+    report(provider,'ok',`${confirmed.tipoffs||0} exact varsity tipoffs enriched`,confirmed.updated);
    }catch(error){report(provider,'error',error.message);}
   }
   // Only follow links from the registered team page. Bound work and require a
@@ -171,6 +174,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report('nike-eybl',count?'ok':'pending',null,count);
    }catch(error){report('nike-eybl','error',error.message);}
   }
+  records=await collectOrganizers(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   // Media may only supplement an already known exact fixture. A single cached
   // listing is shared across every due school; only followed articles are read.
   if(mediaDue.has(schoolId)){
