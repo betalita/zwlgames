@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-09T06:35:23.516Z",
+  "generatedAt": "2026-12-09T07:04:50.651Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -652,70 +652,6 @@
       "schoolId": "providence-tn-varsity",
       "games": [
         {
-          "id": "c6e3b89962f8ea1c6e00d7fc0342c6e2",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-08",
-          "opponent": "Columbia Academy",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/columbia-academy-vs-providence-christian-academy-murfreesboro/12-8-2026/?c=abdedb76-554d-49c4-ac44-13235b35034c",
-          "state": "post",
-          "venue": "home",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null,
-          "schoolScore": 71,
-          "opponentScore": 51,
-          "players": [],
-          "bootstrap": false
-        },
-        {
-          "id": "26fbef1fb1c4bfe5e67fc5f3a435ae49",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-11",
-          "opponent": "MTCS",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "home",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null
-        },
-        {
-          "id": "450fcb11e2e9b6543226bd8062edf39b",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-18",
-          "opponent": "BGA *SENIOR NGT - Climb, Pep Band, Cheer",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "home",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null
-        },
-        {
-          "id": "0e4b53b5fe32444bef5ab4e719e12399",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-28",
-          "opponent": "Battle for Nashville",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "away",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null
-        },
-        {
-          "id": "74a06f9faa9f425a73594af65fb97707",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2027-01-05",
-          "opponent": "FCA",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "away",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null
-        },
-        {
           "id": "mp-7103774a-0aed-43c0-bb4a-c5e0464f22ff",
           "season": 2027,
           "schoolId": "providence-tn-varsity",
@@ -764,7 +700,8 @@
           "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/columbia-central-vs-providence-christian-academy-murfreesboro/11-23-2026/?c=de8b9ac4-6932-45be-83de-283181f60e63",
           "state": "post",
           "schoolScore": 67,
-          "opponentScore": 50
+          "opponentScore": 50,
+          "players": []
         },
         {
           "id": "mp-ea3813e1-3564-4f49-987e-de3c461a2740",
@@ -776,7 +713,8 @@
           "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/brentwood-vs-providence-christian-academy-murfreesboro/11-24-2026/?c=ea3813e1-3564-4f49-987e-de3c461a2740",
           "state": "post",
           "schoolScore": 68,
-          "opponentScore": 61
+          "opponentScore": 61,
+          "players": []
         },
         {
           "id": "mp-8b692b44-410b-40c6-8c2b-98f504dcf22e",
@@ -798,7 +736,8 @@
           "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/memphis-university-school-vs-providence-christian-academy-murfreesboro/12-4-2026/?c=fc89b273-dc37-4fc5-b596-a2b1edd5c3ef",
           "state": "post",
           "schoolScore": 76,
-          "opponentScore": 54
+          "opponentScore": 54,
+          "players": []
         },
         {
           "id": "mp-72bec45d-2e3d-4d87-886d-e936350bde1d",
@@ -810,7 +749,30 @@
           "sourceUrl": "https://www.maxpreps.com/inter-state/basketball/game/hazel-green-al-vs-providence-christian-academy-murfreesboro-tn/12-5-2026/?c=72bec45d-2e3d-4d87-886d-e936350bde1d",
           "state": "post",
           "schoolScore": 64,
-          "opponentScore": 45
+          "opponentScore": 45,
+          "players": []
+        },
+        {
+          "id": "mp-abdedb76-554d-49c4-ac44-13235b35034c",
+          "season": 2027,
+          "schoolId": "providence-tn-varsity",
+          "date": "2026-12-08",
+          "opponent": "Columbia Academy*",
+          "venue": "unknown",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/columbia-academy-vs-providence-christian-academy-murfreesboro/12-8-2026/?c=abdedb76-554d-49c4-ac44-13235b35034c",
+          "state": "post",
+          "schoolScore": 71,
+          "opponentScore": 51
+        },
+        {
+          "id": "mp-ec39b4af-fad2-4e95-9994-5e223c69a4ca",
+          "season": 2027,
+          "schoolId": "providence-tn-varsity",
+          "date": "2026-12-11",
+          "opponent": "MTCHS*",
+          "venue": "unknown",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/middle-tennessee-christian-murfreesboro-vs-providence-christian-academy-murfreesboro/12-11-2026/?c=ec39b4af-fad2-4e95-9994-5e223c69a4ca",
+          "state": "pre"
         },
         {
           "id": "mp-b322f2a7-dfce-42a9-b6e9-9daaf4076bb2",
@@ -820,6 +782,36 @@
           "opponent": "WSCN",
           "venue": "unknown",
           "sourceUrl": "https://www.maxpreps.com/inter-state/basketball/game/providence-christian-academy-murfreesboro-tn-vs-winston-salem-christian-national-nc/12-12-2026/?c=b322f2a7-dfce-42a9-b6e9-9daaf4076bb2",
+          "state": "pre"
+        },
+        {
+          "id": "mp-256348cf-e97d-4843-aee8-f03adb7b22c0",
+          "season": 2027,
+          "schoolId": "providence-tn-varsity",
+          "date": "2026-12-18",
+          "opponent": "Battle Ground Academy*",
+          "venue": "unknown",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/battle-ground-academy-franklin-vs-providence-christian-academy-murfreesboro/12-18-2026/?c=256348cf-e97d-4843-aee8-f03adb7b22c0",
+          "state": "pre"
+        },
+        {
+          "id": "mp-bc0577ff-7f1b-4ec7-8346-ede68a0f59bd",
+          "season": 2027,
+          "schoolId": "providence-tn-varsity",
+          "date": "2026-12-28",
+          "opponent": "Webb***",
+          "venue": "unknown",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/providence-christian-academy-murfreesboro-vs-webb-knoxville/12-28-2026/?c=bc0577ff-7f1b-4ec7-8346-ede68a0f59bd",
+          "state": "pre"
+        },
+        {
+          "id": "mp-061d5ead-9b78-4d10-a5d7-d26741429166",
+          "season": 2027,
+          "schoolId": "providence-tn-varsity",
+          "date": "2027-01-05",
+          "opponent": "FCA*",
+          "venue": "away",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/franklin-christian-academy-vs-providence-christian-academy-murfreesboro/1-5-2027/?c=061d5ead-9b78-4d10-a5d7-d26741429166",
           "state": "pre"
         },
         {
@@ -941,10 +933,26 @@
           "venue": "away",
           "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/grace-christian-academy-franklin-vs-providence-christian-academy-murfreesboro/2-5-2027/?c=492073a7-f8d0-492f-9329-5dde5024f9da",
           "state": "pre"
+        },
+        {
+          "id": "c6e3b89962f8ea1c6e00d7fc0342c6e2",
+          "schoolId": "providence-tn-varsity",
+          "season": 2027,
+          "date": "2026-12-08",
+          "opponent": "Columbia Academy",
+          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/columbia-academy-vs-providence-christian-academy-murfreesboro/12-8-2026/?c=abdedb76-554d-49c4-ac44-13235b35034c",
+          "state": "post",
+          "venue": "home",
+          "timeZone": "America/Chicago",
+          "scheduleStatus": null,
+          "schoolScore": 71,
+          "opponentScore": 51,
+          "players": [],
+          "bootstrap": false
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T06:35:23.516Z"
+      "fetchedAt": "2026-12-09T07:04:50.651Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2230,103 +2238,10 @@
   ],
   "sources": [
     {
-      "schoolId": "bella-vista",
-      "source": "school-ical",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
-      "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
       "schoolId": "providence-tn-varsity",
       "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 5
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-11; official MTCS; supplement MTCHS*; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-18; official BGA *SENIOR NGT - Climb, Pep Band, Cheer; supplement Battle Ground Academy*; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-28; official Battle for Nashville; supplement Webb***; manual identity check required"
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2351,229 +2266,26 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 2
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 29
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 16
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "patrick-school",
-      "source": "official",
-      "status": "pending",
-      "message": "awaiting a verified schedule for this exact squad",
-      "games": 0
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "official",
-      "status": "error",
-      "message": "official source HTTP 403"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 15
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-15; official Malvern Preparatory School; supplement Malvern Prep; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-09; official The Lawrenceville School; supplement Lawrenceville School*; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-13; official The Hun School of Princeton; supplement Hun*; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-16; official The Hill School; supplement Hill School*; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-20; official Perkiomen School (National Team); supplement Perkiomen School; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-26; official William Penn Charter School; supplement William Penn Charter; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-30; official The Haverford School; supplement Haverford School; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-02-03; official Perkiomen School (Prep Team); supplement Perkiomen School; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-02-04; official Hightstown High School; supplement Hightstown; manual identity check required"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 19
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2581,12 +2293,6 @@
     }
   ],
   "postgameChecks": {
-    "veritas-national:mp-3099d503-8efc-49eb-83ce-19d39d1db51d": {
-      "startsAt": "2026-11-24 12:00:00",
-      "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-12-01T06:42:39.665Z",
-      "attempts": 8
-    },
     "link-hs-elite:d07bc6785b535f01dd80cfe9a62deadc": {
       "startsAt": "2026-11-24 12:00:00",
       "sourceDate": "2026-11-24",
@@ -2726,9 +2432,9 @@
       "attempts": 1
     },
     "providence-tn-varsity:c6e3b89962f8ea1c6e00d7fc0342c6e2": {
-      "startsAt": "2026-12-09 01:30:00",
+      "startsAt": "2026-12-08 12:00:00",
       "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-09T06:35:23.516Z",
+      "lastCheckedAt": "2026-12-09T07:04:50.651Z",
       "attempts": 1
     }
   },
@@ -2742,7 +2448,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-09T06:35:23.516Z",
+      "attemptedAt": "2026-12-09T07:04:50.651Z",
       "status": "ok"
     },
     "veritas-national": {
