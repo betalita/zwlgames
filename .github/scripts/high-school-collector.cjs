@@ -18,7 +18,22 @@ const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./h
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const FILE='data/high-school-2026-27.json';
 const day=value=>new Date(value).toISOString().slice(0,10);
-const same=(a,b)=>a.id===b.id||a.schoolId===b.schoolId&&a.date===b.date&&a.opponent.toLowerCase()===b.opponent.toLowerCase();
+const maxPrepsId = /^mp-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
+function maxPrepsGame(row) {
+ const link = /^https:\/\/www\.maxpreps\.com\/[^?]+\/basketball\/game\/[^?]+\/\?c=([a-f0-9-]{36})(?:&|$)/i.exec(row.sourceUrl);
+ const linkedId = link && `mp-${link[1].toLowerCase()}`;
+ if (!maxPrepsId.test(row.id)) return linkedId;
+ return !linkedId || linkedId === row.id.toLowerCase() ? row.id.toLowerCase() : null;
+}
+function sameMaxPrepsGame(a, b) {
+ const sourceId = maxPrepsGame(a);
+ const name = row => row.opponent.replace(/\s*\*+$/, '').trim().toLowerCase();
+ return !!sourceId && sourceId === maxPrepsGame(b) &&
+  a.schoolId === b.schoolId && a.date === b.date && name(a) === name(b);
+}
+const same=(a,b)=>a.id===b.id||sameMaxPrepsGame(a,b)||
+ a.schoolId===b.schoolId&&a.date===b.date&&a.opponent.toLowerCase()===b.opponent.toLowerCase()&&
+ (!maxPrepsGame(a)||!maxPrepsGame(b)||maxPrepsGame(a)===maxPrepsGame(b));
 const checkKey=r=>`${r.schoolId}:${r.id}`;
 function timing(record,previous){
  const g=normalizeRecord(record),old=previous?.postgameChecks?.[checkKey(record)];
@@ -41,15 +56,15 @@ function publishSchool(previous,current,now,onConflict){
  }
  if(current.games.every(g=>g.bootstrap===true)&&previous?.games.some(g=>g.bootstrap!==true))
    return publishSchool(previous,null,now);
- const games=current.games.map(row=>{
-  const old=previous?.games.find(r=>same(r,row));
+ const preserveFinal = (row, old) => {
   if(!old||old.state!=='post')return row;
-  if(row.state==='pre')return old;
+  const retained = sameMaxPrepsGame(row, old) ? { ...old, id: row.id, opponent: row.opponent } : old;
+  if(row.state==='pre')return retained;
   const officialUpgrade=isMediaUrl(old.sourceUrl)&&!isMediaUrl(row.sourceUrl)&&row.date===old.date&&row.schoolId===old.schoolId&&row.opponent===old.opponent;
   const conflict=message=>{
    if(!onConflict)throw new Error(message);
    onConflict(row,message);
-   return old;
+   return old.id !== row.id && sameMaxPrepsGame(row, old) ? row : retained;
   };
   if(row.schoolScore!==old.schoolScore||row.opponentScore!==old.opponentScore){
    if(preferOrganizerScore(old,row))return row;
@@ -65,7 +80,18 @@ function publishSchool(previous,current,now,onConflict){
    players.set(player.playerId,prior?.stats&&player.stats?{...prior,...player,stats:{...prior.stats,...player.stats}}:player);
   }
   return {...row,sourceUrl:organizerFor(old)&&!row.players?.length?old.sourceUrl:row.sourceUrl,players:[...players.values()]};
- });
+ };
+ const games = current.games
+  .filter(row => !maxPrepsId.test(row.id) || !current.games.some(other =>
+   !maxPrepsId.test(other.id) && sameMaxPrepsGame(other, row)))
+  .map(row => {
+   const previousGames = previous?.games || [];
+   const prior = previousGames.find(old => old.id === row.id) || previousGames.find(old => same(old, row));
+   const alternatives = [...previousGames, ...current.games.filter(other => other !== row)]
+    .filter(old => old !== prior && old.id !== row.id && sameMaxPrepsGame(row, old));
+   const best = preserveFinal(row, prior);
+   return alternatives.reduce(preserveFinal, best);
+  });
  for(const old of previous?.games||[])if(old.state==='post'&&!games.some(g=>same(g,old)))games.push(old);
  const mode=games.every(g=>g.bootstrap===true)?'verified-seed':'automatic';
  const result={...current,mode,fetchedAt:mode==='verified-seed'?SEED_VERIFIED_AT:now.toISOString(),games};

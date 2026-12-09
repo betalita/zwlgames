@@ -74,6 +74,16 @@ test('a new schedule preserves a confirmed final and player statistics',()=>{
  assert.equal(publishSchool(previous,current,now).games[0].state,'post');
  assert.equal(publishSchool(previous,current,now).games[0].players[0].stats.PTS,12);
 });
+test('publication does not carry forward a MaxPreps copy marked with a district asterisk', () => {
+ const sourceUrl = 'https://www.maxpreps.com/tn/basketball/game/columbia-academy-vs-providence-christian-academy-murfreesboro/11-10-2026/?c=abdedb76-554d-49c4-ac44-13235b35034c';
+ const official = { ...game, opponent: 'Columbia Academy', date: '2026-11-10', state: 'post',
+  schoolScore: 71, opponentScore: 51, sourceUrl };
+ const alias = { ...official, id: 'mp-abdedb76-554d-49c4-ac44-13235b35034c',
+  opponent: 'Columbia Academy*', players: [{ playerId: 'liuzhenhe', stats: { PTS: 12 } }] };
+ const previous = { schoolId: official.schoolId, fetchedAt: '2026-11-11T10:00:00.000Z', games: [official, alias] };
+ const current = { schoolId: official.schoolId, games: [official] };
+ assert.deepEqual(publishSchool(previous, current, now).games, [{ ...official, players: alias.players }]);
+});
 test('a partial statistics update preserves earlier fields and omitted tracked players',()=>{
  const final={...game,date:'2026-11-10',state:'post',schoolScore:70,opponentScore:60,players:[{playerId:'liuzhenhe',stats:{PTS:12,REB:8,AST:2}}]};
  const previous={schoolId:'providence-tn-varsity',fetchedAt:'2026-11-11T10:00:00.000Z',games:[final]};
