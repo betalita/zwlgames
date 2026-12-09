@@ -77,9 +77,10 @@ test('MaxPreps reads both results and upcoming tables and locates the named Resu
   const table = (columns,rows) => '<table><thead><tr>'+columns.map(name=>'<th>'+name+'</th>').join('')+
     '</tr></thead><tbody>'+rows+'</tbody></table>';
   const final = row('Columbia Academy','12-8-2026','00000000-0000-0000-0000-000000000008','<td>W 71-51</td><td></td><td>Box Score</td>');
+  const loss = row('Baylor','11-20-2026','00000000-0000-0000-0000-000000000020','<td>L 60-44</td><td></td><td>Box Score</td>');
   const upcoming = row('MTCS','12-11-2026','00000000-0000-0000-0000-000000000011','<td></td><td>Preview Game</td>');
-  const page = root+table(['Date/Time','Opponent','Result','Watch','Game Info'],final)+
+  const page = root+table(['Date/Time','Opponent','Result','Watch','Game Info'],final+loss)+
     table(['Date/Time','Opponent','Watch','Game Info'],upcoming);
   assert.deepEqual(parseMaxPreps('providence-tn-varsity',page,scheduleUrl).map(game=>[game.opponent,game.state,game.schoolScore]),
-    [['Columbia Academy','post',71],['MTCS','pre',undefined]]);
+    [['Columbia Academy','post',71],['Baylor','post',44],['MTCS','pre',undefined]]);
 });

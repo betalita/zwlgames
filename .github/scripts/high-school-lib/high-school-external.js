@@ -47,8 +47,14 @@ function parseMaxPreps(schoolId,html,sourceUrl){
     const row={id:'mp-'+link[5],season:SEASON,schoolId,date,opponent,
       venue:/class="hat"[^>]*>\s*@/.test(td[1])?'away':'unknown',sourceUrl:new URL(link[1].replace(/&amp;/g,'&'),sourceUrl).href,state:score?'post':'pre'};
     if(/cancel|postpon/i.test(plain(raw))){row.state='pre';row.scheduleStatus=/cancel/i.test(plain(raw))?'cancelled':'postponed';}
-    if(score&&!row.scheduleStatus){row.schoolScore=Number(score[2]);row.opponentScore=Number(score[3]);
-      if((score[1].toUpperCase()==='W')!==(row.schoolScore>row.opponentScore)||row.schoolScore===row.opponentScore)throw new Error('MaxPreps result mismatch');}
+    if(score&&!row.scheduleStatus){
+      const first=Number(score[2]),second=Number(score[3]);
+      const won=score[1].toUpperCase()==='W';
+      if(first===second||won&&first<second)throw new Error('MaxPreps result mismatch');
+      // MaxPreps can show the winner's score first on a loss.
+      row.schoolScore=won?first:Math.min(first,second);
+      row.opponentScore=won?second:Math.max(first,second);
+    }
     // The page does not explicitly identify the timezone of every displayed
     // tipoff. Keep it unknown rather than applying the school's zone to travel.
     output.push(row);
