@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-09T17:42:37.316Z",
+  "generatedAt": "2026-12-09T19:27:54.947Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2327,16 +2327,6 @@
           "players": []
         },
         {
-          "id": "mp-410052c9-a920-430c-a98a-199dc242f596",
-          "season": 2027,
-          "schoolId": "peddie-varsity",
-          "date": "2026-12-12",
-          "opponent": "Milton Academy",
-          "venue": "away",
-          "sourceUrl": "https://www.maxpreps.com/inter-state/basketball/game/milton-academy-ma-vs-peddie-hightstown-nj/12-12-2026/?c=410052c9-a920-430c-a98a-199dc242f596",
-          "state": "pre"
-        },
-        {
           "id": "peddie-47034",
           "schoolId": "peddie-varsity",
           "season": 2027,
@@ -2374,84 +2364,46 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T10:24:18.633Z"
+      "fetchedAt": "2026-12-09T19:27:54.947Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 5
+      "games": 15
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-11; official MTCS; supplement MTCHS*; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-18; official BGA *SENIOR NGT - Climb, Pep Band, Cheer; supplement Battle Ground Academy*; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2026-12-28; official Battle for Nashville; supplement Webb***; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps-identity",
-      "status": "warning",
-      "message": "same-date opponent conflict: 2027-01-08; official Webb; supplement The Webb School*; manual identity check required"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "maxpreps",
-      "status": "ok",
-      "message": null,
-      "games": 26
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "warning",
-      "message": "2026-12-01 Franklin Road Academy*: Ballfrog 70-32, MaxPreps 72-32"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "18 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2576,8 +2528,8 @@
     "peddie-varsity:peddie-47034": {
       "startsAt": "2026-12-06 19:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-08T19:12:22.484Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-09T19:27:54.947Z",
+      "attempts": 6
     },
     "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
       "startsAt": "2026-12-04 12:00:00",
@@ -2640,7 +2592,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-09T10:24:18.633Z",
+      "attemptedAt": "2026-12-09T19:27:54.947Z",
       "status": "ok"
     }
   }
