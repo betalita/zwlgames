@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-09T14:12:35.273Z",
+  "generatedAt": "2026-12-09T15:42:35.406Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2046,7 +2046,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T10:24:18.633Z"
+      "fetchedAt": "2026-12-09T15:42:35.406Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2366,56 +2366,33 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
       "message": null,
-      "games": 0
+      "games": 16
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "error",
+      "message": "fetch failed"
+    },
+    {
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2468,8 +2445,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-08T15:42:18.543Z",
-      "attempts": 11
+      "lastCheckedAt": "2026-12-09T15:42:35.406Z",
+      "attempts": 12
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2596,7 +2573,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-09T10:24:18.633Z",
+      "attemptedAt": "2026-12-09T15:42:35.406Z",
       "status": "ok"
     },
     "phelps-national": {
