@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-09T19:27:54.947Z",
+  "generatedAt": "2026-12-09T20:42:41.627Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2059,7 +2059,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T15:42:35.406Z"
+      "fetchedAt": "2026-12-09T20:42:41.627Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2369,41 +2369,35 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 15
+      "games": 16
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2498,8 +2492,8 @@
     "link-hs-elite:437c819f15d5d15472ec0c8d15603d6e": {
       "startsAt": "2026-12-05 20:15:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-08T20:42:26.719Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-09T20:42:41.627Z",
+      "attempts": 9
     },
     "notre-dame-prep-ny:neprep-9534476": {
       "startsAt": "2026-12-05 23:00:00",
@@ -2584,7 +2578,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-09T15:42:35.406Z",
+      "attemptedAt": "2026-12-09T20:42:41.627Z",
       "status": "ok"
     },
     "phelps-national": {
