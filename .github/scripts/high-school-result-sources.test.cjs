@@ -81,3 +81,26 @@ test('Wasatch varsity source confirms only an exact, previously known game and r
  assert.equal(applyFinals(schoolId,[],verified).updated,0);
  assert.throws(() => parseMaxPreps(schoolId,html.replace('"Varsity"','"Junior Varsity"'),WASATCH_MAXPREPS.url),/identity/i);
 });
+
+test('Ballfrog accepts overtime and only recognized unprefixed varsity showcase finals', () => {
+  const finals = parseBallfrog(response(
+    event({ id: 251777, date: '2026-11-24', opponent: '(V) Brentwood (Thanksgiving Classic', result: 'W (OT) 68-61' }),
+    event({ id: 251781, date: '2026-12-05', opponent: 'Hazel Green HS (Bartlett Classic)', result: 'W 64-45' }),
+    event({ id: 2, opponent: 'Unclassified Boys Game', result: 'W 65-50' })
+  ));
+  const game = fixture({ date: '2026-11-24', opponent: 'Brentwood' });
+  const hazel = fixture({ id: 'hazel', date: '2026-12-05', opponent: 'Hazel Green' });
+  assert.deepEqual(finals.map(row => row.schoolScore), [68, 64]);
+  assert.deepEqual(applyFinals('providence-tn-varsity',[game,hazel],finals).games.map(row => row.schoolScore),[68,64]);
+});
+
+test('Ballfrog reports disagreement with a MaxPreps final and preserves the fixture without either score', () => {
+  const finals = parseBallfrog(response(event({ opponent:'(V) Franklin Road Academy', result:'W 70-32' })));
+  const game = fixture({ opponent: 'Franklin Road Academy*', sourceUrl: 'https://www.maxpreps.com/tn/example',
+    state: 'post', schoolScore: 72, opponentScore: 32 });
+  const warnings = [];
+  const result = applyFinals('providence-tn-varsity',[game],finals,{onConflict:warning=>warnings.push(warning)});
+  assert.equal(result.games[0].state,'pre');
+  assert.equal(result.games[0].schoolScore,undefined);
+  assert.match(warnings[0], /70-32.*72-32/);
+});

@@ -67,3 +67,19 @@ test('Peddie hosted doubleheaders exclude other schools and identify its own opp
  assert.equal(games[0].id,'peddie-47025');assert.equal(games[0].opponent,'The Kiski School (PA)');
  assert.equal(games[1].id,'peddie-47051');assert.equal(games[1].venue,'away');
 });
+
+test('MaxPreps reads both results and upcoming tables and locates the named Result column', () => {
+  const team = {schoolName:'Providence Christian Academy',year:'26-27',gender:'Boys',sport:'Basketball',level:'Varsity'};
+  const scheduleUrl = 'https://www.maxpreps.com/tn/murfreesboro/providence-christian-academy-lions/basketball/schedule/';
+  const root = '<script id="__NEXT_DATA__">' + JSON.stringify({props:{pageProps:{teamContext:{data:team}}}}) + '</script>';
+  const row = (opponent,date,id,after) => '<tr><td><a href="/game/'+date+'/?c='+id+'">Game</a></td>'+
+    '<td><span class="name">'+opponent+'</span></td>'+after+'</tr>';
+  const table = (columns,rows) => '<table><thead><tr>'+columns.map(name=>'<th>'+name+'</th>').join('')+
+    '</tr></thead><tbody>'+rows+'</tbody></table>';
+  const final = row('Columbia Academy','12-8-2026','00000000-0000-0000-0000-000000000008','<td>W 71-51</td><td></td><td>Box Score</td>');
+  const upcoming = row('MTCS','12-11-2026','00000000-0000-0000-0000-000000000011','<td></td><td>Preview Game</td>');
+  const page = root+table(['Date/Time','Opponent','Result','Watch','Game Info'],final)+
+    table(['Date/Time','Opponent','Watch','Game Info'],upcoming);
+  assert.deepEqual(parseMaxPreps('providence-tn-varsity',page,scheduleUrl).map(game=>[game.opponent,game.state,game.schoolScore]),
+    [['Columbia Academy','post',71],['MTCS','pre',undefined]]);
+});

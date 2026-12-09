@@ -23,18 +23,27 @@ function parseMaxPreps(schoolId,html,sourceUrl){
   if(context.schoolName!==mapping.name||context.year!=='26-27'||context.gender!=='Boys'||context.sport!=='Basketball'||context.level!=='Varsity')
     throw new Error('MaxPreps team/season identity mismatch');
   if(sourceUrl!==mapping.url)throw new Error('unverified MaxPreps source URL');
-  const table=/<table\b[^>]*>[\s\S]*?<thead>[\s\S]*?Date\/Time[\s\S]*?<\/thead>([\s\S]*?)<\/table>/i.exec(html)?.[1];
-  if(!table)throw new Error('MaxPreps schedule table missing');
+  const tables=[...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)].flatMap(([,table])=>{
+    const section=/<thead\b[^>]*>([\s\S]*?)<\/thead>([\s\S]*)/i.exec(table);
+    if(!section)return [];
+    const columns=cells(section[1]);
+    if(columns[0]!=='Date/Time')return [];
+    return [{rows:section[2],resultColumn:columns.findIndex(label=>label==='Result')}];
+  });
+  if(!tables.length)throw new Error('MaxPreps schedule table missing');
+  const rows=tables.flatMap(({rows,resultColumn})=>[...rows.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)]
+    .map(([,raw])=>({raw,resultColumn})));
   const output=[];
-  for(const match of table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)){
-    const raw=match[1],td=[...raw.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1]);
+  for(const {raw,resultColumn} of rows){
+    const td=[...raw.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>m[1]);
     if(td.length<2||/scrimmage/i.test(plain(raw)))continue;
     const link=/href="([^"]*\/([0-9]{1,2})-([0-9]{1,2})-(20\d\d)\/\?c=([a-f0-9-]{36}))"/i.exec(td[0]);
     const opponent=plain(/<span\b[^>]*class="name"[^>]*>([\s\S]*?)<\/span>/i.exec(td[1])?.[1]||'');
     if(!link||!opponent||/\bTBA|\bTBD|tournament|showcase/i.test(opponent))continue;
     const date=`${link[4]}-${link[2].padStart(2,'0')}-${link[3].padStart(2,'0')}`;
     if(date<'2026-07-01'||date>'2027-06-30')throw new Error('MaxPreps game season mismatch');
-    const score=/\b([WL])\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\b/i.exec(plain(td.at(-1)));
+    const scoreCell=td[resultColumn] ?? (td.length===3 ? td[2] : '');
+    const score=/^([WL])(?:\s*\((?:\d+)?OT\))?\s*(\d{1,3})\s*[-–]\s*(\d{1,3})(?:\s*\((?:\d+)?OT\))?$/i.exec(plain(scoreCell));
     const row={id:'mp-'+link[5],season:SEASON,schoolId,date,opponent,
       venue:/class="hat"[^>]*>\s*@/.test(td[1])?'away':'unknown',sourceUrl:new URL(link[1].replace(/&amp;/g,'&'),sourceUrl).href,state:score?'post':'pre'};
     if(/cancel|postpon/i.test(plain(raw))){row.state='pre';row.scheduleStatus=/cancel/i.test(plain(raw))?'cancelled':'postponed';}

@@ -131,14 +131,15 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   const isWasatch=schoolId==='wasatch-national';
   const scoreSource=isProvidence?BALLFROG_URL:isWasatch?WASATCH_MAXPREPS.url:prepUrl(schoolId);
   const scoreBase=records?.length?records:old?.games;
-  if(scoreSource&&scoreBase?.some(row=>row.schoolId===schoolId&&row.state==='pre'&&!row.scheduleStatus&&row.date<=day(now))){
+  if(scoreSource&&scoreBase?.some(row=>row.schoolId===schoolId&&!row.scheduleStatus&&row.date<=day(now)&&
+      (row.state==='pre'||isProvidence&&row.sourceUrl?.startsWith('https://www.maxpreps.com/')))){
    const provider=isProvidence?'ballfrog':isWasatch?'maxpreps-finals':'neprep-finals';
    try{
     const body=await read(scoreSource);
     const finals=isProvidence?parseBallfrog(body):isWasatch?
      parseMaxPreps(schoolId,body,scoreSource).filter(row=>row.state==='post'):parsePrepFinals(schoolId,body);
-    const confirmed=applyFinals(schoolId,scoreBase,finals);
-    if(confirmed.updated)records=confirmed.games;
+    const confirmed=applyFinals(schoolId,scoreBase,finals,{onConflict:message=>report(provider,'warning',message)});
+    if(confirmed.updated||confirmed.conflicts)records=confirmed.games;
     report(provider,'ok','explicit finals on registered team; matches on existing fixtures',confirmed.updated);
    }catch(error){report(provider,'error',error.message);}
   }

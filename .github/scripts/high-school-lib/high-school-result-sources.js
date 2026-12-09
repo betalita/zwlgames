@@ -15,8 +15,18 @@ const OPPONENT_ALIASES = {
   'phelps-national': { perkiomen: 'perkiomen school national (pa)', 'springdale prep': 'springdale preparatory school (md)' },
 };
 
+// These two unprefixed entries are corroborated by the tournament and team schedules.
+const REVIEWED_BARTLETT_VARSITY = new Map([
+  [128241, { date: '2026-12-04', opponent: 'Memphis University School (Bartlett Classic)' }],
+  [251781, { date: '2026-12-05', opponent: 'Hazel Green HS (Bartlett Classic)' }],
+]);
+
 function matchupKey(schoolId, date, opponent) {
-  const name = opponent.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+  let name = opponent.normalize('NFKC').toLowerCase().trim().replace(/\s+/g, ' ');
+  if (schoolId === 'providence-tn-varsity') {
+    name = name.replace(/\s*\((?:thanksgiving|bartlett) classic\)?$/, '').replace(/\*$/, '').trim();
+    if (name === 'hazel green hs') name = 'hazel green';
+  }
   return date + ':' + (OPPONENT_ALIASES[schoolId]?.[name] || name);
 }
 
@@ -39,9 +49,11 @@ function parseBallfrog(input) {
       throw Error('Ballfrog team identity mismatch');
     if (!Number.isInteger(event.id) || ids.has(event.id)) throw Error('invalid Ballfrog event ID');
     ids.add(event.id);
-    const opponent = /^\(V\)\s+(.+)$/.exec(event.opponent || '')?.[1]?.trim();
+    const reviewed = REVIEWED_BARTLETT_VARSITY.get(event.id);
+    const opponent = /^\(V\)\s+(.+)$/.exec(event.opponent || '')?.[1]?.trim() ??
+      (reviewed?.date === event.date && reviewed.opponent === event.opponent ? event.opponent : null);
     if (event.event_type !== 'game' || !opponent || event.result == null || /\bscrimmage\b/i.test(opponent)) continue;
-    const result = /^([WL])\s+(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(String(event.result).trim());
+    const result = /^([WL])(?:\s+\((?:\d+)?OT\))?\s+(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(String(event.result).trim());
     if (!result || !/^20\d\d-\d\d-\d\d$/.test(event.date) ||
       !Number.isFinite(Date.parse(event.date)) || new Date(event.date).toISOString().slice(0,10) !== event.date)
       throw Error('invalid Ballfrog result');
@@ -74,7 +86,7 @@ function parsePrepFinals(schoolId, html) {
   });
 }
 
-function applyFinals(schoolId, games, finals) {
+function applyFinals(schoolId, games, finals, { onConflict = () => {} } = {}) {
   const keyFor = row => matchupKey(schoolId, row.date, row.opponent);
   const byFixture = new Map();
   for (const final of finals) {
@@ -87,18 +99,29 @@ function applyFinals(schoolId, games, finals) {
     const key = keyFor(game);
     counts.set(key, (counts.get(key) || 0) + 1);
   }
-  let updated = 0;
+  let updated = 0, conflicts = 0;
   const result = games.map(game => {
-    if (game.schoolId !== schoolId || game.season !== SEASON || game.scheduleStatus || game.state === 'post') return game;
+    if (game.schoolId !== schoolId || game.season !== SEASON || game.scheduleStatus) return game;
     const key = keyFor(game);
     const final = byFixture.get(key);
     if (!final || counts.get(key) !== 1) return game;
     const { schoolScore, opponentScore, sourceUrl, localTime, timeZone } = final;
+    if (game.state === 'post') {
+      const disagreement = schoolScore !== game.schoolScore || opponentScore !== game.opponentScore;
+      if (sourceUrl !== BALLFROG_URL || !disagreement || !game.sourceUrl?.startsWith('https://www.maxpreps.com/')) return game;
+      onConflict(`${game.date} ${game.opponent}: Ballfrog ${schoolScore}-${opponentScore}, MaxPreps ${game.schoolScore}-${game.opponentScore}`);
+      const pending = { ...game, state: 'pre' };
+      delete pending.schoolScore;
+      delete pending.opponentScore;
+      delete pending.players;
+      conflicts++;
+      return pending;
+    }
     updated++;
     return { ...game, state: 'post', schoolScore, opponentScore, sourceUrl, bootstrap: false,
       ...(localTime && timeZone ? { localTime, timeZone } : {}) };
   });
-  return { games: result, updated };
+  return { games: result, updated, ...(conflicts ? { conflicts } : {}) };
 }
 
 module.exports = { BALLFROG_URL, prepUrl, parseBallfrog, parsePrepFinals, applyFinals };
