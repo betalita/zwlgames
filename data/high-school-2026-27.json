@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-09T07:09:50.210Z",
+  "generatedAt": "2026-12-09T07:28:44.384Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -324,7 +324,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -681,7 +681,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -700,7 +700,8 @@
           "schoolScore": 71,
           "opponentScore": 51,
           "players": [],
-          "bootstrap": false
+          "bootstrap": false,
+          "localTime": "19:30"
         },
         {
           "id": "26fbef1fb1c4bfe5e67fc5f3a435ae49",
@@ -708,11 +709,13 @@
           "season": 2027,
           "date": "2026-12-11",
           "opponent": "MTCS",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
           "state": "pre",
           "venue": "home",
           "timeZone": "America/Chicago",
-          "scheduleStatus": null
+          "scheduleStatus": null,
+          "localTime": "19:30",
+          "bootstrap": false
         },
         {
           "id": "450fcb11e2e9b6543226bd8062edf39b",
@@ -720,11 +723,13 @@
           "season": 2027,
           "date": "2026-12-18",
           "opponent": "BGA *SENIOR NGT - Climb, Pep Band, Cheer",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
           "state": "pre",
           "venue": "home",
           "timeZone": "America/Chicago",
-          "scheduleStatus": null
+          "scheduleStatus": null,
+          "localTime": "19:30",
+          "bootstrap": false
         },
         {
           "id": "0e4b53b5fe32444bef5ab4e719e12399",
@@ -761,6 +766,8 @@
           "state": "post",
           "schoolScore": 61,
           "opponentScore": 52,
+          "localTime": "19:00",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -774,6 +781,8 @@
           "state": "post",
           "schoolScore": 52,
           "opponentScore": 73,
+          "localTime": "18:00",
+          "timeZone": "America/New_York",
           "players": []
         },
         {
@@ -787,6 +796,8 @@
           "state": "post",
           "schoolScore": 44,
           "opponentScore": 60,
+          "localTime": "18:00",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -800,6 +811,8 @@
           "state": "post",
           "schoolScore": 67,
           "opponentScore": 50,
+          "localTime": "12:00",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -813,6 +826,8 @@
           "state": "post",
           "schoolScore": 68,
           "opponentScore": 61,
+          "localTime": "09:00",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -836,6 +851,8 @@
           "state": "post",
           "schoolScore": 76,
           "opponentScore": 54,
+          "localTime": "18:30",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -849,6 +866,8 @@
           "state": "post",
           "schoolScore": 64,
           "opponentScore": 45,
+          "localTime": "11:30",
+          "timeZone": "America/Chicago",
           "players": []
         },
         {
@@ -878,8 +897,11 @@
           "date": "2027-01-09",
           "opponent": "Grace Christian Academy*",
           "venue": "unknown",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/grace-christian-academy-franklin-vs-providence-christian-academy-murfreesboro/1-9-2027/?c=191d849a-e536-41c3-a69f-73877d375d69",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-aca18d78-4189-4775-a5a7-1d7373b8bace",
@@ -888,8 +910,11 @@
           "date": "2027-01-12",
           "opponent": "Franklin Road Academy*",
           "venue": "unknown",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/franklin-road-academy-nashville-vs-providence-christian-academy-murfreesboro/1-12-2027/?c=aca18d78-4189-4775-a5a7-1d7373b8bace",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-80b9f2c2-f3d7-4653-bf95-6b5fdd9a8ba6",
@@ -898,8 +923,11 @@
           "date": "2027-01-15",
           "opponent": "Zion Christian Academy*",
           "venue": "unknown",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/providence-christian-academy-murfreesboro-vs-zion-christian-academy-columbia/1-15-2027/?c=80b9f2c2-f3d7-4653-bf95-6b5fdd9a8ba6",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-bbb1e976-73b3-4ccd-b010-a607dd47e959",
@@ -918,8 +946,11 @@
           "date": "2027-01-19",
           "opponent": "Columbia Academy*",
           "venue": "away",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/columbia-academy-vs-providence-christian-academy-murfreesboro/1-19-2027/?c=25c3e86c-102c-400a-961e-448e11f85e09",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-52b08bcb-1fac-4278-afc2-5c782eba01ee",
@@ -938,8 +969,11 @@
           "date": "2027-01-26",
           "opponent": "Battle Ground Academy*",
           "venue": "away",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/battle-ground-academy-franklin-vs-providence-christian-academy-murfreesboro/1-26-2027/?c=94a4d9b4-d3a1-4cce-ab99-527c1d8fd7b1",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-596f8d26-b90c-494f-b854-e804a37577d9",
@@ -958,8 +992,11 @@
           "date": "2027-01-30",
           "opponent": "Zion Christian Academy*",
           "venue": "away",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/providence-christian-academy-murfreesboro-vs-zion-christian-academy-columbia/1-30-2027/?c=8df9751d-8386-46c1-b331-8ec09d2a162c",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-a24baa53-04a4-4554-bc12-5e1357fc7679",
@@ -978,8 +1015,11 @@
           "date": "2027-02-05",
           "opponent": "Grace Christian Academy*",
           "venue": "away",
-          "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/grace-christian-academy-franklin-vs-providence-christian-academy-murfreesboro/2-5-2027/?c=492073a7-f8d0-492f-9329-5dde5024f9da",
-          "state": "pre"
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "localTime": "19:30",
+          "timeZone": "America/Chicago",
+          "bootstrap": false
         },
         {
           "id": "mp-abdedb76-554d-49c4-ac44-13235b35034c",
@@ -995,7 +1035,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1316,10 +1356,49 @@
           "venue": "home",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "tarkanian-44055224",
+          "schoolId": "veritas-national",
+          "date": "2026-12-15",
+          "opponent": "Central Pointe",
+          "season": 2027,
+          "timeZone": "America/Los_Angeles",
+          "localTime": "14:20",
+          "venue": "neutral",
+          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
+          "state": "pre",
+          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
+        },
+        {
+          "id": "tarkanian-44055249",
+          "schoolId": "veritas-national",
+          "date": "2026-12-16",
+          "opponent": "Dynamic Prep",
+          "season": 2027,
+          "timeZone": "America/Los_Angeles",
+          "localTime": "18:20",
+          "venue": "neutral",
+          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
+          "state": "pre",
+          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
+        },
+        {
+          "id": "tarkanian-44055276",
+          "schoolId": "veritas-national",
+          "date": "2026-12-17",
+          "opponent": "Iowa United Black",
+          "season": 2027,
+          "timeZone": "America/Los_Angeles",
+          "localTime": "17:00",
+          "venue": "neutral",
+          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
+          "state": "pre",
+          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1486,10 +1565,10 @@
           "timeZone": "America/New_York",
           "localTime": "18:20",
           "state": "post",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
-          "schoolScore": 50,
-          "opponentScore": 91,
-          "players": []
+          "sourceUrl": "https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511",
+          "schoolScore": 51,
+          "opponentScore": 90,
+          "bootstrap": false
         },
         {
           "id": "neprep-9534476",
@@ -1503,9 +1582,10 @@
           "timeZone": "America/New_York",
           "localTime": "18:00",
           "state": "post",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
+          "sourceUrl": "https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511",
           "schoolScore": 58,
           "opponentScore": 64,
+          "bootstrap": false,
           "players": []
         },
         {
@@ -1520,10 +1600,10 @@
           "timeZone": "America/New_York",
           "localTime": "15:45",
           "state": "post",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
-          "schoolScore": 56,
+          "sourceUrl": "https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511",
+          "schoolScore": 53,
           "opponentScore": 77,
-          "players": []
+          "bootstrap": false
         },
         {
           "id": "neprep-9925103",
@@ -1751,10 +1831,36 @@
           "timeZone": "America/New_York",
           "state": "pre",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+        },
+        {
+          "id": "basketbull-43456908",
+          "schoolId": "notre-dame-prep-ny",
+          "date": "2026-12-19",
+          "opponent": "Masters International Prep",
+          "season": 2027,
+          "timeZone": "America/New_York",
+          "localTime": "18:20",
+          "venue": "neutral",
+          "location": "BasketBull HoopsFest, University of Saint Joseph, West Hartford, CT",
+          "state": "pre",
+          "sourceUrl": "https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272"
+        },
+        {
+          "id": "basketbull-43456957",
+          "schoolId": "notre-dame-prep-ny",
+          "date": "2026-12-20",
+          "opponent": "St. Thomas More Prep",
+          "season": 2027,
+          "timeZone": "America/New_York",
+          "localTime": "13:15",
+          "venue": "neutral",
+          "location": "BasketBull HoopsFest, University of Saint Joseph, West Hartford, CT",
+          "state": "pre",
+          "sourceUrl": "https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1961,7 +2067,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2276,7 +2382,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-09T07:09:50.210Z"
+      "fetchedAt": "2026-12-09T07:28:44.384Z"
     }
   ],
   "sources": [
@@ -2312,7 +2418,7 @@
       "schoolId": "wasatch-national",
       "source": "maxpreps-finals",
       "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
+      "message": "0 exact varsity tipoffs enriched",
       "games": 0
     },
     {
@@ -2332,30 +2438,27 @@
     {
       "schoolId": "wasatch-national",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "wasatch-national",
       "source": "verified-media",
-      "status": "ok",
-      "message": null,
-      "games": 1
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2399,29 +2502,26 @@
       "schoolId": "providence-tn-varsity",
       "source": "ballfrog",
       "status": "ok",
-      "message": "explicit finals on registered team; matches on existing fixtures",
+      "message": "17 exact varsity tipoffs enriched",
       "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2459,6 +2559,13 @@
       "games": 14
     },
     {
+      "schoolId": "veritas-national",
+      "source": "organizer",
+      "status": "ok",
+      "message": "Tarkanian Classic Prep",
+      "games": 0
+    },
+    {
       "schoolId": "notre-dame-prep-ny",
       "source": "neprep",
       "status": "ok",
@@ -2467,24 +2574,35 @@
     },
     {
       "schoolId": "notre-dame-prep-ny",
+      "source": "organizer",
+      "status": "ok",
+      "message": "2026 ZG Prep Classic",
+      "games": 3
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "organizer",
+      "status": "ok",
+      "message": "BasketBull HoopsFest 2026",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2511,23 +2629,20 @@
     {
       "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "link-hs-elite",
@@ -2620,23 +2735,20 @@
     {
       "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2780,9 +2892,9 @@
       "attempts": 2
     },
     "wasatch-national:seed2027-wasatch-pineview": {
-      "startsAt": "2026-12-08 12:00:00",
+      "startsAt": "2026-12-09 02:00:00",
       "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-09T05:12:54.805Z",
+      "lastCheckedAt": "2026-12-09T07:28:44.384Z",
       "attempts": 1
     },
     "providence-tn-varsity:c6e3b89962f8ea1c6e00d7fc0342c6e2": {
@@ -2800,35 +2912,35 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-09T07:09:50.210Z",
+      "attemptedAt": "2026-12-09T07:28:44.384Z",
       "status": "ok"
     }
   }
