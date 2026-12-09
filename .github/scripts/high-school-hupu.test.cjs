@@ -64,3 +64,20 @@ test('Hupu primary result rejects any unsupported fields or DNP', () => {
   assert.throws(() => normalizeRecord({ ...result, players: [{ ...first, stats: { ...first.stats, BLK: 8 } }, second] }), /provenance/);
   assert.throws(() => normalizeRecord({ ...result, players: [first, { playerId: second.playerId, dnp: true, reason: 'fake' }] }), /provenance/);
 });
+
+test('Hupu retains a friendly final after a nested photo and matches the timed Wasatch fixture', () => {
+  const id = '644518312';
+  const link = 'https://bbs.hupu.com/' + id + '.html';
+  const wasatch = require('./high-school-lib/high-school-schedule-seeds').SEEDS.find(game => game.id === 'seed2027-wasatch-pineview');
+  const page = html({tid:id,url:'/'+id+'.html',createdAt:Date.parse('2026-12-09T05:34:46Z'),
+    title:'热身赛：张懿赵杰全场31分',
+    content:'<p><p><p><img src="/photo"></p>虎扑12月09日讯&nbsp;&nbsp;热身赛：Wasatch&nbsp;Academy80-35&nbsp;Pine&nbsp;View。</p>'+
+      '<p>本场比赛，中国球员张懿赵杰全场比赛得到31分4篮板3抢断2助攻1盖帽。</p></p>'});
+  const evidence = parseMediaPage(page,link);
+  assert.equal(evidence.paragraphs[0],'虎扑12月09日讯 热身赛：Wasatch Academy80-35 Pine View。');
+  const result = inspectMediaResult(evidence,[wasatch],new Date('2026-12-09T07:00:00Z')).result;
+  assert.ok(result);
+  assert.equal(wasatch.localTime,'19:00');
+  assert.deepEqual([result.schoolScore,result.opponentScore],[80,35]);
+  assert.deepEqual(result.players[0].stats,{PTS:'31',REB:'4',STL:'3',AST:'2',BLK:'1'});
+});

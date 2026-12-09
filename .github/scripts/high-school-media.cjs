@@ -29,7 +29,9 @@ function parseHupuPage(input,sourceUrl){
    !HUPU_AUTHORS[thread.authorId].includes(thread.fid)||typeof thread.content!=='string'||
    typeof thread.title!=='string'||!Number.isInteger(thread.createdAt))return null;
  const title=plain(thread.title),instant=new Date(thread.createdAt);
- const paragraphs=[...thread.content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+ // The first post sometimes nests a photo-only paragraph before the score.
+ const content=thread.content.replace(/<p\b[^>]*>\s*(?:<img\b[^>]*>\s*)+<\/p>/gi,'');
+ const paragraphs=[...content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
   .map(m=>plain(m[1])).filter(p=>p&&!/^来源[：:]|^视频来源|^图片来源/.test(p));
  if(!title||!Number.isFinite(instant.getTime())||!paragraphs.length||paragraphs.length>12||
    paragraphs.some(p=>p.length>1000)||paragraphs.join('\n').length>4000)return null;

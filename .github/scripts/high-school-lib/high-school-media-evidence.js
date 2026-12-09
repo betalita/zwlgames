@@ -5,7 +5,7 @@ const EXTRA_SCHOOLS={'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vis
 const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas Academy'],
  'wasatch-national':['Wasatch Academy','瓦萨奇学院']};
 // Aliases are reviewed against registered fixtures and the corresponding reports.
-const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy']};
+const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View']};
 const decoded=value=>String(value||'').normalize('NFKC');
 const HUPU_AUTHORS=Object.freeze({'56098302':['24','5073']});
 const isHupuUrl=value=>/^https:\/\/bbs\.hupu\.com\/[1-9]\d{6,10}\.html$/.test(value);
@@ -50,18 +50,19 @@ function hupuScore(e,record){
  const found=[];
  let scoreLines=0;
  for(const paragraph of e.paragraphs){
-  const match=/^虎扑(\d{1,2})月(\d{1,2})日讯\s+(?:EYBL(?: Scholastic)?(?:联赛)?|美高(?:篮球|赛事)?):\s*(.+?)\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*(.+?)[。.]?$/.exec(decoded(paragraph));
+  const match=/^虎扑(\d{1,2})月(\d{1,2})日讯\s+(EYBL(?: Scholastic)?(?:联赛)?|美高(?:篮球|赛事)?|热身赛):\s*(.+?)\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*(.+?)[。.]?$/.exec(decoded(paragraph));
   if(!match||Number(match[1])!==Number(day.slice(5,7))||Number(match[2])!==Number(day.slice(8)))continue;
   scoreLines++;
-  const [, , , first,a,b,second]=match;
+  const [, , , competition,first,a,b,second]=match;
+  const friendly=competition==='热身赛';
   if(a===b||Number(a)>250||Number(b)>250)continue;
-  if(exactName(first,hupuNames(record.schoolId))&&exactName(second,opponent))found.push([Number(a),Number(b)]);
-  if(exactName(first,opponent)&&exactName(second,hupuNames(record.schoolId)))found.push([Number(b),Number(a)]);
+  if(exactName(first,hupuNames(record.schoolId))&&exactName(second,opponent))found.push({score:[Number(a),Number(b)],friendly});
+  if(exactName(first,opponent)&&exactName(second,hupuNames(record.schoolId)))found.push({score:[Number(b),Number(a)],friendly});
  }
- return {score:found.length===1?found[0]:null,scoreLines};
+ return {score:null,scoreLines,...(found.length===1?found[0]:{})};
 }
 
-function hupuPlayerStats(e,member,score,allowUnnamedTeam){
+function hupuPlayerStats(e,member,score,allowUnnamedTeam,requireFullGame){
  if(!contains(e.title,member.name))return null;
  const matching=[];
  for(const paragraph of e.paragraphs){
@@ -73,6 +74,7 @@ function hupuPlayerStats(e,member,score,allowUnnamedTeam){
   const team=/^\s*\(([^()]+)\)/.exec(body);
   if(team?!exactName(team[1],hupuNames(member.schoolId)):!allowUnnamedTeam)continue;
   const metrics=body.slice(team?.[0].length||0).trim().replace(/[。.]$/,'');
+  if(requireFullGame&&!/^全场(?:比赛)?\s*(?:得到|贡献|拿下|砍下|\d)/.test(metrics))continue;
   const values={};
   const labels={'分':'PTS','篮板':'REB','助攻':'AST','抢断':'STL','盖帽':'BLK','失误':'TO','犯规':'PF'};
   let valid=true;
@@ -81,7 +83,7 @@ function hupuPlayerStats(e,member,score,allowUnnamedTeam){
    if(match&&values.MIN==null){values.MIN=match[1];continue;}
    match=/^(?:(全场|投篮|三分|罚球)\s*)?(\d{1,3})\s*(?:(?:投|罚)\s*(\d{1,3})\s*中|中\s*(\d{1,3}))$/.exec(clause);
    if(match){const label=match[1]==='三分'?'3PT':match[1]==='罚球'?'FT':'FG';if(values[label]==null){values[label]=(match[3]||match[4])+'-'+match[2];continue;}}
-   const summary=clause.replace(/^(?:得到|贡献|拿下|砍下)\s*/,'');
+   const summary=clause.replace(/^(?:全场(?:比赛)?\s*)?(?:得到|贡献|拿下|砍下)\s*/,'');
    const fields=[...summary.matchAll(/(\d{1,3})\s*(?:次|个)?\s*(分|篮板|助攻|抢断|盖帽|失误|犯规)/g)];
    if(fields.length&&fields.map(field=>field[0]).join('')===summary&&fields.every(field=>values[labels[field[2]]]==null)&&
      new Set(fields.map(field=>field[2])).size===fields.length){
@@ -164,7 +166,7 @@ function matchRecord(e,record){
  const {score}=reported;if(!score)return null;
  const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
  const candidates=members.map(member=>({member,stats:hupu?
-  hupuPlayerStats(e,member,score[member.schoolId===record.schoolId?0:1],members.length===1&&reported.scoreLines===1):
+  hupuPlayerStats(e,member,score[member.schoolId===record.schoolId?0:1],members.length===1&&reported.scoreLines===1,reported.friendly):
   playerStats(e,member,record,score[0])})).filter(p=>p.stats);
  if(!candidates.length)return null;
  const players=candidates.map(({member,stats})=>({playerId:member.id,stats,statSources:Object.fromEntries(Object.keys(stats).map(k=>[k,e.sourceUrl]))}));
