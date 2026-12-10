@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-10T17:43:37.413Z",
+  "generatedAt": "2026-12-10T20:28:41.310Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1777,7 +1777,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-10T15:43:38.078Z"
+      "fetchedAt": "2026-12-10T20:28:41.310Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2087,48 +2087,35 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 6
+      "games": 16
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "4 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2147,12 +2134,6 @@
       "sourceDate": "2026-11-28",
       "lastCheckedAt": "2026-12-06T05:13:24.513Z",
       "attempts": 11
-    },
-    "providence-tn-varsity:a9a2fe3d8f620800c8b9d52ab9dbd98f": {
-      "startsAt": "2026-12-01 12:00:00",
-      "sourceDate": "2026-12-01",
-      "lastCheckedAt": "2026-12-02T20:10:48.077Z",
-      "attempts": 4
     },
     "phelps-national:phelps-8523": {
       "startsAt": "2026-12-02 19:30:00",
@@ -2211,8 +2192,8 @@
     "link-hs-elite:437c819f15d5d15472ec0c8d15603d6e": {
       "startsAt": "2026-12-05 20:15:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-09T20:42:41.627Z",
-      "attempts": 9
+      "lastCheckedAt": "2026-12-10T20:28:41.310Z",
+      "attempts": 10
     },
     "notre-dame-prep-ny:neprep-9534476": {
       "startsAt": "2026-12-05 23:00:00",
@@ -2297,7 +2278,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-10T15:43:38.078Z",
+      "attemptedAt": "2026-12-10T20:28:41.310Z",
       "status": "ok"
     },
     "phelps-national": {
