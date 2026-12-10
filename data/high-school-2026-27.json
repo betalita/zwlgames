@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-10T02:12:49.225Z",
+  "generatedAt": "2026-12-10T05:13:24.677Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2068,64 +2068,50 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-10T01:31:47.333Z"
+      "fetchedAt": "2026-12-10T05:13:24.677Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
+      "schoolId": "peddie-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
+      "message": null,
+      "games": 15
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "ok",
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
     }
   ],
   "postgameChecks": {
@@ -2252,14 +2238,14 @@
     "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
       "startsAt": "2026-12-04 12:00:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-09T05:33:38.597Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-10T05:13:24.677Z",
+      "attempts": 4
     },
     "peddie-varsity:mp-af99375a-dac3-4993-af66-4d436b4c5336": {
       "startsAt": "2026-12-06 12:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-09T05:33:38.597Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-10T05:13:24.677Z",
+      "attempts": 3
     },
     "wasatch-national:seed2027-wasatch-pineview": {
       "startsAt": "2026-12-09 02:00:00",
@@ -2310,7 +2296,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-10T01:31:47.333Z",
+      "attemptedAt": "2026-12-10T05:13:24.677Z",
       "status": "ok"
     }
   }
