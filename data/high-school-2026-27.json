@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-10T05:13:24.677Z",
+  "generatedAt": "2026-12-10T15:43:38.078Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1763,7 +1763,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-10T01:31:47.333Z"
+      "fetchedAt": "2026-12-10T15:43:38.078Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2073,41 +2073,35 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 15
+      "games": 16
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2115,18 +2109,6 @@
     }
   ],
   "postgameChecks": {
-    "link-hs-elite:d07bc6785b535f01dd80cfe9a62deadc": {
-      "startsAt": "2026-11-24 12:00:00",
-      "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
-      "attempts": 11
-    },
-    "providence-tn-varsity:mp-ea3813e1-3564-4f49-987e-de3c461a2740": {
-      "startsAt": "2026-11-24 12:00:00",
-      "sourceDate": "2026-11-24",
-      "lastCheckedAt": "2026-12-02T05:15:23.033Z",
-      "attempts": 11
-    },
     "link-hs-elite:0a0885caad1b788c5a28b612dfb41eeb": {
       "startsAt": "2026-11-27 12:00:00",
       "sourceDate": "2026-11-27",
@@ -2160,8 +2142,8 @@
     "link-hs-elite:2bbe362e824e7ea231409ffa480073bc": {
       "startsAt": "2026-12-04 15:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-09T15:42:35.406Z",
-      "attempts": 12
+      "lastCheckedAt": "2026-12-10T15:43:38.078Z",
+      "attempts": 13
     },
     "veritas-national:nike-25432d59-e6b7-58a0-b5c4-0f8e49b32c40": {
       "startsAt": "2026-12-04 15:00:00",
@@ -2288,7 +2270,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-10T01:31:47.333Z",
+      "attemptedAt": "2026-12-10T15:43:38.078Z",
       "status": "ok"
     },
     "phelps-national": {
