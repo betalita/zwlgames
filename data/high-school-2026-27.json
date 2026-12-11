@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T13:31:05.602Z",
+  "generatedAt": "2026-12-11T13:39:03.250Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -360,7 +360,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -753,7 +753,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -960,7 +960,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1313,7 +1313,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1764,7 +1764,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1971,7 +1971,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2276,7 +2276,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:31:05.602Z"
+      "fetchedAt": "2026-12-11T13:39:03.250Z"
     }
   ],
   "sources": [
@@ -2338,22 +2338,16 @@
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644563062.html"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "wasatch-national",
@@ -2399,8 +2393,9 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2481,8 +2476,9 @@
     {
       "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2523,8 +2519,9 @@
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "link-hs-elite",
@@ -2576,8 +2573,9 @@
     {
       "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "peddie-varsity",
@@ -2735,35 +2733,35 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-11T13:31:05.602Z",
+      "attemptedAt": "2026-12-11T13:39:03.250Z",
       "status": "ok"
     }
   }
