@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T23:13:32.623Z",
+  "generatedAt": "2026-12-11T23:43:31.738Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1501,7 +1501,6 @@
           "sourceUrl": "https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511",
           "schoolScore": 58,
           "opponentScore": 64,
-          "bootstrap": false,
           "players": []
         },
         {
@@ -1738,7 +1737,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T23:13:32.623Z"
+      "fetchedAt": "2026-12-11T23:43:31.738Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -2309,14 +2308,6 @@
       "source": "publication",
       "status": "warning",
       "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
       "gameId": "neprep-9752685",
       "message": "confirmed final score conflict"
     }
@@ -2355,8 +2346,8 @@
     "notre-dame-prep-ny:neprep-9860994": {
       "startsAt": "2026-12-04 23:20:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-10T23:43:48.509Z",
-      "attempts": 13
+      "lastCheckedAt": "2026-12-11T23:43:31.738Z",
+      "attempts": 14
     },
     "peddie-varsity:peddie-47025": {
       "startsAt": "2026-12-05 00:00:00",
@@ -2479,7 +2470,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-11T23:13:32.623Z",
+      "attemptedAt": "2026-12-11T23:43:31.738Z",
       "status": "ok"
     },
     "link-hs-elite": {
