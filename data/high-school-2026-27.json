@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T05:13:59.650Z",
+  "generatedAt": "2026-12-11T08:14:06.777Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1971,7 +1971,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T05:13:59.650Z"
+      "fetchedAt": "2026-12-11T08:14:06.777Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2314,47 +2314,6 @@
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 15
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
     }
   ],
   "postgameChecks": {
@@ -2499,8 +2458,8 @@
     "link-hs-elite:a8613128a891cae34d30a18af80f5491": {
       "startsAt": "2026-12-10 12:00:00",
       "sourceDate": "2026-12-10",
-      "lastCheckedAt": "2026-12-11T05:13:59.650Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-11T08:14:06.777Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2525,7 +2484,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-11T05:13:59.650Z",
+      "attemptedAt": "2026-12-11T08:14:06.777Z",
       "status": "ok"
     },
     "phelps-national": {
