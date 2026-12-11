@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T17:43:24.733Z",
+  "generatedAt": "2026-12-11T19:13:33.351Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2276,53 +2276,46 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:39:03.250Z"
+      "fetchedAt": "2026-12-11T19:13:33.351Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 6
+      "games": 15
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "4 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2429,8 +2422,8 @@
     "peddie-varsity:peddie-47034": {
       "startsAt": "2026-12-06 19:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-11T00:13:51.593Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-11T19:13:33.351Z",
+      "attempts": 8
     },
     "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
       "startsAt": "2026-12-04 12:00:00",
@@ -2505,7 +2498,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-11T13:39:03.250Z",
+      "attemptedAt": "2026-12-11T19:13:33.351Z",
       "status": "ok"
     }
   }
