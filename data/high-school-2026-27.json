@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T19:13:33.351Z",
+  "generatedAt": "2026-12-11T20:13:27.149Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1971,7 +1971,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T15:43:22.064Z"
+      "fetchedAt": "2026-12-11T20:13:27.149Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2281,41 +2281,35 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 15
+      "games": 16
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2334,12 +2328,6 @@
       "sourceDate": "2026-11-28",
       "lastCheckedAt": "2026-12-06T05:13:24.513Z",
       "attempts": 11
-    },
-    "phelps-national:phelps-8523": {
-      "startsAt": "2026-12-02 19:30:00",
-      "sourceDate": "2026-12-02",
-      "lastCheckedAt": "2026-12-03T19:43:10.881Z",
-      "attempts": 8
     },
     "providence-tn-varsity:mp-8b692b44-410b-40c6-8c2b-98f504dcf22e": {
       "startsAt": "2026-12-01 12:00:00",
@@ -2464,8 +2452,8 @@
     "link-hs-elite:a8613128a891cae34d30a18af80f5491": {
       "startsAt": "2026-12-10 12:00:00",
       "sourceDate": "2026-12-10",
-      "lastCheckedAt": "2026-12-11T14:13:28.947Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-11T20:13:27.149Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -2490,7 +2478,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-11T15:43:22.064Z",
+      "attemptedAt": "2026-12-11T20:13:27.149Z",
       "status": "ok"
     },
     "phelps-national": {
