@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T15:43:22.064Z",
+  "generatedAt": "2026-12-11T17:43:24.733Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -960,7 +960,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T13:39:03.250Z"
+      "fetchedAt": "2026-12-11T17:43:24.733Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2281,35 +2281,48 @@
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "providence-tn-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 16
+      "games": 6
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "4 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "providence-tn-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2404,8 +2417,8 @@
     "providence-tn-varsity:mp-72bec45d-2e3d-4d87-886d-e936350bde1d": {
       "startsAt": "2026-12-05 17:30:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-10T17:43:37.413Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-11T17:43:24.733Z",
+      "attempts": 4
     },
     "notre-dame-prep-ny:neprep-9752685": {
       "startsAt": "2026-12-06 20:45:00",
@@ -2472,7 +2485,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-11T13:39:03.250Z",
+      "attemptedAt": "2026-12-11T17:43:24.733Z",
       "status": "ok"
     },
     "veritas-national": {
