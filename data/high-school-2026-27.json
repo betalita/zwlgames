@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T02:13:37.220Z",
+  "generatedAt": "2026-12-12T03:43:40.697Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -765,12 +765,14 @@
           "date": "2026-12-11",
           "opponent": "MTCS",
           "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
-          "state": "pre",
+          "state": "post",
           "venue": "home",
           "timeZone": "America/Chicago",
           "scheduleStatus": null,
-          "localTime": "19:30",
-          "bootstrap": false
+          "schoolScore": 83,
+          "opponentScore": 57,
+          "bootstrap": false,
+          "localTime": "19:30"
         },
         {
           "id": "450fcb11e2e9b6543226bd8062edf39b",
@@ -960,7 +962,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-12T01:43:34.616Z"
+      "fetchedAt": "2026-12-12T03:43:40.697Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2254,54 +2256,47 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
+      "message": null,
+      "games": 6
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "3 exact varsity tipoffs enriched",
+      "games": 1
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "error",
       "message": "fetch failed"
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "providence-tn-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2446,6 +2441,12 @@
       "sourceDate": "2026-12-10",
       "lastCheckedAt": "2026-12-11T20:13:27.149Z",
       "attempts": 4
+    },
+    "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
+      "startsAt": "2026-12-12 01:30:00",
+      "sourceDate": "2026-12-11",
+      "lastCheckedAt": "2026-12-12T03:43:40.697Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2458,7 +2459,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-12T01:43:34.616Z",
+      "attemptedAt": "2026-12-12T03:43:40.697Z",
       "status": "ok"
     },
     "veritas-national": {
