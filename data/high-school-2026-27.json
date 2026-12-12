@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T03:43:40.697Z",
+  "generatedAt": "2026-12-12T04:13:44.554Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2258,9 +2258,8 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 6
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2272,28 +2271,28 @@
       "schoolId": "providence-tn-varsity",
       "source": "ballfrog",
       "status": "ok",
-      "message": "3 exact varsity tipoffs enriched",
-      "games": 1
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
       "status": "error",
       "message": "fetch failed"
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2445,8 +2444,8 @@
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
       "sourceDate": "2026-12-11",
-      "lastCheckedAt": "2026-12-12T03:43:40.697Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-12T04:13:44.554Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2459,8 +2458,8 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-12T03:43:40.697Z",
-      "status": "ok"
+      "attemptedAt": "2026-12-12T04:13:44.554Z",
+      "status": "source_error"
     },
     "veritas-national": {
       "attemptedAt": "2026-12-11T13:39:03.250Z",
