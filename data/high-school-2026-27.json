@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-11T23:43:31.738Z",
+  "generatedAt": "2026-12-12T00:43:36.262Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2254,62 +2254,51 @@
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 28
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "organizer",
-      "status": "ok",
-      "message": "2026 ZG Prep Classic",
-      "games": 3
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "providence-tn-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2364,8 +2353,8 @@
     "providence-tn-varsity:mp-fc89b273-dc37-4fc5-b596-a2b1edd5c3ef": {
       "startsAt": "2026-12-05 00:30:00",
       "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-11T00:43:44.935Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-12T00:43:36.262Z",
+      "attempts": 4
     },
     "veritas-national:nike-27541b48-9ebc-5b1c-8669-e959f2926ef6": {
       "startsAt": "2026-12-05 16:00:00",
@@ -2462,8 +2451,8 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-11T17:43:24.733Z",
-      "status": "ok"
+      "attemptedAt": "2026-12-12T00:43:36.262Z",
+      "status": "source_error"
     },
     "veritas-national": {
       "attemptedAt": "2026-12-11T13:39:03.250Z",
