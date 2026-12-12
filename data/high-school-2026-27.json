@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T04:43:40.112Z",
+  "generatedAt": "2026-12-12T05:13:51.400Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1974,7 +1974,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-12T04:14:10.731Z"
+      "fetchedAt": "2026-12-12T05:13:51.400Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2284,46 +2284,35 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
-      "status": "error",
-      "message": "official source HTTP 403"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
       "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 0
+      "message": null,
+      "games": 16
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2466,8 +2455,8 @@
     "link-hs-elite:a8613128a891cae34d30a18af80f5491": {
       "startsAt": "2026-12-10 12:00:00",
       "sourceDate": "2026-12-10",
-      "lastCheckedAt": "2026-12-11T20:13:27.149Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-12T05:13:51.400Z",
+      "attempts": 5
     },
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
@@ -2498,7 +2487,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-12T04:14:10.731Z",
+      "attemptedAt": "2026-12-12T05:13:51.400Z",
       "status": "ok"
     },
     "phelps-national": {
