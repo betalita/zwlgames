@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T19:53:58.970Z",
+  "generatedAt": "2026-12-12T20:29:02.653Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1878,7 +1878,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-12T05:13:51.400Z"
+      "fetchedAt": "2026-12-12T20:29:02.653Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2216,55 +2216,35 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
       "message": null,
-      "games": 1
+      "games": 16
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2329,8 +2309,8 @@
     "link-hs-elite:437c819f15d5d15472ec0c8d15603d6e": {
       "startsAt": "2026-12-05 20:15:00",
       "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-11T20:43:33.460Z",
-      "attempts": 11
+      "lastCheckedAt": "2026-12-12T20:29:02.653Z",
+      "attempts": 12
     },
     "notre-dame-prep-ny:neprep-9534476": {
       "startsAt": "2026-12-05 23:00:00",
@@ -2439,7 +2419,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-12T05:13:51.400Z",
+      "attemptedAt": "2026-12-12T20:29:02.653Z",
       "status": "ok"
     },
     "phelps-national": {
