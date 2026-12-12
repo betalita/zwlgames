@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T05:43:39.810Z",
+  "generatedAt": "2026-12-12T09:24:16.036Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -963,7 +963,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-12T05:43:39.810Z"
+      "fetchedAt": "2026-12-12T09:24:16.036Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1980,6 +1980,34 @@
       "schoolId": "peddie-varsity",
       "games": [
         {
+          "id": "peddie-47035",
+          "schoolId": "peddie-varsity",
+          "season": 2027,
+          "date": "2026-12-12",
+          "opponent": "Milton Academy",
+          "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
+          "state": "pre",
+          "venue": "away",
+          "timeZone": "America/New_York",
+          "localTime": "15:00",
+          "sourceNativeId": "peddie-47035",
+          "scheduleStatus": null
+        },
+        {
+          "id": "peddie-47036",
+          "schoolId": "peddie-varsity",
+          "season": 2027,
+          "date": "2026-12-13",
+          "opponent": "Tabor Academy (MA)",
+          "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
+          "state": "pre",
+          "venue": "neutral",
+          "timeZone": "America/New_York",
+          "localTime": "10:30",
+          "sourceNativeId": "peddie-47036",
+          "scheduleStatus": null
+        },
+        {
           "id": "peddie-47037",
           "schoolId": "peddie-varsity",
           "season": 2027,
@@ -2279,7 +2307,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-12T04:14:10.731Z"
+      "fetchedAt": "2026-12-12T09:24:16.036Z"
     }
   ],
   "sources": [
@@ -2306,23 +2334,74 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 17
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2435,8 +2514,8 @@
     "peddie-varsity:mp-af99375a-dac3-4993-af66-4d436b4c5336": {
       "startsAt": "2026-12-06 12:00:00",
       "sourceDate": "2026-12-06",
-      "lastCheckedAt": "2026-12-11T05:13:59.650Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-12T09:24:16.036Z",
+      "attempts": 5
     },
     "wasatch-national:seed2027-wasatch-pineview": {
       "startsAt": "2026-12-09 02:00:00",
@@ -2471,8 +2550,8 @@
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
       "sourceDate": "2026-12-11",
-      "lastCheckedAt": "2026-12-12T05:43:39.810Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-12T09:24:16.036Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2485,7 +2564,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-12T05:43:39.810Z",
+      "attemptedAt": "2026-12-12T09:24:16.036Z",
       "status": "ok"
     },
     "veritas-national": {
@@ -2505,7 +2584,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-12T04:14:10.731Z",
+      "attemptedAt": "2026-12-12T09:24:16.036Z",
       "status": "ok"
     }
   }
