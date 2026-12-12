@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-12T00:43:36.262Z",
+  "generatedAt": "2026-12-12T01:43:34.616Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -960,7 +960,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-11T17:43:24.733Z"
+      "fetchedAt": "2026-12-12T01:43:34.616Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2256,8 +2256,9 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "official",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "ok",
+      "message": null,
+      "games": 6
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2269,7 +2270,7 @@
       "schoolId": "providence-tn-varsity",
       "source": "ballfrog",
       "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
+      "message": "4 exact varsity tipoffs enriched",
       "games": 0
     },
     {
@@ -2425,8 +2426,8 @@
     "providence-tn-varsity:mp-abdedb76-554d-49c4-ac44-13235b35034c": {
       "startsAt": "2026-12-09 01:30:00",
       "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-11T01:43:52.680Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-12T01:43:34.616Z",
+      "attempts": 5
     },
     "wasatch-national:nike-9ba2260d-e78a-555f-b3fb-334f8e215333": {
       "startsAt": "2026-12-10 23:30:00",
@@ -2451,8 +2452,8 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-12T00:43:36.262Z",
-      "status": "source_error"
+      "attemptedAt": "2026-12-12T01:43:34.616Z",
+      "status": "ok"
     },
     "veritas-national": {
       "attemptedAt": "2026-12-11T13:39:03.250Z",
