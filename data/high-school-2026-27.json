@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-13T01:59:18.144Z",
+  "generatedAt": "2026-12-13T02:29:13.908Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2090,82 +2090,55 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "error",
-      "message": "fetch failed"
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
+      "schoolId": "wasatch-national",
+      "source": "maxpreps-finals",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 16
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
+      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2278,8 +2251,8 @@
     "wasatch-national:seed2027-wasatch-pineview": {
       "startsAt": "2026-12-09 02:00:00",
       "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-12T02:13:37.220Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-13T02:29:13.908Z",
+      "attempts": 8
     },
     "providence-tn-varsity:c6e3b89962f8ea1c6e00d7fc0342c6e2": {
       "startsAt": "2026-12-09 01:30:00",
@@ -2342,7 +2315,7 @@
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-13T00:29:10.082Z",
+      "attemptedAt": "2026-12-13T02:29:13.908Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
