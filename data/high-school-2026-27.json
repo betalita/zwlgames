@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-13T17:54:34.389Z",
+  "generatedAt": "2026-12-13T18:24:44.740Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1083,8 +1083,28 @@
           "timeZone": "America/New_York",
           "opponent": "Tennessee Collegiate",
           "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
+          "schoolScore": 71,
+          "opponentScore": 50,
+          "players": [
+            {
+              "playerId": "yangyixuan",
+              "stats": {
+                "MIN": "8:00",
+                "PTS": "0",
+                "REB": "0",
+                "AST": "0",
+                "STL": "0",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "0-0",
+                "3PT": "0-0",
+                "FT": "0-0"
+              }
+            }
+          ]
         },
         {
           "id": "nike-e881ad10-6303-5fab-a532-259bc7ccce7c",
@@ -1253,7 +1273,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-13T17:54:34.389Z"
+      "fetchedAt": "2026-12-13T18:24:44.740Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2444,8 +2464,8 @@
     "veritas-national:nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90": {
       "startsAt": "2026-12-13 15:40:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-13T17:54:34.389Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-13T18:24:44.740Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2462,7 +2482,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-13T17:54:34.389Z",
+      "attemptedAt": "2026-12-13T18:24:44.740Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
