@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-13T09:59:24.307Z",
+  "generatedAt": "2026-12-13T17:54:34.389Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1041,28 +1041,26 @@
         },
         {
           "id": "seed2027-veritas-az-compass",
-          "sourceNativeId": "nike-650af76a-6951-5688-8f2e-0dd12ac77def",
           "schoolId": "veritas-national",
-          "season": 2027,
           "date": "2027-02-12",
-          "timeZone": "America/Los_Angeles",
           "opponent": "AZ Compass",
           "venue": "home",
+          "sourceUrl": "https://veritasbasketball.com/schedule",
+          "season": 2027,
           "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "bootstrap": true
         },
         {
           "id": "seed2027-veritas-wasatch",
-          "sourceNativeId": "nike-b710e837-7edb-5d0f-9058-1be0eb9a0587",
           "schoolId": "veritas-national",
-          "season": 2027,
           "date": "2027-02-14",
-          "timeZone": "America/Los_Angeles",
           "opponent": "Wasatch Academy",
-          "opponentSchoolId": "wasatch-national",
           "venue": "home",
+          "sourceUrl": "https://veritasbasketball.com/schedule",
+          "season": 2027,
           "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "opponentSchoolId": "wasatch-national",
+          "bootstrap": true
         },
         {
           "id": "seed2027-veritas-dream-city",
@@ -1074,6 +1072,19 @@
           "season": 2027,
           "state": "pre",
           "bootstrap": true
+        },
+        {
+          "id": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
+          "sourceNativeId": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
+          "schoolId": "veritas-national",
+          "season": 2027,
+          "date": "2026-12-13",
+          "localTime": "10:40",
+          "timeZone": "America/New_York",
+          "opponent": "Tennessee Collegiate",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
         },
         {
           "id": "nike-e881ad10-6303-5fab-a532-259bc7ccce7c",
@@ -1228,120 +1239,6 @@
           ]
         },
         {
-          "id": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
-          "sourceNativeId": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2026-12-13",
-          "localTime": "10:40",
-          "timeZone": "America/New_York",
-          "opponent": "Tennessee Collegiate",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-a9e28215-652e-5421-a271-5bb675a4d8bd",
-          "sourceNativeId": "nike-a9e28215-652e-5421-a271-5bb675a4d8bd",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2027-01-08",
-          "localTime": "17:00",
-          "timeZone": "America/Chicago",
-          "opponent": "Monarch Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-40a92a51-e82a-5afc-a2d8-6cff3078a64f",
-          "sourceNativeId": "nike-40a92a51-e82a-5afc-a2d8-6cff3078a64f",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2027-01-09",
-          "localTime": "19:00",
-          "timeZone": "America/Chicago",
-          "opponent": "Masters Academy International",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-d2b14d3b-9511-52ac-8562-3d937d38f156",
-          "sourceNativeId": "nike-d2b14d3b-9511-52ac-8562-3d937d38f156",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2027-01-29",
-          "timeZone": "America/New_York",
-          "opponent": "Oak Hill Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-bec08887-8403-5c68-a64e-50d5037763f9",
-          "sourceNativeId": "nike-bec08887-8403-5c68-a64e-50d5037763f9",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2027-01-30",
-          "timeZone": "America/New_York",
-          "opponent": "The St James",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-f65325c5-06bc-5173-8fac-e04ebfe8c1cb",
-          "sourceNativeId": "nike-f65325c5-06bc-5173-8fac-e04ebfe8c1cb",
-          "schoolId": "veritas-national",
-          "season": 2027,
-          "date": "2027-02-27",
-          "timeZone": null,
-          "opponent": "Dream City Christian",
-          "venue": "home",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "tarkanian-44055224",
-          "schoolId": "veritas-national",
-          "date": "2026-12-15",
-          "opponent": "Central Pointe",
-          "season": 2027,
-          "timeZone": "America/Los_Angeles",
-          "localTime": "14:20",
-          "venue": "neutral",
-          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
-          "state": "pre",
-          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
-        },
-        {
-          "id": "tarkanian-44055249",
-          "schoolId": "veritas-national",
-          "date": "2026-12-16",
-          "opponent": "Dynamic Prep",
-          "season": 2027,
-          "timeZone": "America/Los_Angeles",
-          "localTime": "18:20",
-          "venue": "neutral",
-          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
-          "state": "pre",
-          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
-        },
-        {
-          "id": "tarkanian-44055276",
-          "schoolId": "veritas-national",
-          "date": "2026-12-17",
-          "opponent": "Iowa United Black",
-          "season": 2027,
-          "timeZone": "America/Los_Angeles",
-          "localTime": "17:00",
-          "venue": "neutral",
-          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
-          "state": "pre",
-          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050"
-        },
-        {
           "id": "mp-3099d503-8efc-49eb-83ce-19d39d1db51d",
           "season": 2027,
           "schoolId": "veritas-national",
@@ -1356,7 +1253,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-13T02:57:14.348Z"
+      "fetchedAt": "2026-12-13T17:54:34.389Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2338,34 +2235,55 @@
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
-      "source": "official",
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
       "status": "ok",
       "message": null,
-      "games": 16
+      "games": 1
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2522,6 +2440,12 @@
       "sourceDate": "2026-12-12",
       "lastCheckedAt": "2026-12-13T00:29:10.082Z",
       "attempts": 1
+    },
+    "veritas-national:nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90": {
+      "startsAt": "2026-12-13 15:40:00",
+      "sourceDate": "2026-12-13",
+      "lastCheckedAt": "2026-12-13T17:54:34.389Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2538,7 +2462,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-13T02:57:14.348Z",
+      "attemptedAt": "2026-12-13T17:54:34.389Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
