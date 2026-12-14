@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-14T03:44:44.924Z",
+  "generatedAt": "2026-12-14T04:14:48.680Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2033,7 +2033,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-14T02:29:35.017Z"
+      "fetchedAt": "2026-12-14T04:14:48.680Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2360,40 +2360,35 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 15
+      "games": 16
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2554,8 +2549,8 @@
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-14T02:29:35.017Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-14T04:14:48.680Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -2580,7 +2575,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-14T02:29:35.017Z",
+      "attemptedAt": "2026-12-14T04:14:48.680Z",
       "status": "ok"
     },
     "phelps-national": {
