@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-14T00:04:50.989Z",
+  "generatedAt": "2026-12-14T00:34:38.253Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1904,7 +1904,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-13T09:59:24.307Z"
+      "fetchedAt": "2026-12-14T00:34:38.253Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2231,48 +2231,35 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "official",
       "status": "ok",
       "message": null,
       "games": 16
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 1
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2303,12 +2290,6 @@
       "sourceDate": "2026-12-04",
       "lastCheckedAt": "2026-12-11T23:43:31.738Z",
       "attempts": 14
-    },
-    "peddie-varsity:peddie-47025": {
-      "startsAt": "2026-12-05 00:00:00",
-      "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-06T00:33:16.887Z",
-      "attempts": 8
     },
     "providence-tn-varsity:mp-fc89b273-dc37-4fc5-b596-a2b1edd5c3ef": {
       "startsAt": "2026-12-05 00:30:00",
@@ -2409,8 +2390,8 @@
     "link-hs-elite:637fd69291134c827e7157393482eca4": {
       "startsAt": "2026-12-12 21:45:00",
       "sourceDate": "2026-12-12",
-      "lastCheckedAt": "2026-12-13T09:59:24.307Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-14T00:34:38.253Z",
+      "attempts": 7
     },
     "wasatch-national:nike-6ad548a6-16e8-5056-ba44-09a8017c331e": {
       "startsAt": "2026-12-12 22:00:00",
@@ -2434,6 +2415,12 @@
       "startsAt": "2026-12-13 15:30:00",
       "sourceDate": "2026-12-13",
       "lastCheckedAt": "2026-12-14T00:04:50.989Z",
+      "attempts": 1
+    },
+    "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
+      "startsAt": "2026-12-13 22:00:00",
+      "sourceDate": "2026-12-13",
+      "lastCheckedAt": "2026-12-14T00:34:38.253Z",
       "attempts": 1
     }
   },
@@ -2459,7 +2446,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-13T09:59:24.307Z",
+      "attemptedAt": "2026-12-14T00:34:38.253Z",
       "status": "ok"
     },
     "phelps-national": {
