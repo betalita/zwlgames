@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-14T05:14:43.837Z",
+  "generatedAt": "2026-12-14T06:14:45.349Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2033,7 +2033,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-14T05:14:43.837Z"
+      "fetchedAt": "2026-12-14T06:14:45.349Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2376,60 +2376,17 @@
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 15
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
       "status": "error",
-      "message": "MaxPreps identity payload missing"
+      "message": "fetch failed"
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2584,8 +2541,8 @@
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-14T04:14:48.680Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-14T06:14:45.349Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2610,7 +2567,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-14T05:14:43.837Z",
+      "attemptedAt": "2026-12-14T06:14:45.349Z",
       "status": "ok"
     },
     "phelps-national": {
