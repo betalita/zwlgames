@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-14T06:14:45.349Z",
+  "generatedAt": "2026-12-14T10:14:50.144Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2033,7 +2033,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-14T06:14:45.349Z"
+      "fetchedAt": "2026-12-14T10:14:50.144Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2376,14 +2376,16 @@
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "link-hs-elite",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "link-hs-elite",
@@ -2541,8 +2543,8 @@
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-14T06:14:45.349Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-14T10:14:50.144Z",
+      "attempts": 6
     }
   },
   "schoolChecks": {
@@ -2567,7 +2569,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-14T06:14:45.349Z",
+      "attemptedAt": "2026-12-14T10:14:50.144Z",
       "status": "ok"
     },
     "phelps-national": {
