@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-15T02:14:42.636Z",
+  "generatedAt": "2026-12-15T05:14:47.987Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2033,7 +2033,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-14T23:02:00.995Z"
+      "fetchedAt": "2026-12-15T05:14:47.987Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2360,55 +2360,35 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
       "message": null,
-      "games": 0
+      "games": 16
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2509,8 +2489,8 @@
     "link-hs-elite:a8613128a891cae34d30a18af80f5491": {
       "startsAt": "2026-12-10 12:00:00",
       "sourceDate": "2026-12-10",
-      "lastCheckedAt": "2026-12-14T05:14:43.837Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-15T05:14:47.987Z",
+      "attempts": 8
     },
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
@@ -2583,7 +2563,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-14T23:02:00.995Z",
+      "attemptedAt": "2026-12-15T05:14:47.987Z",
       "status": "ok"
     },
     "phelps-national": {
