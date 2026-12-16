@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-16T01:35:21.250Z",
+  "generatedAt": "2026-12-16T02:05:27.284Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1517,8 +1517,10 @@
           "venue": "away",
           "timeZone": "America/New_York",
           "localTime": "17:30",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+          "state": "post",
+          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
+          "schoolScore": 66,
+          "opponentScore": 79
         },
         {
           "id": "neprep-10124657",
@@ -1748,7 +1750,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-16T01:05:15.554Z"
+      "fetchedAt": "2026-12-16T02:05:27.284Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -1960,20 +1962,6 @@
     {
       "schoolId": "peddie-varsity",
       "games": [
-        {
-          "id": "peddie-47037",
-          "schoolId": "peddie-varsity",
-          "season": 2027,
-          "date": "2026-12-15",
-          "opponent": "Malvern Preparatory School",
-          "sourceUrl": "https://peddie.org/peddie-education/athletics/athletics-schedule/",
-          "state": "pre",
-          "venue": "home",
-          "timeZone": "America/New_York",
-          "localTime": "18:00",
-          "sourceNativeId": "peddie-47037",
-          "scheduleStatus": null
-        },
         {
           "id": "peddie-47038",
           "schoolId": "peddie-varsity",
@@ -2277,139 +2265,81 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-16T01:35:21.250Z"
+      "fetchedAt": "2026-12-16T02:05:27.284Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 6
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "3 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
     },
     {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
     },
     {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     },
     {
       "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 15
+      "games": 14
     },
     {
       "schoolId": "peddie-varsity",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 0
     },
     {
       "schoolId": "peddie-varsity",
@@ -2594,14 +2524,14 @@
     "notre-dame-prep-ny:neprep-9534480": {
       "startsAt": "2026-12-15 22:30:00",
       "sourceDate": "2026-12-15",
-      "lastCheckedAt": "2026-12-16T01:05:15.554Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-16T02:05:27.284Z",
+      "attempts": 2
     },
     "peddie-varsity:peddie-47037": {
       "startsAt": "2026-12-15 23:00:00",
       "sourceDate": "2026-12-15",
-      "lastCheckedAt": "2026-12-16T01:35:21.250Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-16T02:05:27.284Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2622,7 +2552,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-16T01:05:15.554Z",
+      "attemptedAt": "2026-12-16T02:05:27.284Z",
       "status": "ok"
     },
     "link-hs-elite": {
@@ -2634,7 +2564,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-16T01:35:21.250Z",
+      "attemptedAt": "2026-12-16T02:05:27.284Z",
       "status": "ok"
     }
   }
