@@ -5,7 +5,7 @@ on:
   schedule:
     # UTC: Beijing 05:40 and 19:40; scheduled execution may be delayed.
     - cron: '40 21,11 * * *'
-    # Postgame gate: games without a boxscore (including score-only finals), 2–6 hours after tipoff.
+    # Postgame gate: games without a boxscore (including score-only finals), 2–6 hours after tipoff, then catch up every 2 hours until 48 hours.
     - cron: '7,17,27,37,47,57 * * * *'
   push:
     branches: [master]

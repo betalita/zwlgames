@@ -80,12 +80,34 @@ async function fetchText(url){
  if(/cf-chl-|just a moment|verify you are human|request blocked/i.test(text))throw new Error('FSW access challenge');
  await pause(700);return text;
 }
-async function collect({seeds=require('./fsw-games.json'),fetchText:read=fetchText,clock=()=>new Date()}={}){
+// Render only a published FSW box URL, using a fresh Chrome profile without runner credentials.
+async function renderOfficialBox(url){
+ const {execFile}=require('node:child_process');
+ const {promisify}=require('node:util');
+ const os=require('node:os');
+ if(!/^https:\/\/www\.fswbucs\.com\/sports\/mbkb\/2026-27\/boxscores\/\d{8}_[a-z0-9]+\.xml$/.test(url))
+  throw new Error('unexpected browser target');
+ const home=await fs.mkdtemp(path.join(os.tmpdir(),'fsw-chrome-'));
+ try{
+  const {stdout}=await promisify(execFile)('google-chrome',[
+   '--headless','--disable-extensions','--disable-background-networking','--no-first-run',
+   '--user-data-dir='+home,'--virtual-time-budget=8000','--dump-dom',url,
+  ],{cwd:home,env:{HOME:home,PATH:process.env.PATH,LANG:'en_US.UTF-8'},
+     timeout:30000,killSignal:'SIGKILL',maxBuffer:3*1024*1024});
+  return stdout;
+ }catch(error){throw new Error('Chrome render failed: '+(error.code||error.signal||'unknown'));}
+ finally{await fs.rm(home,{recursive:true,force:true,maxRetries:3});}
+}
+async function collect({renderBox=renderOfficialBox,seeds=require('./fsw-games.json'),fetchText:read=fetchText,clock=()=>new Date()}={}){
  const [schedule,ical]=await Promise.all([read(`${BASE}/schedule`),read(`${BASE}/schedule?print=ical`)]);
  if(!/Florida SouthWestern/i.test(schedule)||!schedule.includes('2026-27'))throw new Error('schedule identity mismatch');
  const calendar=parseCalendar(ical);const games=[];
  const links=[...schedule.matchAll(/href\s*=\s*["']([^"']*\/boxscores\/[^"']+)["']/gi)].map(m=>new URL(m[1].replace(/&amp;/g,'&'),BASE+'/schedule'));
- for(const seed of seeds){
+ // Prioritize the newest event before any historical box or team comparison requests.
+ const start=seed=>Date.parse(calendar.get(seed.uid)?.startsAt)||0;
+ const order=new Map(seeds.map((seed,i)=>[seed.id,i]));
+ let renderBudget=2;
+ for(const seed of [...seeds].sort((a,b)=>start(b)-start(a))){
   const event=calendar.get(seed.uid);
   if(!event||!isSchool(event.summary)||!norm(event.summary).includes(norm(seed.opponent)))throw new Error(`calendar missing/mismatched known game ${seed.uid}`);
   const timeZone=seed.timeZone||(seed.location==='Waco, TX'?'America/Chicago':'America/New_York');
@@ -94,10 +116,21 @@ async function collect({seeds=require('./fsw-games.json'),fetchText:read=fetchTe
   if(event.startsAt&&Date.parse(event.startsAt)<clock().getTime()){
    const scheduleResult=parseScheduleResult(schedule,seed);
    // Link must be present in the current official schedule, never fabricated.
-   const link=links.find(url=>url.origin==='https://www.fswbucs.com'&&url.pathname.includes(`_${seed.uid.slice(0,4)}.xml`));
+   const link=links.find(url=>url.href===`${BASE}/boxscores/${sourceDate.replaceAll('-','')}_${seed.uid.slice(0,4)}.xml`);
    if(link){
     try{
-    const boxHtml=await read(link.href);result=parseBoxscore(boxHtml,seed);
+    let boxHtml=await read(link.href);
+    if(!matchHeading(boxHtml,seed)&&/<h1\b[^>]*>\s*JavaScript is disabled\s*<\/h1>/i.test(boxHtml)&&renderBudget>0){
+     renderBudget--;
+     console.log('Rendering official boxscore in Chrome: '+seed.id);
+     boxHtml=await renderBox(link.href);
+    }
+    const verified=parseBoxscore(boxHtml,seed);
+    if(verified&&scheduleResult&&
+     (verified.schoolScore!==scheduleResult.schoolScore||verified.opponentScore!==scheduleResult.opponentScore))
+     throw new Error('boxscore conflicts with schedule Final');
+    if(verified&&!verified.details.school?.groups?.length)throw new Error('missing FSW roster');
+    result=verified;
     if(result){
      result.sourceUrl=link.href;
      let teamHtml='';
@@ -114,6 +147,7 @@ async function collect({seeds=require('./fsw-games.json'),fetchText:read=fetchTe
   games.push({id:seed.id,uid:seed.uid,sourceDate,opponent:seed.opponent,venue:seed.venue,
    startsAt:event.startsAt,timeKnown:!!event.startsAt,result});
  }
+ games.sort((a,b)=>order.get(a.id)-order.get(b.id));
  return {schemaVersion:1,season:2027,school:'official-fsw',generatedAt:clock().toISOString(),sourceUrl:`${BASE}/schedule`,games};
 }
 async function main(){
@@ -128,6 +162,9 @@ async function main(){
  const snapshot=await collect({seeds});
  const publication=buildPublication(snapshot,previous);
  await writePublication(publication);
+ for(const game of publication.index.games){
+  if(game.result?.sourceType==='schedule')console.warn('::warning::FSW score only, boxscore still pending: '+game.id);
+ }
  const finals=snapshot.games.filter(game=>game.result).length;
  const detailGames=snapshot.games.filter(g=>g.result&&Object.keys(g.result.details||{}).length).length;
  const summary=`FSW 采集成功：本次检查 ${snapshot.games.length} 场，${finals} 场完赛，${detailGames} 场含详情统计；索引 ${(Buffer.byteLength(serializeSnapshot(publication.index))/1024).toFixed(1)} KiB，写入 ${publication.files.size} 个单场文件；生成时间 ${snapshot.generatedAt}。\n`;

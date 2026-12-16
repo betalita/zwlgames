@@ -115,3 +115,41 @@ test('collection includes verified full details and tolerates unavailable option
  assert.ok(data.games[0].result.details.school.groups.length);
  assert.ok(reads.some(x=>x.endsWith('?view=teamstats')));
 });
+
+const linkedSchedule=pascoSchedule+'<a href="/sports/mbkb/2026-27/boxscores/20261107_90ik.xml">Box Score</a>';
+const jsNotice='<h1>JavaScript is disabled</h1>';
+async function readRendered(renderBox,html=jsNotice){
+ const snapshot=await collect({seeds:[pascoSeed],clock:()=>new Date('2026-11-08T00:00:00Z'),
+  renderBox,fetchText:async url=>url.includes('print=ical')?pascoCalendar:url.endsWith('/schedule')?linkedSchedule:html});
+ return snapshot.games[0].result;
+}
+test('JavaScript notice loads the official game once and validates the rendered box',async()=>{
+ const calls=[];
+ const result=await readRendered(async url=>{calls.push(url);return pascoBox;});
+ assert.deepEqual(calls,['https://www.fswbucs.com/sports/mbkb/2026-27/boxscores/20261107_90ik.xml']);
+ assert.equal(result.stats?.PTS,'25');
+ assert.equal(result.sourceUrl,calls[0]);
+});
+test('render failures, wrong teams and inconsistent totals only publish the schedule score',async()=>{
+ for(const render of [async()=>{throw Error('timeout')},async()=>box,async()=>jsNotice]){
+  assert.equal((await readRendered(render)).sourceType,'schedule');
+ }
+ const badScore=linkedSchedule.replace('99-76','100-76');
+ const s=await collect({seeds:[pascoSeed],clock:()=>new Date('2026-11-08T00:00:00Z'),
+  fetchText:async url=>url.includes('print=ical')?pascoCalendar:url.endsWith('/schedule')?badScore:pascoBox});
+ assert.equal(s.games[0].result.sourceType,'schedule');
+});
+test('latest game is read first without reordering published games',async()=>{
+ const reads=[];
+ const both=calendar.replace('END:VCALENDAR',pascoCalendar.slice(pascoCalendar.indexOf('BEGIN:VEVENT')));
+ const schedule=linkedSchedule+'<a href="/sports/mbkb/2026-27/boxscores/20261104_abcd.xml">Box Score</a>';
+ const s=await collect({seeds:[seed,pascoSeed],clock:()=>new Date('2026-11-08T00:00:00Z'),
+  fetchText:async url=>{
+   if(url.includes('print=ical'))return both;
+   if(url.endsWith('/schedule'))return schedule;
+   if(!url.includes('?'))reads.push(url);
+   return url.includes('90ik')?pascoBox:box;
+  }});
+ assert.match(reads[0],/90ik.xml$/);
+ assert.deepEqual(s.games.map(g=>g.id),[seed.id,pascoSeed.id]);
+});

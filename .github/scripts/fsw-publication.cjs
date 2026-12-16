@@ -37,6 +37,16 @@ function buildPublication(snapshot, previousIndex = null) {
       ...(game.result.sourceType === 'schedule' ? { sourceType: 'schedule' } : {}) },
       detail: { path: file, sha256: createHash('sha256').update(text).digest('hex') } };
   });
+  // Only stamp attempted late checks. Another game's publication must not postpone a retry.
+  for (const game of games) {
+    if (!incoming.has(game.id) || !game.timeKnown) continue;
+    const elapsed = Date.parse(snapshot.generatedAt) - Date.parse(game.startsAt);
+    if ((!game.result || game.result.sourceType === 'schedule') && elapsed >= 6 * HOUR && elapsed < 48 * HOUR) {
+      game.lateCheckAt = snapshot.generatedAt;
+    } else {
+      delete game.lateCheckAt;
+    }
+  }
   const index = { schemaVersion: 2, kind: 'schedule', season: 2027, school: 'official-fsw',
     sourceUrl: snapshot.sourceUrl, generatedAt: snapshot.generatedAt, games };
   serializeSnapshot(index); // Validate all output sizes before touching published files.
@@ -53,11 +63,15 @@ async function writePublication(publication, root = process.cwd()) {
   }
 }
 
+const HOUR = 3600000;
 function postgameCandidates(index, now = new Date()) {
   return (index?.games || []).filter(game => {
     if ((game.result && game.result.sourceType !== 'schedule') || !game.timeKnown || !game.startsAt) return false;
     const elapsed = now.getTime() - Date.parse(game.startsAt);
-    return elapsed >= 2 * 3600000 && elapsed < 6 * 3600000;
+    if (!(elapsed >= 2 * HOUR && elapsed < 48 * HOUR)) return false;
+    if (elapsed < 6 * HOUR) return true;
+    const last = Date.parse(game.lateCheckAt);
+    return !Number.isFinite(last) || now.getTime() - last >= 2 * HOUR;
   }).map(game => game.id);
 }
 

@@ -51,12 +51,12 @@ test('targeted updates preserve other games and a temporarily unavailable final'
   assert.equal(next.index.games.length, 2);
   assert.equal(next.files.size, 0);
 });
-test('postgame collection is limited to known tipoffs between two and six hours ago', () => {
+test('postgame collection catches missed windows for known tipoffs until 48 hours', () => {
   const index = { games: [{ ...game, result: null }, { ...game, id: 'tba', timeKnown: false, startsAt: null }] };
   assert.deepEqual(postgameCandidates(index, new Date('2026-11-04T23:59:00Z')), []);
   assert.deepEqual(postgameCandidates(index, new Date('2026-11-05T00:00:00Z')), [game.id]);
   assert.deepEqual(postgameCandidates(index, new Date('2026-11-05T03:59:00Z')), [game.id]);
-  assert.deepEqual(postgameCandidates(index, new Date('2026-11-05T04:00:00Z')), []);
+  assert.deepEqual(postgameCandidates(index, new Date('2026-11-05T04:00:00Z')), [game.id]);
 });
 test('confirmed finals are excluded from postgame collection even while inside the window', () => {
   assert.deepEqual(postgameCandidates({ games: [game] }, new Date('2026-11-05T01:00:00Z')), []);
@@ -64,7 +64,7 @@ test('confirmed finals are excluded from postgame collection even while inside t
 test('schedule-only finals remain eligible for postgame boxscore completion', () => {
   const partial = { ...game, result: { schoolScore: 85, opponentScore: 103, sourceType: 'schedule' } };
   assert.deepEqual(postgameCandidates({ games: [partial] }, new Date('2026-11-05T01:00:00Z')), [game.id]);
-  assert.deepEqual(postgameCandidates({ games: [partial] }, new Date('2026-11-05T04:00:00Z')), []);
+  assert.deepEqual(postgameCandidates({ games: [partial] }, new Date('2026-11-05T04:00:00Z')), [game.id]);
 });
 test('publication writes the index and its exact referenced details to a standalone checkout', async () => {
   const fs=require('node:fs/promises'),os=require('node:os'),path=require('node:path');
@@ -76,4 +76,16 @@ test('publication writes the index and its exact referenced details to a standal
     assert.equal(JSON.parse(text).game.result.opponentScore,103);
     assert.equal(createHash('sha256').update(text).digest('hex'),index.games[0].detail.sha256);
   } finally {await fs.rm(root,{recursive:true,force:true});}
+});
+test('late checks are spaced per game, even when a later read loses the final',()=>{
+ const s=snapshot();
+ const partial={...game,result:{schoolScore:85,opponentScore:103,sourceType:'schedule',stats:null}};
+ const previous=buildPublication({...s,games:[partial]}).index;
+ const late={...s,generatedAt:'2026-11-05T05:12:00.000Z',games:[{...game,result:null}]};
+ const next=buildPublication(late,previous).index;
+ assert.equal(next.games[0].result.sourceType,'schedule');
+ assert.deepEqual(postgameCandidates(next,new Date('2026-11-05T05:30:00Z')),[]);
+ assert.deepEqual(postgameCandidates(next,new Date('2026-11-05T07:12:00Z')),[game.id]);
+ assert.deepEqual(postgameCandidates(next,new Date('2026-11-06T22:00:00Z')),[]);
+ assert.deepEqual(postgameCandidates(buildPublication({...late,games:[game]},next).index,new Date('2026-11-05T09:00:00Z')),[]);
 });
