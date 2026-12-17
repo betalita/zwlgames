@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-17T04:31:19.989Z",
+  "generatedAt": "2026-12-17T05:01:19.230Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1112,7 +1112,8 @@
           "state": "post",
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
           "schoolScore": 32,
-          "opponentScore": 54
+          "opponentScore": 54,
+          "players": []
         },
         {
           "id": "nike-e881ad10-6303-5fab-a532-259bc7ccce7c",
@@ -1330,7 +1331,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-17T04:31:19.989Z"
+      "fetchedAt": "2026-12-17T05:01:19.230Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2352,8 +2353,9 @@
     {
       "schoolId": "veritas-national",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "veritas-national",
@@ -2365,8 +2367,9 @@
     {
       "schoolId": "veritas-national",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "veritas-national",
@@ -2542,8 +2545,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-17T04:31:19.989Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-17T05:01:19.230Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2560,7 +2563,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-17T04:31:19.989Z",
+      "attemptedAt": "2026-12-17T05:01:19.230Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
