@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-17T14:15:36.236Z",
+  "generatedAt": "2026-12-17T15:41:38.485Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2312,66 +2312,46 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-17T01:47:16.817Z"
+      "fetchedAt": "2026-12-17T15:41:38.485Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "peddie-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
+      "message": null,
+      "games": 14
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "peddie-varsity",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 2
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2502,8 +2482,8 @@
     "peddie-varsity:peddie-47036": {
       "startsAt": "2026-12-13 15:30:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-16T18:51:55.332Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-17T15:41:38.485Z",
+      "attempts": 6
     },
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
@@ -2566,7 +2546,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-17T01:47:16.817Z",
+      "attemptedAt": "2026-12-17T15:41:38.485Z",
       "status": "ok"
     }
   }
