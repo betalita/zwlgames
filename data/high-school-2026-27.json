@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-17T06:31:25.208Z",
+  "generatedAt": "2026-12-17T08:31:37.300Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1331,7 +1331,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-17T06:31:25.208Z"
+      "fetchedAt": "2026-12-17T08:31:37.300Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2360,9 +2360,8 @@
     {
       "schoolId": "veritas-national",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "veritas-national",
@@ -2539,8 +2538,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-17T06:31:25.208Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-17T08:31:37.300Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2557,7 +2556,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-17T06:31:25.208Z",
+      "attemptedAt": "2026-12-17T08:31:37.300Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
