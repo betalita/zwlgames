@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-17T05:31:23.313Z",
+  "generatedAt": "2026-12-17T06:31:25.208Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1331,7 +1331,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-17T05:31:23.313Z"
+      "fetchedAt": "2026-12-17T06:31:25.208Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2377,41 +2377,6 @@
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 16
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "link-hs-elite",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
     }
   ],
   "postgameChecks": {
@@ -2574,8 +2539,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-17T05:31:23.313Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-17T06:31:25.208Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -2592,7 +2557,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-17T05:31:23.313Z",
+      "attemptedAt": "2026-12-17T06:31:25.208Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
