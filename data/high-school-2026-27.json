@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-17T00:01:12.853Z",
+  "generatedAt": "2026-12-17T01:31:23.921Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -857,6 +857,20 @@
           "scheduleStatus": null
         },
         {
+          "id": "e79879d38cefff0e6ce5713d931b0492",
+          "schoolId": "providence-tn-varsity",
+          "season": 2027,
+          "date": "2027-01-15",
+          "opponent": "Zion Christian Academy",
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "pre",
+          "venue": "home",
+          "timeZone": "America/Chicago",
+          "scheduleStatus": null,
+          "localTime": "19:30",
+          "bootstrap": false
+        },
+        {
           "id": "26fbef1fb1c4bfe5e67fc5f3a435ae49",
           "schoolId": "providence-tn-varsity",
           "season": 2027,
@@ -995,7 +1009,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-16T05:02:58.913Z"
+      "fetchedAt": "2026-12-17T01:31:23.921Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2274,62 +2288,48 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
+      "message": null,
+      "games": 7
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "organizer",
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
       "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 1
+      "message": "4 exact varsity tipoffs enriched",
+      "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "providence-tn-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2436,8 +2436,8 @@
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
       "sourceDate": "2026-12-11",
-      "lastCheckedAt": "2026-12-16T01:35:21.250Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-17T01:31:23.921Z",
+      "attempts": 11
     },
     "veritas-national:nike-c2bbb6b3-e4f2-5571-b52b-a1259d381bcb": {
       "startsAt": "2026-12-12 17:40:00",
@@ -2510,8 +2510,8 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-16T20:18:45.410Z",
-      "status": "source_error"
+      "attemptedAt": "2026-12-17T01:31:23.921Z",
+      "status": "ok"
     },
     "veritas-national": {
       "attemptedAt": "2026-12-17T00:01:12.853Z",
