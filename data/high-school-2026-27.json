@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-18T19:40:39.841Z",
+  "generatedAt": "2026-12-18T22:12:35.031Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2032,7 +2032,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-18T16:47:40.685Z"
+      "fetchedAt": "2026-12-18T22:12:35.031Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2345,62 +2345,35 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
       "message": null,
-      "games": 0
+      "games": 16
     },
     {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 3
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2507,8 +2480,8 @@
     "link-hs-elite:637fd69291134c827e7157393482eca4": {
       "startsAt": "2026-12-12 21:45:00",
       "sourceDate": "2026-12-12",
-      "lastCheckedAt": "2026-12-17T22:11:53.855Z",
-      "attempts": 11
+      "lastCheckedAt": "2026-12-18T22:12:35.031Z",
+      "attempts": 12
     },
     "wasatch-national:nike-6ad548a6-16e8-5056-ba44-09a8017c331e": {
       "startsAt": "2026-12-12 22:00:00",
@@ -2537,8 +2510,8 @@
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-17T22:11:53.855Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-18T22:12:35.031Z",
+      "attempts": 11
     },
     "veritas-national:tarkanian-44055224": {
       "startsAt": "2026-12-15 22:20:00",
@@ -2593,7 +2566,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-18T16:47:40.685Z",
+      "attemptedAt": "2026-12-18T22:12:35.031Z",
       "status": "ok"
     },
     "phelps-national": {
