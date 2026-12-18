@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-18T05:11:58.088Z",
+  "generatedAt": "2026-12-18T15:42:16.119Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2324,40 +2324,53 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-18T00:37:25.835Z"
+      "fetchedAt": "2026-12-18T15:42:16.119Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 16
+      "games": 14
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "link-hs-elite",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2488,8 +2501,8 @@
     "peddie-varsity:peddie-47036": {
       "startsAt": "2026-12-13 15:30:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-17T15:41:38.485Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-18T15:42:16.119Z",
+      "attempts": 7
     },
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
@@ -2552,7 +2565,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-18T00:37:25.835Z",
+      "attemptedAt": "2026-12-18T15:42:16.119Z",
       "status": "ok"
     }
   }
