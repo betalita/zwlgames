@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-18T02:31:57.755Z",
+  "generatedAt": "2026-12-18T05:11:58.088Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2016,7 +2016,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-18T00:37:25.835Z"
+      "fetchedAt": "2026-12-18T05:11:58.088Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2329,62 +2329,35 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "link-hs-elite",
+      "source": "official",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
       "message": null,
-      "games": 0
+      "games": 16
     },
     {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 3
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "link-hs-elite",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2473,8 +2446,8 @@
     "link-hs-elite:a8613128a891cae34d30a18af80f5491": {
       "startsAt": "2026-12-10 12:00:00",
       "sourceDate": "2026-12-10",
-      "lastCheckedAt": "2026-12-17T05:31:23.313Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-18T05:11:58.088Z",
+      "attempts": 11
     },
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
@@ -2571,7 +2544,7 @@
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-18T00:37:25.835Z",
+      "attemptedAt": "2026-12-18T05:11:58.088Z",
       "status": "ok"
     },
     "phelps-national": {
