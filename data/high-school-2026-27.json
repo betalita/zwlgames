@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-19T01:57:48.390Z",
+  "generatedAt": "2026-12-19T02:32:50.025Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1112,6 +1112,22 @@
           "bootstrap": true
         },
         {
+          "id": "tarkanian-44055249",
+          "schoolId": "veritas-national",
+          "date": "2026-12-16",
+          "opponent": "Dynamic Prep",
+          "season": 2027,
+          "timeZone": "America/Los_Angeles",
+          "localTime": "18:20",
+          "venue": "neutral",
+          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
+          "state": "post",
+          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
+          "schoolScore": 32,
+          "opponentScore": 54,
+          "players": []
+        },
+        {
           "id": "tarkanian-44055276",
           "schoolId": "veritas-national",
           "date": "2026-12-17",
@@ -1296,22 +1312,6 @@
           "players": []
         },
         {
-          "id": "tarkanian-44055249",
-          "schoolId": "veritas-national",
-          "date": "2026-12-16",
-          "opponent": "Dynamic Prep",
-          "season": 2027,
-          "timeZone": "America/Los_Angeles",
-          "localTime": "18:20",
-          "venue": "neutral",
-          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
-          "state": "post",
-          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
-          "schoolScore": 32,
-          "opponentScore": 54,
-          "players": []
-        },
-        {
           "id": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
           "sourceNativeId": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
           "schoolId": "veritas-national",
@@ -1359,7 +1359,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-19T01:27:43.731Z"
+      "fetchedAt": "2026-12-19T02:32:50.025Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2349,95 +2349,62 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "error",
-      "message": "fetch failed"
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
+      "schoolId": "veritas-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "organizer",
+      "status": "ok",
+      "message": "Tarkanian Classic Prep",
+      "games": 3
+    },
+    {
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 1
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2592,8 +2559,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-18T02:31:57.755Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-19T02:32:50.025Z",
+      "attempts": 9
     },
     "veritas-national:tarkanian-44055276": {
       "startsAt": "2026-12-18 01:00:00",
@@ -2622,7 +2589,7 @@
       "status": "source_error"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-19T01:27:43.731Z",
+      "attemptedAt": "2026-12-19T02:32:50.025Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
