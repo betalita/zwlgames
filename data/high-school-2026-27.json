@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-19T04:42:52.886Z",
+  "generatedAt": "2026-12-19T05:42:55.926Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1024,7 +1024,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-19T04:42:52.886Z"
+      "fetchedAt": "2026-12-19T05:42:55.926Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2449,12 +2449,6 @@
       "lastCheckedAt": "2026-12-13T00:29:10.082Z",
       "attempts": 9
     },
-    "peddie-varsity:mp-332b96e7-49e7-44e6-9922-64ff58df9a25": {
-      "startsAt": "2026-12-04 12:00:00",
-      "sourceDate": "2026-12-04",
-      "lastCheckedAt": "2026-12-11T05:13:59.650Z",
-      "attempts": 5
-    },
     "peddie-varsity:mp-af99375a-dac3-4993-af66-4d436b4c5336": {
       "startsAt": "2026-12-06 12:00:00",
       "sourceDate": "2026-12-06",
@@ -2566,8 +2560,8 @@
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-19T04:42:52.886Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-19T05:42:55.926Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -2580,7 +2574,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-19T04:42:52.886Z",
+      "attemptedAt": "2026-12-19T05:42:55.926Z",
       "status": "ok"
     },
     "veritas-national": {
