@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-19T06:12:56.840Z",
+  "generatedAt": "2026-12-19T07:45:00.398Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1024,7 +1024,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-19T05:42:55.926Z"
+      "fetchedAt": "2026-12-19T07:45:00.398Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2352,47 +2352,48 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "providence-tn-varsity",
       "source": "official",
       "status": "ok",
       "message": null,
-      "games": 14
+      "games": 8
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "providence-tn-varsity",
       "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "neprep-finals",
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
       "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
+      "message": "3 exact varsity tipoffs enriched",
       "games": 1
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "peddie-varsity",
+      "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2559,8 +2560,8 @@
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-19T05:42:55.926Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-19T07:45:00.398Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2573,7 +2574,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-19T05:42:55.926Z",
+      "attemptedAt": "2026-12-19T07:45:00.398Z",
       "status": "ok"
     },
     "veritas-national": {
