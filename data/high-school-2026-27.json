@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-19T03:42:54.373Z",
+  "generatedAt": "2026-12-19T04:13:06.712Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -792,7 +792,8 @@
           "schoolScore": 55,
           "opponentScore": 57,
           "bootstrap": false,
-          "localTime": "19:30"
+          "localTime": "19:30",
+          "players": []
         },
         {
           "id": "0e4b53b5fe32444bef5ab4e719e12399",
@@ -1023,7 +1024,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-19T03:42:54.373Z"
+      "fetchedAt": "2026-12-19T04:13:06.712Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2346,7 +2347,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-19T01:57:48.390Z"
+      "fetchedAt": "2026-12-19T04:13:06.712Z"
     }
   ],
   "sources": [
@@ -2393,6 +2394,54 @@
     },
     {
       "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 1
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2559,14 +2608,14 @@
     "peddie-varsity:peddie-47038": {
       "startsAt": "2026-12-18 21:45:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-19T01:57:48.390Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-19T04:13:06.712Z",
+      "attempts": 5
     },
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-19T03:42:54.373Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-19T04:13:06.712Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2579,7 +2628,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-19T03:42:54.373Z",
+      "attemptedAt": "2026-12-19T04:13:06.712Z",
       "status": "ok"
     },
     "veritas-national": {
@@ -2599,7 +2648,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-19T01:57:48.390Z",
+      "attemptedAt": "2026-12-19T04:13:06.712Z",
       "status": "ok"
     }
   }
