@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T19:56:50.649Z",
+  "generatedAt": "2026-12-20T20:42:53.265Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3047,67 +3047,46 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T19:42:58.748Z"
+      "fetchedAt": "2026-12-20T20:42:53.265Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "bella-vista",
-      "source": "school-ical",
+      "schoolId": "peddie-varsity",
+      "source": "official",
       "status": "ok",
       "message": null,
-      "games": 1
+      "games": 13
     },
     {
-      "schoolId": "bella-vista",
-      "source": "iolani",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
       "status": "error",
-      "message": "Iolani season mismatch"
+      "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "bella-vista",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3115,12 +3094,6 @@
     }
   ],
   "postgameChecks": {
-    "link-hs-elite:437c819f15d5d15472ec0c8d15603d6e": {
-      "startsAt": "2026-12-05 20:15:00",
-      "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-12T20:29:02.653Z",
-      "attempts": 12
-    },
     "notre-dame-prep-ny:neprep-9534476": {
       "startsAt": "2026-12-05 23:00:00",
       "sourceDate": "2026-12-05",
@@ -3316,8 +3289,8 @@
     "peddie-varsity:neprep-10148584": {
       "startsAt": "2026-12-20 16:30:00",
       "sourceDate": "2026-12-20",
-      "lastCheckedAt": "2026-12-20T19:42:58.748Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-20T20:42:53.265Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -3350,7 +3323,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T19:42:58.748Z",
+      "attemptedAt": "2026-12-20T20:42:53.265Z",
       "status": "ok"
     }
   }
