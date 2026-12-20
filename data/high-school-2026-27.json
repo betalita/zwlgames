@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T17:12:50.662Z",
+  "generatedAt": "2026-12-20T18:12:55.125Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3052,41 +3052,41 @@
   ],
   "sources": [
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "phelps-national",
       "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 13
-    },
-    {
-      "schoolId": "peddie-varsity",
-      "source": "maxpreps",
       "status": "error",
-      "message": "MaxPreps identity payload missing"
+      "message": "official source HTTP 403"
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "phelps-national",
+      "source": "neprep-finals",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "phelps-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "peddie-varsity",
+      "schoolId": "phelps-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3283,8 +3283,8 @@
     "phelps-national:neprep-10054514": {
       "startsAt": "2026-12-19 18:00:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-20T18:12:55.125Z",
+      "attempts": 2
     },
     "peddie-varsity:neprep-9723377": {
       "startsAt": "2026-12-15 23:00:00",
@@ -3325,8 +3325,8 @@
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-20T16:10:10.807Z",
-      "status": "ok"
+      "attemptedAt": "2026-12-20T18:12:55.125Z",
+      "status": "source_error"
     },
     "peddie-varsity": {
       "attemptedAt": "2026-12-20T17:12:50.662Z",
