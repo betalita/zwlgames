@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T08:32:55.154Z",
+  "generatedAt": "2026-12-20T09:11:24.274Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -105,6 +105,35 @@
             "bodyHash": "5476ca3484d78ef9efc57f4056379ade538df8645a2405121045379c791e50ee",
             "kind": "media-report"
           }
+        },
+        {
+          "id": "iolani-bella-vista-saint-louis",
+          "schoolId": "bella-vista",
+          "season": 2027,
+          "date": "2026-12-18",
+          "localTime": "18:30",
+          "timeZone": "Pacific/Honolulu",
+          "opponent": "Saint Louis",
+          "venue": "neutral",
+          "location": "ʻIolani School, Honolulu, HI",
+          "state": "post",
+          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
+          "schoolScore": 66,
+          "opponentScore": 28,
+          "players": []
+        },
+        {
+          "id": "iolani-2026-game-15",
+          "schoolId": "bella-vista",
+          "season": 2027,
+          "date": "2026-12-19",
+          "localTime": "18:30",
+          "timeZone": "Pacific/Honolulu",
+          "opponent": "‘Iolani School",
+          "venue": "neutral",
+          "location": "ʻIolani School, Honolulu, HI",
+          "state": "pre",
+          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
         },
         {
           "id": "nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27",
@@ -357,38 +386,10 @@
           "venue": "away",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "iolani-bella-vista-saint-louis",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-18",
-          "localTime": "18:30",
-          "timeZone": "Pacific/Honolulu",
-          "opponent": "Saint Louis",
-          "venue": "neutral",
-          "location": "ʻIolani School, Honolulu, HI",
-          "state": "post",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
-          "schoolScore": 66,
-          "opponentScore": 28
-        },
-        {
-          "id": "iolani-2026-game-15",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-19",
-          "localTime": "18:30",
-          "timeZone": "Pacific/Honolulu",
-          "opponent": "‘Iolani School",
-          "venue": "neutral",
-          "location": "ʻIolani School, Honolulu, HI",
-          "state": "pre",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -540,6 +541,69 @@
           "venue": "home",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "seed2027-wasatch-iolani-kahuku",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2026-12-17",
+          "localTime": "18:30",
+          "timeZone": "Pacific/Honolulu",
+          "opponent": "Kahuku High School",
+          "venue": "neutral",
+          "location": "ʻIolani School, Honolulu, HI",
+          "state": "post",
+          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
+          "schoolScore": 77,
+          "opponentScore": 46,
+          "bootstrap": false,
+          "players": [
+            {
+              "playerId": "zhangyizhaojie",
+              "stats": {
+                "PTS": "20",
+                "REB": "3",
+                "STL": "2"
+              },
+              "statSources": {
+                "PTS": "https://bbs.hupu.com/644748032.html",
+                "REB": "https://bbs.hupu.com/644748032.html",
+                "STL": "https://bbs.hupu.com/644748032.html"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://bbs.hupu.com/644748032.html",
+            "title": "【留洋日报】张懿赵杰肆虐夏威夷 杨舒予后发难解急",
+            "publishedAt": "2026-12-18T13:00:07.000Z",
+            "paragraphs": [
+              "杨易轩（美高EYBL Veritas Academy）",
+              "对手：Iowa United Prep（中立）",
+              "赛果：49-54 负",
+              "数据：9分钟 6分1板（前场/后场情况不详）1助 2/3 三分1/2 罚球1/2",
+              "张懿赵杰（美高 Wasatch Academy）",
+              "对手：Kahuku High School（中立）",
+              "赛果：77-46 胜",
+              "数据：20分3板2断 7/9 三分2/5 罚球3/3（官方数据暂缺，部分不详）"
+            ],
+            "publisher": "94610075",
+            "board": "5073",
+            "bodyHash": "1dc1d485feba5a9225dd465960c21cdb652de68b7de77f87521bb9fe3fef7bfd",
+            "kind": "media-report"
+          }
+        },
+        {
+          "id": "iolani-2026-game-13",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2026-12-19",
+          "localTime": "15:30",
+          "timeZone": "Pacific/Honolulu",
+          "opponent": "Southridge",
+          "venue": "neutral",
+          "location": "ʻIolani School, Honolulu, HI",
+          "state": "pre",
+          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
         },
         {
           "id": "nike-6feefaab-3595-520b-bd23-475ca398abf2",
@@ -798,42 +862,31 @@
           "venue": "home",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "seed2027-wasatch-iolani-kahuku",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-17",
-          "localTime": "18:30",
-          "timeZone": "Pacific/Honolulu",
-          "opponent": "Kahuku High School",
-          "venue": "neutral",
-          "location": "ʻIolani School, Honolulu, HI",
-          "state": "post",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
-          "schoolScore": 77,
-          "opponentScore": 46
-        },
-        {
-          "id": "iolani-2026-game-13",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-19",
-          "localTime": "15:30",
-          "timeZone": "Pacific/Honolulu",
-          "opponent": "Southridge",
-          "venue": "neutral",
-          "location": "ʻIolani School, Honolulu, HI",
-          "state": "pre",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "providence-tn-varsity",
       "games": [
+        {
+          "id": "450fcb11e2e9b6543226bd8062edf39b",
+          "schoolId": "providence-tn-varsity",
+          "season": 2027,
+          "date": "2026-12-18",
+          "opponent": "BGA *SENIOR NGT - Climb, Pep Band, Cheer",
+          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+          "state": "post",
+          "venue": "home",
+          "timeZone": "America/Chicago",
+          "scheduleStatus": null,
+          "schoolScore": 55,
+          "opponentScore": 57,
+          "bootstrap": false,
+          "localTime": "19:30",
+          "players": []
+        },
         {
           "id": "0e4b53b5fe32444bef5ab4e719e12399",
           "schoolId": "providence-tn-varsity",
@@ -923,35 +976,6 @@
           "venue": "away",
           "timeZone": "America/Chicago",
           "scheduleStatus": null
-        },
-        {
-          "id": "38431648b055c0fb3900c5a9169402a6",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2027-01-19",
-          "opponent": "CA",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "away",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null
-        },
-        {
-          "id": "450fcb11e2e9b6543226bd8062edf39b",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-18",
-          "opponent": "BGA *SENIOR NGT - Climb, Pep Band, Cheer",
-          "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
-          "state": "post",
-          "venue": "home",
-          "timeZone": "America/Chicago",
-          "scheduleStatus": null,
-          "schoolScore": 55,
-          "opponentScore": 57,
-          "bootstrap": false,
-          "localTime": "19:30",
-          "players": []
         },
         {
           "id": "26fbef1fb1c4bfe5e67fc5f3a435ae49",
@@ -1092,7 +1116,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1494,7 +1518,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1732,7 +1756,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
           "schoolScore": 80,
-          "opponentScore": 70
+          "opponentScore": 70,
+          "players": []
         },
         {
           "id": "neprep-10124852",
@@ -1962,7 +1987,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -2169,7 +2194,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "phelps-national",
@@ -2188,7 +2213,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 60,
-          "opponentScore": 64
+          "opponentScore": 64,
+          "players": []
         },
         {
           "id": "neprep-10054437",
@@ -2204,7 +2230,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 84,
-          "opponentScore": 85
+          "opponentScore": 85,
+          "players": []
         },
         {
           "id": "neprep-9733771",
@@ -2220,7 +2247,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 67,
-          "opponentScore": 71
+          "opponentScore": 71,
+          "players": []
         },
         {
           "id": "neprep-10054447",
@@ -2236,7 +2264,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 74,
-          "opponentScore": 76
+          "opponentScore": 76,
+          "players": []
         },
         {
           "id": "neprep-10127059",
@@ -2252,7 +2281,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 57,
-          "opponentScore": 60
+          "opponentScore": 60,
+          "players": []
         },
         {
           "id": "neprep-9817429",
@@ -2268,7 +2298,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 51,
-          "opponentScore": 80
+          "opponentScore": 80,
+          "players": []
         },
         {
           "id": "neprep-10132962",
@@ -2284,7 +2315,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 69,
-          "opponentScore": 73
+          "opponentScore": 73,
+          "players": []
         },
         {
           "id": "neprep-10054482",
@@ -2300,7 +2332,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 63,
-          "opponentScore": 60
+          "opponentScore": 60,
+          "players": []
         },
         {
           "id": "neprep-10054514",
@@ -2316,7 +2349,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261681/games",
           "schoolScore": 68,
-          "opponentScore": 43
+          "opponentScore": 43,
+          "players": []
         },
         {
           "id": "neprep-10054541",
@@ -2624,7 +2658,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     },
     {
       "schoolId": "peddie-varsity",
@@ -2825,7 +2859,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
           "schoolScore": 52,
-          "opponentScore": 49
+          "opponentScore": 49,
+          "players": []
         },
         {
           "id": "neprep-9723377",
@@ -2841,7 +2876,8 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
           "schoolScore": 65,
-          "opponentScore": 67
+          "opponentScore": 67,
+          "players": []
         },
         {
           "id": "neprep-10148567",
@@ -2857,11 +2893,12 @@
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/261677/games",
           "schoolScore": 63,
-          "opponentScore": 43
+          "opponentScore": 43,
+          "players": []
         },
         {
-          "id": "neprep-10148372",
-          "sourceNativeId": "neprep-10148372",
+          "id": "neprep-10148584",
+          "sourceNativeId": "neprep-10148584",
           "schoolId": "peddie-varsity",
           "season": 2027,
           "date": "2026-12-20",
@@ -2998,7 +3035,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T08:32:55.154Z"
+      "fetchedAt": "2026-12-20T09:11:24.274Z"
     }
   ],
   "sources": [
@@ -3008,6 +3045,13 @@
       "status": "ok",
       "message": null,
       "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 2
     },
     {
       "schoolId": "bella-vista",
@@ -3025,10 +3069,38 @@
     },
     {
       "schoolId": "bella-vista",
-      "source": "iolani",
-      "status": "ok",
+      "source": "zhibo8-listing",
+      "status": "pending",
       "message": null,
-      "games": 2
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
     },
     {
       "schoolId": "wasatch-national",
@@ -3036,6 +3108,13 @@
       "status": "ok",
       "message": "2026-11-11 transcription; source availability rechecked",
       "games": 8
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 2
     },
     {
       "schoolId": "wasatch-national",
@@ -3059,10 +3138,38 @@
     },
     {
       "schoolId": "wasatch-national",
-      "source": "iolani",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
       "status": "ok",
       "message": null,
-      "games": 2
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-media",
+      "status": "ok",
+      "message": null,
+      "games": 1
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -3082,7 +3189,7 @@
       "source": "ballfrog",
       "status": "ok",
       "message": "3 exact varsity tipoffs enriched",
-      "games": 0
+      "games": 1
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -3303,6 +3410,34 @@
       "games": 0
     },
     {
+      "schoolId": "phelps-national",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "phelps-national",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
       "schoolId": "peddie-varsity",
       "source": "official",
       "status": "ok",
@@ -3502,39 +3637,99 @@
       "sourceDate": "2026-12-19",
       "lastCheckedAt": "2026-12-20T08:32:55.154Z",
       "attempts": 1
+    },
+    "bella-vista:iolani-bella-vista-saint-louis": {
+      "startsAt": "2026-12-19 04:30:00",
+      "sourceDate": "2026-12-18",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "bella-vista:iolani-2026-game-15": {
+      "startsAt": "2026-12-20 04:30:00",
+      "sourceDate": "2026-12-19",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "wasatch-national:seed2027-wasatch-iolani-kahuku": {
+      "startsAt": "2026-12-18 04:30:00",
+      "sourceDate": "2026-12-17",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "wasatch-national:iolani-2026-game-13": {
+      "startsAt": "2026-12-20 01:30:00",
+      "sourceDate": "2026-12-19",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "phelps-national:neprep-9817429": {
+      "startsAt": "2026-12-13 19:00:00",
+      "sourceDate": "2026-12-13",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "phelps-national:neprep-10132962": {
+      "startsAt": "2026-12-16 21:00:00",
+      "sourceDate": "2026-12-16",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "phelps-national:neprep-10054482": {
+      "startsAt": "2026-12-18 21:30:00",
+      "sourceDate": "2026-12-18",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "phelps-national:neprep-10054514": {
+      "startsAt": "2026-12-19 18:00:00",
+      "sourceDate": "2026-12-19",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "peddie-varsity:neprep-9723377": {
+      "startsAt": "2026-12-15 23:00:00",
+      "sourceDate": "2026-12-15",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
+    },
+    "peddie-varsity:neprep-10148567": {
+      "startsAt": "2026-12-19 17:00:00",
+      "sourceDate": "2026-12-19",
+      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "link-hs-elite": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T08:32:55.154Z",
+      "attemptedAt": "2026-12-20T09:11:24.274Z",
       "status": "ok"
     }
   }
