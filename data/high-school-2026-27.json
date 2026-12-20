@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T22:43:01.891Z",
+  "generatedAt": "2026-12-20T23:22:33.996Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1779,8 +1779,10 @@
           "location": "St Joes U",
           "venue": "neutral",
           "timeZone": "America/New_York",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+          "state": "post",
+          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
+          "schoolScore": 79,
+          "opponentScore": 69
         },
         {
           "id": "neprep-9752703",
@@ -1997,7 +1999,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T16:10:10.807Z"
+      "fetchedAt": "2026-12-20T23:22:33.996Z"
     },
     {
       "schoolId": "link-hs-elite",
@@ -3045,67 +3047,112 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T20:42:53.265Z"
+      "fetchedAt": "2026-12-20T23:22:33.996Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "error",
-      "message": "MaxPreps identity payload missing"
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "organizer",
       "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 3
+      "message": "BasketBull HoopsFest 2026",
+      "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 13
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3113,12 +3160,6 @@
     }
   ],
   "postgameChecks": {
-    "notre-dame-prep-ny:neprep-9534476": {
-      "startsAt": "2026-12-05 23:00:00",
-      "sourceDate": "2026-12-05",
-      "lastCheckedAt": "2026-12-12T23:14:09.659Z",
-      "attempts": 13
-    },
     "notre-dame-prep-ny:neprep-9752685": {
       "startsAt": "2026-12-06 20:45:00",
       "sourceDate": "2026-12-06",
@@ -3206,8 +3247,8 @@
     "notre-dame-prep-ny:neprep-9534480": {
       "startsAt": "2026-12-15 22:30:00",
       "sourceDate": "2026-12-15",
-      "lastCheckedAt": "2026-12-19T22:58:36.411Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 11
     },
     "peddie-varsity:peddie-47037": {
       "startsAt": "2026-12-15 23:00:00",
@@ -3230,8 +3271,8 @@
     "peddie-varsity:peddie-47038": {
       "startsAt": "2026-12-18 21:45:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-19T23:53:08.181Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 9
     },
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
@@ -3242,8 +3283,8 @@
     "notre-dame-prep-ny:neprep-10124657": {
       "startsAt": "2026-12-19 12:00:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-20T15:51:37.876Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 3
     },
     "bella-vista:iolani-bella-vista-saint-louis": {
       "startsAt": "2026-12-19 04:30:00",
@@ -3296,8 +3337,8 @@
     "peddie-varsity:neprep-9723377": {
       "startsAt": "2026-12-15 23:00:00",
       "sourceDate": "2026-12-15",
-      "lastCheckedAt": "2026-12-20T09:11:24.274Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 2
     },
     "peddie-varsity:neprep-10148567": {
       "startsAt": "2026-12-19 17:00:00",
@@ -3308,8 +3349,14 @@
     "peddie-varsity:neprep-10148584": {
       "startsAt": "2026-12-20 16:30:00",
       "sourceDate": "2026-12-20",
-      "lastCheckedAt": "2026-12-20T20:42:53.265Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 5
+    },
+    "notre-dame-prep-ny:basketbull-43456957": {
+      "startsAt": "2026-12-20 18:15:00",
+      "sourceDate": "2026-12-20",
+      "lastCheckedAt": "2026-12-20T23:22:33.996Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -3330,7 +3377,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-20T16:10:10.807Z",
+      "attemptedAt": "2026-12-20T23:22:33.996Z",
       "status": "ok"
     },
     "link-hs-elite": {
@@ -3342,7 +3389,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T20:42:53.265Z",
+      "attemptedAt": "2026-12-20T23:22:33.996Z",
       "status": "ok"
     }
   }
