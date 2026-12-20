@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T19:12:57.838Z",
+  "generatedAt": "2026-12-20T19:42:58.748Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3047,51 +3047,10 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T19:12:57.838Z"
+      "fetchedAt": "2026-12-20T19:42:58.748Z"
     }
   ],
   "sources": [
-    {
-      "schoolId": "phelps-national",
-      "source": "official",
-      "status": "error",
-      "message": "official source HTTP 403"
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "neprep-finals",
-      "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
     {
       "schoolId": "peddie-varsity",
       "source": "official",
@@ -3342,8 +3301,8 @@
     "peddie-varsity:neprep-10148584": {
       "startsAt": "2026-12-20 16:30:00",
       "sourceDate": "2026-12-20",
-      "lastCheckedAt": "2026-12-20T19:12:57.838Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-20T19:42:58.748Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
@@ -3376,7 +3335,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T19:12:57.838Z",
+      "attemptedAt": "2026-12-20T19:42:58.748Z",
       "status": "ok"
     }
   }
