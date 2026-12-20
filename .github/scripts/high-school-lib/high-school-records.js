@@ -9,14 +9,16 @@ const { isNikeSource } = require('./high-school-nike');
 const extraHosts = ['nikeeyblscholastic.com', 'grindsession.com', 'grindsession.sportstrack.app',
   'www.maxpreps.com', 'legitgm.com', 'tssaasports.com', 'www.mshsaa.org', 'www.bellavistacollegeprep.com', 'www.neprepbasketball.net'];
 const BALLFROG_URL = 'https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100';
-const reviewedTournamentSources = new Map([
-  ['https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511', 'notre-dame-prep-ny'],
-  ['https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272', 'notre-dame-prep-ny'],
-  ['https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050', 'veritas-national'],
-]);
 // Reviewed media evidence is approved per article and school, not per domain.
 const verifiedMediaSources = new Map([
   ['https://m.zhibo8.com/news/web/nba/2026-11-13/6af68b22f283fnative.htm', 'bella-vista'],
+]);
+
+const reviewedTournamentSources = new Map([
+  ['https://iolaniclassic.com/boys-schedule-26/', ['wasatch-national', 'bella-vista']],
+  ['https://basketball.exposureevents.com/282877/notre-dame-prep-ny/documents/schedulestandingsbrackets?divisionteamid=5696073&divisionid=1563511', ['notre-dame-prep-ny']],
+  ['https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272', ['notre-dame-prep-ny']],
+  ['https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050', ['veritas-national']],
 ]);
 
 // Joint EPL/Notre Dame post, reviewed 2026-11-15 against the match report.
@@ -64,8 +66,9 @@ function sourceUrl(value, schoolId, allowMedia = false, record) {
   const isNikeBoxScore = nikeFixture && record &&
     Object.entries(nikeFixture).every(([field, expected]) => record[field] === expected);
   const isNike = nikeFixture ? isNikeBoxScore : isNikeSource(url.href, record);
+  const isTournamentSource = reviewedTournamentSources.get(url.href)?.includes(schoolId);
   if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' ||
-      (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && reviewedTournamentSources.get(url.href) !== schoolId &&
+      (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && !isTournamentSource &&
        verifiedMediaSources.get(url.href) !== schoolId &&
        reviewedResult(url.href)?.schoolId !== schoolId && !(allowMedia && isMediaUrl(url.href))) ||
       url.href.length > 500) throw new Error('unapproved high school source URL');
@@ -79,7 +82,7 @@ function gameTime(record) {
     new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date;
   if (!valid) throw new Error('invalid high school game date');
   if (!['America/New_York','America/Chicago','America/Denver','America/Phoenix','America/Los_Angeles',
-    'America/Puerto_Rico'].includes(timeZone)) throw new Error('unsupported venue time zone');
+    'America/Puerto_Rico', 'Pacific/Honolulu'].includes(timeZone)) throw new Error('unsupported venue time zone');
   // This placeholder is deliberately paired with timeKnown=false and a source
   // date. It never schedules a tip-off reminder or an active provider check.
   if (!localTime) return { startsAt: `${date} 12:00:00`, dateKey: date, timeKnown: false, timeZone };
@@ -88,7 +91,8 @@ function gameTime(record) {
   const local = Date.parse(`${target}:00Z`);
   const formatter = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit',
     day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-  const candidates = [4,5,6,7,8].map(offset => new Date(local + offset * 3600000)).filter(at => {
+  const offsets = timeZone === 'Pacific/Honolulu' ? [10] : [4,5,6,7,8];
+  const candidates = offsets.map(offset => new Date(local + offset * 3600000)).filter(at => {
     const p = Object.fromEntries(formatter.formatToParts(at).map(part => [part.type, part.value]));
     return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}` === target;
   });

@@ -1,7 +1,6 @@
 'use strict';
 
-// The Elmira prep program is team 272487. Other Notre Dame programs and
-// Crossbar squads are deliberately outside this adapter.
+// Bind each pair of pages to the registered squad and season.
 const ROOT='https://www.neprepbasketball.net/team/272487';
 const SEASON=2027;
 const months=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
@@ -31,9 +30,13 @@ function readGameCards(html){
  }
  return cards;
 }
-function verify(html){verifyTeam(html,'Notre Dame Prep (NY)',272487);}
 function parseNotreDame(scheduleHtml,gamesHtml){
- verify(scheduleHtml);verify(gamesHtml);
+ return parseTeamSchedule(scheduleHtml,gamesHtml,'notre-dame-prep-ny',{title:'Notre Dame Prep (NY)',id:272487});
+}
+function parseTeamSchedule(scheduleHtml,gamesHtml,schoolId,team){
+ for(const page of [scheduleHtml,gamesHtml])verifyTeam(page,team.title,team.id);
+ const root='https://www.neprepbasketball.net/team/'+team.id;
+ const home={'notre-dame-prep-ny':'Notre Dame','phelps-national':'Phelps','peddie-varsity':'Peddie'}[schoolId];
  const games=[];
  for(const row of scheduleHtml.match(/<tr\b[^>]*\beid="\d+"[^>]*>[\s\S]*?<\/tr>/gi)||[]){
   const c=[...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>plain(m[1]));
@@ -44,20 +47,24 @@ function parseNotreDame(scheduleHtml,gamesHtml){
   if(/^(?:TBA|TBD)$/i.test(opponent)||!opponent)continue;
   const native='neprep-'+row.match(/\beid="(\d+)"/)[1];
   const t=/^(\d{1,2}):([0-5]\d)\s*(AM|PM)$/.exec(c[2]);
-  // Crossbar 1:11 AM is a placeholder. Venue names below have been verified
-  // in this team's public map links; never use Elmira's zone for unknown travel.
+  // Crossbar uses 1:11 AM as a placeholder. Only use verified Eastern venues.
+  // Holiday Hoopla confirms Columbus, Ohio for Phelps vs Evangel on Dec 20.
   const eastern=/^(?:Notre Dame|Boo Williams|Mercersburg|Dana Barros|Perkiomen|Redemption Chr|St Francis)$/i.test(c[5]);
-  const time=t&&c[2]!=='1:11 AM'&&eastern?
+  const knownCourt=schoolId==='notre-dame-prep-ny'?eastern:
+   (schoolId==='phelps-national'&&native==='neprep-10054541'&&c[5]==='Columbus')||
+   /^(?:Phelps|Peddie|Hill School|Life Center|Dana Barros|DeMatha|Gauchos Gym|Penn Charter|Mercersburg|Perkiomen|Salesianum|Blair|York College|AlbertusMagnus|Westtown|Hun|Paramus Cathlc|John Carroll|ANC|Crdnl Spellman|Holy Cross|Achievement1st)$/.test(c[5]);
+  const time=t&&c[2]!=='1:11 AM'&&knownCourt&&(team.id===272487||t[3]==='PM'||Number(t[1])>=7)?
    `${String(Number(t[1])%12+(t[3]==='PM'?12:0)).padStart(2,'0')}:${t[2]}`:undefined;
   const opponentCourt={Blair:/^Blair Academy\b/, 'Vermont Acad':/^Vermont Academy$/,
    Mercersburg:/^Mercersburg Academy\b/,Perkiomen:/^Perkiomen School National\b/,
    'Redemption Chr':/^Redemption Christian\b/,'Albany Academy':/^Albany Academy\b/,
    WRA:/^Western Reserve Academy\b/}[c[5]];
-  const venue=!c[5]||/^(?:TBD|TBA)$/i.test(c[5])?'unknown':c[5]==='Notre Dame'?'home':
+  const venue=!c[5]||/^(?:TBD|TBA)$/i.test(c[5])?'unknown':c[5]===home?'home':
+   schoolId!=='notre-dame-prep-ny'?'unknown':
    c[6].startsWith('@')&&opponentCourt?.test(opponent)?'away':'neutral';
-  games.push({id:native,sourceNativeId:native,schoolId:'notre-dame-prep-ny',season:SEASON,date,
+  games.push({id:native,sourceNativeId:native,schoolId,season:SEASON,date,
    opponent,location:c[5],venue,
-   timeZone:'America/New_York',...(time?{localTime:time}:{}),state:'pre',sourceUrl:ROOT+'/schedule'});
+   timeZone:'America/New_York',...(time?{localTime:time}:{}),state:'pre',sourceUrl:root+'/schedule'});
  }
  if(!games.length||new Set(games.map(g=>g.id)).size!==games.length)throw new Error('NEPrep schedule missing or duplicate IDs');
  // Non-final cards only prove source coverage; they do not need a unique
@@ -82,7 +89,7 @@ function parseNotreDame(scheduleHtml,gamesHtml){
   const m=/^(\d{1,3})\s*[-–]\s*(\d{1,3})\s*\(([WL])\)$/.exec(card.score);
   if(!m||Number(m[1])===Number(m[2])||(m[3]==='W')!==(Number(m[1])>Number(m[2])))
    throw new Error('NEPrep final disagrees with win/loss');
-  finals.set(match[0].id,{state:'post',schoolScore:Number(m[1]),opponentScore:Number(m[2]),sourceUrl:ROOT+'/games'});
+  finals.set(match[0].id,{state:'post',schoolScore:Number(m[1]),opponentScore:Number(m[2]),sourceUrl:root+'/games'});
  }
  if(!cards||[...matchups].some(([k,rows])=>seen.get(k)!==rows.length))throw new Error('NEPrep results page incomplete');
  return games.map(g=>({...g,...finals.get(g.id)}));
@@ -93,4 +100,4 @@ async function collectNotreDame(read,report){
  report('neprep','ok','exact Elmira prep squad; explicit Finals only',records.length);
  return records;
 }
-module.exports={parseNotreDame,collectNotreDame,readGameCards,verifyTeam};
+module.exports={parseTeamSchedule,parseNotreDame,collectNotreDame,readGameCards,verifyTeam};

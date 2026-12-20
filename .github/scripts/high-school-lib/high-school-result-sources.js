@@ -2,7 +2,7 @@
 
 const { SEASON } = require('./high-school-roster');
 const { BALLFROG_URL } = require('./high-school-records');
-const { readGameCards, verifyTeam } = require('./high-school-neprep');
+const { readGameCards, verifyTeam, parseTeamSchedule } = require('./high-school-neprep');
 
 const PREP_TEAMS = {
   'phelps-national': { id: 261681, title: 'Phelps School National (PA)' },
@@ -149,4 +149,31 @@ function applyFinals(schoolId, games, finals, { now, onConflict = () => {} } = {
   return { games: result, updated, ...(conflicts ? { conflicts } : {}), ...(tipoffs ? { tipoffs } : {}) };
 }
 
-module.exports = { BALLFROG_URL, prepUrl, parseBallfrog, parsePrepFinals, applyFinals };
+// The school calendars can omit tournament rounds or publish only TBD.
+// Keep school identities on busy dates and never guess between repeated cards.
+async function fillPrepSchedule(schoolId,current,previous,read,report) {
+  const team=PREP_TEAMS[schoolId];
+  if (!team) return current;
+  const url=prepUrl(schoolId);
+  const saved=(previous||[]).filter(g=>g.sourceNativeId?.startsWith('neprep-'));
+  let rows;
+  try {
+    rows=parseTeamSchedule(await read(url.replace(/games$/,'schedule')),await read(url),schoolId,team);
+  } catch(error) {
+    report('neprep-schedule','error',error.message);
+    if (!current?.length) return current;
+    rows=saved;
+  }
+  const base=current?.length?current:(previous||[]).filter(g=>!saved.includes(g));
+  const added=rows.filter(row=>{
+    // November includes a disputed Westtown date. Leave earlier imports intact.
+    if (row.date<'2026-12-01') return false;
+    if (base.some(g=>g.date===row.date||g.id===row.id)) return false;
+    if (rows.some(g=>g!==row&&g.date===row.date&&g.opponent===row.opponent)) return false;
+    return !previous?.some(g=>g.date===row.date&&g.state==='post'&&!saved.includes(g));
+  });
+  if(rows!==saved) report('neprep-schedule','ok',null,added.length);
+  return added.length?[...base,...added]:current;
+}
+
+module.exports = { BALLFROG_URL, prepUrl, parseBallfrog, parsePrepFinals, applyFinals, fillPrepSchedule };

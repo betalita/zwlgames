@@ -15,6 +15,8 @@ const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-med
 const {LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
 const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('./high-school-lib/high-school-result-sources');
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
+const {collectIolani}=require('./high-school-lib/high-school-iolani');
+const {fillPrepSchedule}=require('./high-school-lib/high-school-result-sources');
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const FILE='data/high-school-2026-27.json';
 const day=value=>new Date(value).toISOString().slice(0,10);
@@ -154,6 +156,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     else report('maxpreps','pending','no individually dated current matchups',0);
    }catch(error){report('maxpreps','error',error.message);}
   }
+  if(!postgameOnly)records=await fillPrepSchedule(schoolId,records,old?.games,read,report);
   // Supplements only confirm finals for a unique, previously identified fixture.
   const isProvidence=schoolId==='providence-tn-varsity';
   const isWasatch=schoolId==='wasatch-national';
@@ -200,7 +203,14 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report('nike-eybl',count?'ok':'pending',null,count);
    }catch(error){report('nike-eybl','error',error.message);}
   }
+  records=await collectIolani(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   records=await collectOrganizers(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
+  // A targeted probe is not an authoritative replacement for the season.
+  if(postgameOnly&&records?.length&&old){
+   const missing=old.games.filter(g=>g.state==='pre'&&!records.some(r=>same(r,g)||
+    r.date===g.date&&r.schoolId===g.schoolId&&r.opponentSchoolId&&r.opponentSchoolId===g.opponentSchoolId));
+   records=[...records,...missing];
+  }
   // Media may only supplement an already known exact fixture. A single cached
   // listing is shared across every due school; only followed articles are read.
   if(mediaDue.has(schoolId)){
