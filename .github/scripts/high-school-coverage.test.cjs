@@ -56,3 +56,38 @@ test('NEPrep supplements missing dates only, binds team, handles explicit final 
  const school=[{date:'2026-12-19',id:'school'}];
  assert.deepEqual(await run('phelps-national',school),school);
 });
+
+test('first discovery checks archived report, later official refresh keeps evidence',async()=>{
+ const {DAILY_ARCHIVE}=require('./high-school-media.cjs');
+ const title='【留洋日报】张懿赵杰', tid='644748032';
+ const thread={tid,title,authorId:'94610075',fid:'5073',url:'/'+tid+'.html',status:0,visibleRange:'ALL_SEE',createdAt:1797598807000,
+  content:'<p>张懿赵杰（美高 Wasatch Academy）</p><p>对手：Kahuku High School（中立）</p><p>赛果：77-46 胜</p><p>数据：20分3板2断</p>'};
+ let available=true;
+ const fetchText=async u=>{
+  if(u===url)return html;
+  if(u===DAILY_ARCHIVE&&available)return '<li class="bbs-sl-web-post-body"><a href="'+thread.url+'" class="p-title">'+title+
+   '</a><div class="post-auth"><a href="https://my.hupu.com/83237014757098">作者</a></div></li>';
+  if(u==='https://bbs.hupu.com'+thread.url)return '<script id="__NEXT_DATA__">'+JSON.stringify({props:{pageProps:{detail:{thread}}}})+'</script>';
+  throw Error('offline');
+ };
+ let previous;
+ for(const round of [1,2]){
+  previous=await collect({previous,now,fetchText});
+  const row=previous.schools.find(s=>s.schoolId==='wasatch-national').games.find(g=>g.id.endsWith('kahuku'));
+  assert.equal(row.evidence.sourceUrl,'https://bbs.hupu.com'+thread.url);
+  assert.deepEqual(normalizeRecord(row).players[0].stats,{PTS:'20',REB:'3',STL:'2'});
+  available=false;
+ }
+});
+
+test('reviewed opening report requires the matching official final even if feeds are unavailable',async()=>{
+ for(const [score,expected] of [['77','20'],['76',undefined]]){
+  const result=await collect({now,fetchText:async u=>{
+   if(u===url)return html.replace('>77<','>'+score+'<');
+   throw Error('offline');
+  }});
+  const row=result.schools.find(s=>s.schoolId==='wasatch-national').games.find(g=>g.id.endsWith('kahuku'));
+  assert.equal(row.players?.[0].stats.PTS,expected);
+  assert.equal(row.sourceUrl,url);
+ }
+});

@@ -1,14 +1,15 @@
 'use strict';
 const {createHash}=require('node:crypto');
-const {isMediaUrl,isHupuUrl,HUPU_AUTHORS}=require('./high-school-lib/high-school-media-evidence');
+const {isMediaUrl,isHupuUrl,HUPU_AUTHORS,DAILY_AUTHOR}=require('./high-school-lib/high-school-media-evidence');
 const {plain}=require('./high-school-lib/high-school-external');
 const LISTING='https://news.zhibo8.com/nba/';
+const DAILY_ARCHIVE='https://bbs.hupu.com/764-2';
 const HUPU_LISTINGS=['https://bbs.hupu.com/cba','https://bbs.hupu.com/764'];
 function parseMediaListing(html,names,listing=LISTING){
  const result=new Map();
- const hupu=HUPU_LISTINGS.includes(listing);
+ const hupu=HUPU_LISTINGS.includes(listing)||listing===DAILY_ARCHIVE;
  const markup=hupu?[...String(html).matchAll(/<li\b[^>]*class=["'][^"']*\bbbs-sl-web-post-body\b[^"']*["'][^>]*>[\s\S]*?<\/li>/gi)]
-  .filter(item=>/<div\b[^>]*class=["']post-auth["'][^>]*>\s*<a\b[^>]*href=["']https:\/\/my\.hupu\.com\/27066519444214["']/i.test(item[0]))
+  .filter(item=>/<div\b[^>]*class=["']post-auth["'][^>]*>\s*<a\b[^>]*href=["']https:\/\/my\.hupu\.com\/(?:27066519444214|83237014757098)["']/i.test(item[0]))
   .map(item=>item[0]).join(''):String(html);
  for(const match of markup.matchAll(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
   let url;try{url=new URL(match[1].replace(/&amp;/g,'&'),listing).href;}catch{continue;}
@@ -31,8 +32,16 @@ function parseHupuPage(input,sourceUrl){
  const title=plain(thread.title),instant=new Date(thread.createdAt);
  // The first post sometimes nests a photo-only paragraph before the score.
  const content=thread.content.replace(/<p\b[^>]*>\s*(?:<img\b[^>]*>\s*)+<\/p>/gi,'');
- const paragraphs=[...content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
+ let paragraphs=[...content.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)]
   .map(m=>plain(m[1])).filter(p=>p&&!/^来源[：:]|^视频来源|^图片来源/.test(p));
+ if(thread.authorId===DAILY_AUTHOR){
+  const sections=[];
+  for(let i=0;i+3<paragraphs.length;i++){
+   if(/^[^（(]+[（(]美高/.test(paragraphs[i])&&/^对手[：:]/.test(paragraphs[i+1])&&
+      /^赛果[：:]/.test(paragraphs[i+2])&&/^数据[：:]/.test(paragraphs[i+3]))sections.push(...paragraphs.slice(i,i+4));
+  }
+  paragraphs=sections;
+ }
  if(!title||!Number.isFinite(instant.getTime())||!paragraphs.length||paragraphs.length>12||
    paragraphs.some(p=>p.length>1000)||paragraphs.join('\n').length>4000)return null;
  return {sourceUrl,title,publishedAt:instant.toISOString(),paragraphs,publisher:thread.authorId,board:thread.fid,
@@ -60,4 +69,4 @@ function parseMediaPage(input,sourceUrl){
  return {sourceUrl,title,publishedAt:instant.toISOString(),paragraphs,
   bodyHash:createHash('sha256').update(paragraphs.join('\n')).digest('hex')};
 }
-module.exports={LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage};
+module.exports={DAILY_ARCHIVE,LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage};

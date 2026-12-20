@@ -7,7 +7,37 @@ const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas A
 // Aliases are reviewed against registered fixtures and the corresponding reports.
 const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View']};
 const decoded=value=>String(value||'').normalize('NFKC');
-const HUPU_AUTHORS=Object.freeze({'56098302':['24','5073']});
+// This publisher uses one four-line section per player. Do not mix a score
+// from one section with another player's line or infer missing shooting stats.
+const DAILY_AUTHOR='94610075';
+function dailyResult(e,record,members,day){
+ if(e.board!=='5073'||!/^【留洋日报】/.test(e.title)||day!==new Date(Date.parse(e.publishedAt)+8*3600000).toISOString().slice(0,10)||
+    record.opponentSchoolId||members.length!==1||!record.localTime)return null;
+ const [member]=members, matches=[];
+ for(let i=0;i+3<e.paragraphs.length;i+=4){
+  const [subject,other,result,line]=e.paragraphs.slice(i,i+4).map(decoded);
+  const who=/^([^()]+)\(美高(?:EYBL)?\s+([^()]+)\)$/.exec(subject);
+  const vs=/^对手:\s*([^()]+)\((中立|主|客)\)$/.exec(other);
+  const final=/^赛果:\s*(\d{1,3})[-–](\d{1,3})\s+([胜负])$/.exec(result);
+  if(!who||who[1]!==member.name||!exactName(who[2],hupuNames(record.schoolId))||
+    !vs||!exactName(vs[1],[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])])||
+    !final||/半场|首节|前三节|预计|预测|暂时|领先|落后/.test(line))continue;
+  const a=Number(final[1]),b=Number(final[2]);
+  if(!a||!b||a===b||Math.max(a,b)>250||(a>b)!==(final[3]==='胜'))continue;
+  const summary=/^数据:\s*(?:(\d{1,2})分钟\s+)?(\d{1,3}分(?:\d{1,3}[板助断帽])*)(?:\s+(?:三分|罚球)?\d+\/\d+)*(?:\(官方数据暂缺,部分不详\))?$/.exec(line);
+  if(!summary)continue;
+  const values=summary[1]?{MIN:summary[1]}:{};
+  for(const [,value,unit] of summary[2].matchAll(/(\d+)([分板助断帽])/g)){
+   const label=({分:'PTS',板:'REB',助:'AST',断:'STL',帽:'BLK'})[unit];
+   if(values[label]!=null)return null;
+   values[label]=value;
+  }
+  try{matches.push({score:[a,b],member,stats:require('./high-school-records').statsMap(values,a)});}
+  catch{return null;}
+ }
+ return matches.length===1?matches[0]:null;
+}
+const HUPU_AUTHORS=Object.freeze({'56098302':['24','5073'],[DAILY_AUTHOR]:['5073']});
 const isHupuUrl=value=>/^https:\/\/bbs\.hupu\.com\/[1-9]\d{6,10}\.html$/.test(value);
 function isMediaUrl(value){
  if(isHupuUrl(value))return true;
@@ -162,10 +192,12 @@ function matchRecord(e,record){
  const nearbyDay=chinaDay===time.dateKey||chinaDay===nextDay&&published-start<=36*3600000;
  if(time.timeKnown ? published<start||published>start+73*3600000||!nearbyDay&&!explicitLocal : !explicitLocal)return null;
  const hupu=isHupuUrl(e.sourceUrl);
- const reported=hupu?hupuScore(e,record):{score:scoreIn(e,record)};
- const {score}=reported;if(!score)return null;
  const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
- const candidates=members.map(member=>({member,stats:hupu?
+ const daily=hupu&&e.publisher===DAILY_AUTHOR;
+ const reported=daily?dailyResult(e,record,members,time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)};
+ if(!reported?.score||daily&&published-start<60*60000)return null;
+ const {score}=reported;
+ const candidates=daily?[reported]:members.map(member=>({member,stats:hupu?
   hupuPlayerStats(e,member,score[member.schoolId===record.schoolId?0:1],members.length===1&&reported.scoreLines===1,reported.friendly):
   playerStats(e,member,record,score[0])})).filter(p=>p.stats);
  if(!candidates.length)return null;
@@ -216,4 +248,4 @@ function validateMediaRecord(record){
  }
  if(isMediaUrl(record.sourceUrl)&&!(record.players||[]).some(p=>p.statSources&&Object.values(p.statSources).includes(record.sourceUrl)))throw Error('media evidence provenance missing');
 }
-module.exports={mediaResult,inspectMediaResult,isHupuUrl,isMediaUrl,validateMediaRecord,HUPU_AUTHORS};
+module.exports={mediaResult,inspectMediaResult,isHupuUrl,isMediaUrl,validateMediaRecord,HUPU_AUTHORS,DAILY_AUTHOR};

@@ -12,7 +12,7 @@ const {HIGH_SCHOOL_PLAYERS}=require('./high-school-lib/high-school-roster');
 const {normalizeRecord}=require('./high-school-lib/high-school-records');
 const {recoverHighSchoolDeadline,highSchoolTiming}=require('./high-school-lib/high-school-postgame');
 const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-media-evidence');
-const {LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
+const {DAILY_ARCHIVE,LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
 const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('./high-school-lib/high-school-result-sources');
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
 const {collectIolani}=require('./high-school-lib/high-school-iolani');
@@ -73,7 +73,9 @@ function publishSchool(previous,current,now,onConflict){
    if(!officialUpgrade)return conflict('confirmed final score conflict');
    return {...row,evidence:undefined};
   }
-  if(officialUpgrade)return row;
+  if(officialUpgrade&&(!old.evidence||row.players?.length))return row;
+  if(old.evidence&&!row.players?.length&&old.date===row.date&&old.opponent===row.opponent)
+   return {...row,players:old.players,evidence:old.evidence};
   const players=new Map((old.players||[]).map(p=>[p.playerId,p]));
   for(const player of row.players||[]){
    const prior=players.get(player.playerId);
@@ -157,6 +159,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
    }catch(error){report('maxpreps','error',error.message);}
   }
   if(!postgameOnly)records=await fillPrepSchedule(schoolId,records,old?.games,read,report);
+  // Discover the bracket before MaxPreps/LegitGM try to match the fixture.
+  records=await collectIolani(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   // Supplements only confirm finals for a unique, previously identified fixture.
   const isProvidence=schoolId==='providence-tn-varsity';
   const isWasatch=schoolId==='wasatch-national';
@@ -203,13 +207,17 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report('nike-eybl',count?'ok':'pending',null,count);
    }catch(error){report('nike-eybl','error',error.message);}
   }
-  records=await collectIolani(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   records=await collectOrganizers(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   // A targeted probe is not an authoritative replacement for the season.
   if(postgameOnly&&records?.length&&old){
    const missing=old.games.filter(g=>g.state==='pre'&&!records.some(r=>same(r,g)||
     r.date===g.date&&r.schoolId===g.schoolId&&r.opponentSchoolId&&r.opponentSchoolId===g.opponentSchoolId));
    records=[...records,...missing];
+  }
+  // A newly discovered game may already be over on the very first full run.
+  if(!postgameOnly&&records?.length){
+   const fresh=dueSchools({schools:[{schoolId,games:records}]},now).get(schoolId);
+   if(fresh)mediaDue.set(schoolId,new Set([...(mediaDue.get(schoolId)||[]),...fresh]));
   }
   // Media may only supplement an already known exact fixture. A single cached
   // listing is shared across every due school; only followed articles are read.
@@ -219,7 +227,9 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     if(baseRecords?.length){
      const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===schoolId);
      const names=members.flatMap(p=>[p.name,p.englishName,...(p.aliases||[])]);
-     const listings=await Promise.allSettled([LISTING,...HUPU_LISTINGS].map(async listing=>({listing,
+     const feeds=[LISTING,...HUPU_LISTINGS];
+     if(baseRecords.some(r=>r.id.includes('iolani')&&mediaDue.get(schoolId).has(checkKey(r))))feeds.push(DAILY_ARCHIVE);
+     const listings=await Promise.allSettled(feeds.map(async listing=>({listing,
       links:parseMediaListing(await read(listing),names,listing)})));
      const hupuLinks=[],zhiboLinks=[];
      for(const [index,result] of listings.entries()){
@@ -265,6 +275,16 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
      report('verified-media',imported?'ok':'pending',imported?null:'no unambiguous current report',imported);
     }
    }catch(error){report('verified-media','error',error.message);}
+  }
+  // The reviewed opening-round report has already moved off the front page.
+  // Replay only its player section against the confirmed official result.
+  if(schoolId==='wasatch-national'&&records?.length){
+   const opening=records.find(g=>g.id==='seed2027-wasatch-iolani-kahuku'&&g.state==='post'&&
+    g.sourceUrl==='https://iolaniclassic.com/boys-schedule-26/'&&!g.players?.length);
+   if(opening){
+    const {result}=inspectMediaResult(require('./high-school-lib/kahuku-2026-report.json'),[opening],now);
+    if(result)records=records.map(g=>g===opening?result:g);
+   }
   }
   if(accessed.has(schoolId))schoolChecks[schoolId]={attemptedAt:now.toISOString(),status:records?.length?'ok':'source_error'};
   try{
