@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T18:12:55.125Z",
+  "generatedAt": "2026-12-20T18:42:51.950Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3047,46 +3047,46 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T17:12:50.662Z"
+      "fetchedAt": "2026-12-20T18:42:51.950Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "phelps-national",
+      "schoolId": "peddie-varsity",
       "source": "official",
-      "status": "error",
-      "message": "official source HTTP 403"
-    },
-    {
-      "schoolId": "phelps-national",
-      "source": "neprep-finals",
       "status": "ok",
-      "message": "0 exact varsity tipoffs enriched",
-      "games": 0
+      "message": null,
+      "games": 13
     },
     {
-      "schoolId": "phelps-national",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "phelps-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "phelps-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "phelps-national",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3297,6 +3297,12 @@
       "sourceDate": "2026-12-19",
       "lastCheckedAt": "2026-12-20T17:12:50.662Z",
       "attempts": 2
+    },
+    "peddie-varsity:neprep-10148584": {
+      "startsAt": "2026-12-20 16:30:00",
+      "sourceDate": "2026-12-20",
+      "lastCheckedAt": "2026-12-20T18:42:51.950Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -3329,7 +3335,7 @@
       "status": "source_error"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T17:12:50.662Z",
+      "attemptedAt": "2026-12-20T18:42:51.950Z",
       "status": "ok"
     }
   }
