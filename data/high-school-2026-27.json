@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-20T10:27:23.117Z",
+  "generatedAt": "2026-12-20T15:42:46.799Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2841,6 +2841,20 @@
           "scheduleStatus": null
         },
         {
+          "id": "neprep-10148584",
+          "sourceNativeId": "neprep-10148584",
+          "schoolId": "peddie-varsity",
+          "season": 2027,
+          "date": "2026-12-20",
+          "opponent": "Kiski School (PA)",
+          "location": "Hill School",
+          "venue": "unknown",
+          "timeZone": "America/New_York",
+          "localTime": "11:30",
+          "state": "pre",
+          "sourceUrl": "https://www.neprepbasketball.net/team/261677/schedule"
+        },
+        {
           "id": "neprep-10064438",
           "sourceNativeId": "neprep-10064438",
           "schoolId": "peddie-varsity",
@@ -2890,20 +2904,6 @@
           "schoolScore": 63,
           "opponentScore": 43,
           "players": []
-        },
-        {
-          "id": "neprep-10148584",
-          "sourceNativeId": "neprep-10148584",
-          "schoolId": "peddie-varsity",
-          "season": 2027,
-          "date": "2026-12-20",
-          "opponent": "Kiski School (PA)",
-          "location": "Hill School",
-          "venue": "unknown",
-          "timeZone": "America/New_York",
-          "localTime": "11:30",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/261677/schedule"
         },
         {
           "id": "peddie-47038",
@@ -3030,74 +3030,43 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-20T09:11:24.274Z"
+      "fetchedAt": "2026-12-20T15:42:46.799Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
+      "schoolId": "peddie-varsity",
+      "source": "official",
       "status": "ok",
       "message": null,
-      "games": 2
+      "games": 13
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
+      "schoolId": "peddie-varsity",
+      "source": "maxpreps",
       "status": "error",
       "message": "MaxPreps identity payload missing"
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "official source timeout after 12002ms during body at https://bbs.hupu.com/cba"
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "peddie-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3192,8 +3161,8 @@
     "peddie-varsity:peddie-47036": {
       "startsAt": "2026-12-13 15:30:00",
       "sourceDate": "2026-12-13",
-      "lastCheckedAt": "2026-12-19T15:54:49.299Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-20T15:42:46.799Z",
+      "attempts": 9
     },
     "link-hs-elite:e0b5e79870000d3c8411db12934263f2": {
       "startsAt": "2026-12-13 22:00:00",
@@ -3340,7 +3309,7 @@
       "status": "ok"
     },
     "peddie-varsity": {
-      "attemptedAt": "2026-12-20T09:11:24.274Z",
+      "attemptedAt": "2026-12-20T15:42:46.799Z",
       "status": "ok"
     }
   }
