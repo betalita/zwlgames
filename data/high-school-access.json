@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-12T07:48:36.246Z",
+  "generatedAt": "2026-12-21T10:52:26.587Z",
   "runner": "github-actions",
   "note": "A single successful probe does not establish long-term availability or current player statistics coverage.",
   "results": [
@@ -8,25 +8,17 @@
       "id": "maxpreps-providence",
       "url": "https://www.maxpreps.com/tn/murfreesboro/providence-christian-academy-lions/basketball/schedule/",
       "status": 200,
-      "readable": true,
-      "reason": "requested boys varsity season and schedule payload found",
-      "elapsedMs": 527
+      "readable": false,
+      "reason": "requested team/season/schedule payload missing",
+      "elapsedMs": 272
     },
     {
       "id": "maxpreps-veritas",
       "url": "https://www.maxpreps.com/ca/ontario/veritas-academy-titans/basketball/schedule/",
       "status": 200,
-      "readable": true,
-      "reason": "requested boys varsity season and schedule payload found",
-      "elapsedMs": 316
-    },
-    {
-      "id": "maxpreps-peddie",
-      "url": "https://www.maxpreps.com/nj/hightstown/peddie-falcons/basketball/schedule/",
-      "status": 200,
-      "readable": true,
-      "reason": "requested boys varsity season and schedule payload found",
-      "elapsedMs": 711
+      "readable": false,
+      "reason": "requested team/season/schedule payload missing",
+      "elapsedMs": 65
     },
     {
       "id": "eybl-current-stats",
@@ -35,7 +27,7 @@
       "readable": true,
       "currentStats": false,
       "reason": "current season statistics not published",
-      "elapsedMs": 1529
+      "elapsedMs": 733
     },
     {
       "id": "legit-historical-box",
@@ -43,7 +35,7 @@
       "status": 200,
       "readable": true,
       "reason": "historical box score found; current tracked-player coverage unverified",
-      "elapsedMs": 284
+      "elapsedMs": 431
     }
   ]
 }
