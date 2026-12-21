@@ -18,3 +18,8 @@ test('an accessible statistics page without current statistics reports the gap',
   assert.equal(inspectSource({kind:'legit'},200,'Wasatch Academy box score MIN PTS REB AST FG').readable,true);
   assert.equal(inspectSource({kind:'legit'},200,'Log in').readable,false);
 });
+
+test('source diagnostics skip the retired Peddie probe', () => {
+  const { TARGETS } = require('./high-school-access.cjs');
+  assert.deepEqual(TARGETS.filter(t => t.kind === 'maxpreps').map(t => t.id), ['maxpreps-providence', 'maxpreps-veritas']);
+});

@@ -27,7 +27,9 @@ const SCHOOLS = {
     url: 'https://peddie.org/peddie-education/athletics/athletics-schedule/', timeZone: 'America/New_York', adapter: 'peddie' },
 };
 
-const HIGH_SCHOOL_PLAYERS = [
+// Keep historic identities for snapshot validation and opponents. Collection
+// is an explicit decision, independent of the public visibility setting.
+const KNOWN_HIGH_SCHOOL_PLAYERS = [
   { id: 'zhangyuchen', name: '张宇辰', englishName: 'Yuchen Zhang', schoolId: 'bella-vista', position: 'G', heightCm: 185, graduationYear: 2028 },
   { id: 'zhangyizhaojie', name: '张懿赵杰', englishName: 'Jay Zhang', aliases: ['Yizhaojie Zhang'], schoolId: 'wasatch-national', position: 'F', heightCm: 203, graduationYear: 2028 },
   { id: 'liuzhenhe', name: '刘朕赫', englishName: 'Jack Liu', schoolId: 'providence-tn-varsity', position: 'C', heightCm: 210, graduationYear: 2027 },
@@ -41,6 +43,11 @@ const HIGH_SCHOOL_PLAYERS = [
   { id: 'xiongziyi', name: '熊子奕', englishName: 'Ziyi Xiong', schoolId: 'peddie-varsity', position: 'PF/C', heightCm: 210, graduationYear: 2027 },
 ].map(player => ({ ...player, leagues: [LEAGUE], seasonTeam: { season: SEASON,
   id: player.schoolId, name: SCHOOLS[player.schoolId].name } }));
+
+const inactivePlayerIds = new Set(['liuhaoxin', 'lvyu', 'yueboran', 'xiongziyi']);
+const isInactiveHighSchoolPlayer = id => inactivePlayerIds.has(id);
+const HIGH_SCHOOL_PLAYERS = KNOWN_HIGH_SCHOOL_PLAYERS.filter(p => !isInactiveHighSchoolPlayer(p.id));
+const TRACKED_SCHOOLS = Object.fromEntries(HIGH_SCHOOL_PLAYERS.map(p => [p.schoolId, SCHOOLS[p.schoolId]]));
 
 function sourceCatalog() {
   return HIGH_SCHOOL_PLAYERS.map(player => ({ playerId: player.id, name: player.name,
@@ -56,4 +63,5 @@ function sourceCatalog() {
       ['wasatch-national','bella-vista','veritas-national'].includes(player.schoolId) ? 'legitgm-verified-match' : null }));
 }
 
-module.exports = { LEAGUE, SEASON, SCHOOLS, HIGH_SCHOOL_PLAYERS, sourceCatalog };
+module.exports = { LEAGUE, SEASON, SCHOOLS, KNOWN_HIGH_SCHOOL_PLAYERS,
+  HIGH_SCHOOL_PLAYERS, TRACKED_SCHOOLS, isInactiveHighSchoolPlayer, sourceCatalog };

@@ -2,7 +2,7 @@
 
 const { createHash } = require('node:crypto');
 const { chinaDate } = require('./transform');
-const { LEAGUE, SEASON, SCHOOLS, HIGH_SCHOOL_PLAYERS } = require('./high-school-roster');
+const { LEAGUE, SEASON, SCHOOLS, KNOWN_HIGH_SCHOOL_PLAYERS } = require('./high-school-roster');
 const { isHupuUrl, isMediaUrl, validateMediaRecord } = require('./high-school-media-evidence');
 const { isNikeSource } = require('./high-school-nike');
 
@@ -154,7 +154,7 @@ function normalizeRecord(record) {
   if (!isFinal && (suppliedScores || record.players?.length)) throw new Error('scores and player stats require an explicit final');
   if (isFinal && (![record.schoolScore, record.opponentScore].every(n => Number.isInteger(n) && n >= 0 && n <= 250) ||
     record.schoolScore === record.opponentScore)) throw new Error('invalid final score');
-  const members = HIGH_SCHOOL_PLAYERS.filter(p => p.schoolId === record.schoolId || p.schoolId === record.opponentSchoolId);
+  const members = KNOWN_HIGH_SCHOOL_PLAYERS.filter(p => p.schoolId === record.schoolId || p.schoolId === record.opponentSchoolId);
   if (record.players != null && !Array.isArray(record.players)) throw new Error('invalid player rows');
   const ids = new Set();
   for (const row of record.players || []) {

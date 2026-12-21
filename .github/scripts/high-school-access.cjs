@@ -3,7 +3,6 @@ const fs = require('node:fs/promises');
 const TARGETS = [
   {id:'maxpreps-providence',kind:'maxpreps',school:'Providence Christian Academy',year:'26-27',url:'https://www.maxpreps.com/tn/murfreesboro/providence-christian-academy-lions/basketball/schedule/'},
   {id:'maxpreps-veritas',kind:'maxpreps',school:'Veritas Academy',year:'26-27',url:'https://www.maxpreps.com/ca/ontario/veritas-academy-titans/basketball/schedule/'},
-  {id:'maxpreps-peddie',kind:'maxpreps',school:'Peddie',year:'26-27',url:'https://www.maxpreps.com/nj/hightstown/peddie-falcons/basketball/schedule/'},
   {id:'eybl-current-stats',kind:'eybl',url:'https://nikeeyblscholastic.com/stats.aspx?path=mbball&year=2026'},
   {id:'legit-historical-box',kind:'legit',url:'https://legitgm.com/stats/game/5a6459d4-a2f2-400d-b9b7-0fa7f3c2650c/print'},
 ];

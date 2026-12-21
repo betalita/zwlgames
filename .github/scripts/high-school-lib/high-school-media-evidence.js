@@ -1,6 +1,6 @@
 'use strict';
 const {createHash}=require('node:crypto');
-const {SCHOOLS,HIGH_SCHOOL_PLAYERS,SEASON}=require('./high-school-roster');
+const {SCHOOLS,KNOWN_HIGH_SCHOOL_PLAYERS,SEASON}=require('./high-school-roster');
 const EXTRA_SCHOOLS={'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
 const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas Academy'],
  'wasatch-national':['Wasatch Academy','瓦萨奇学院']};
@@ -152,7 +152,7 @@ function playerStats(e,member,record,score){
  const paragraphs=e.paragraphs.filter(p=>contains(p,member.name)&&aliases(record).some(n=>contains(p,n)));
  if(paragraphs.length!==1)return null;
  const text=decoded(paragraphs[0]);
- if(/上一场|上轮|此前|场均|上赛季|明日|预计|队友|另外|此外|另有|其他球员|其余球员|全队|对手|分别/.test(text)||HIGH_SCHOOL_PLAYERS.some(p=>p.id!==member.id&&contains(text,p.name)))return null;
+ if(/上一场|上轮|此前|场均|上赛季|明日|预计|队友|另外|此外|另有|其他球员|其余球员|全队|对手|分别/.test(text)||KNOWN_HIGH_SCHOOL_PLAYERS.some(p=>p.id!==member.id&&contains(text,p.name)))return null;
  const nameAt=text.indexOf(member.name),prefix=text.slice(0,nameAt);
  const schoolName=aliases(record).map(decoded).find(n=>prefix.startsWith(n));
  const subject=/^(?:的|中国|旅美|小将|球员|后卫|前锋|中锋)*$/;
@@ -192,7 +192,7 @@ function matchRecord(e,record){
  const nearbyDay=chinaDay===time.dateKey||chinaDay===nextDay&&published-start<=36*3600000;
  if(time.timeKnown ? published<start||published>start+73*3600000||!nearbyDay&&!explicitLocal : !explicitLocal)return null;
  const hupu=isHupuUrl(e.sourceUrl);
- const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
+ const members=KNOWN_HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
  const daily=hupu&&e.publisher===DAILY_AUTHOR;
  const reported=daily?dailyResult(e,record,members,time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)};
  if(!reported?.score||daily&&published-start<60*60000)return null;

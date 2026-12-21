@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs/promises');const path=require('node:path');
-const {SCHOOLS,SEASON,LEAGUE}=require('./high-school-lib/high-school-roster');
+const {SCHOOLS,TRACKED_SCHOOLS,SEASON,LEAGUE,HIGH_SCHOOL_PLAYERS,isInactiveHighSchoolPlayer}=require('./high-school-lib/high-school-roster');
 const {SEEDS}=require('./high-school-lib/high-school-schedule-seeds');
 const {parseSchoolSchedule}=require('./high-school-lib/high-school-sources');
 const {validateSnapshot,SEED_VERIFIED_AT}=require('./high-school-lib/high-school-snapshot');
@@ -8,7 +8,6 @@ const {fetchOfficialSource}=require('./high-school-lib/official-source-fetch');
 const {MAXPREPS,WASATCH_MAXPREPS,LEGIT_TEAMS,parseMaxPreps,parseLegitBox,mergeSchedules}=require('./high-school-lib/high-school-external');
 const {collectBellaVista}=require('./high-school-lib/high-school-bella-vista');
 const {collectNotreDame}=require('./high-school-lib/high-school-neprep');
-const {HIGH_SCHOOL_PLAYERS}=require('./high-school-lib/high-school-roster');
 const {normalizeRecord}=require('./high-school-lib/high-school-records');
 const {recoverHighSchoolDeadline,highSchoolTiming}=require('./high-school-lib/high-school-postgame');
 const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-media-evidence');
@@ -39,12 +38,15 @@ const same=(a,b)=>a.id===b.id||sameMaxPrepsGame(a,b)||
 const checkKey=r=>`${r.schoolId}:${r.id}`;
 function timing(record,previous){
  const g=normalizeRecord(record),old=previous?.postgameChecks?.[checkKey(record)];
- return {...g,...highSchoolTiming(g),starts_at:g.startsAt,players:g.players,
+ return {...g,...highSchoolTiming(g),starts_at:g.startsAt,players:g.players.filter(p=>!isInactiveHighSchoolPlayer(p.playerId)),
   ...(old?.startsAt===g.startsAt&&old.sourceDate===record.date?{last_checked_at:old.lastCheckedAt}:{} )};
 }
+// Old publications can still contain inactive schools. Exclude them before
+// assigning any of the three postgame slots or spending a source request.
+const trackedEntries=previous=>(previous?.schools||[]).filter(entry=>Object.hasOwn(TRACKED_SCHOOLS,entry.schoolId));
 function dueSchools(previous,now=new Date()){
  const due=new Map();
- for(const entry of previous?.schools||[])for(const record of entry.games||[]){
+ for(const entry of trackedEntries(previous))for(const record of entry.games||[]){
   try{const next=recoverHighSchoolDeadline(timing(record,previous),now);if(!next||next.getTime()>now.getTime())continue;
    if(!due.has(entry.schoolId))due.set(entry.schoolId,new Set());due.get(entry.schoolId).add(checkKey(record));
   }catch{/* Unverified identities/timing cannot create postgame work. */}
@@ -120,14 +122,14 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  const sources=[],schools=[],cache=new Map();
  let mediaReads=0;
  let nikeFixtures;
- const previousNikeRecords=(previous?.schools||[]).flatMap(entry=>entry.games);
+ const previousNikeRecords=trackedEntries(previous).flatMap(entry=>entry.games);
 
  const postgameChecks={...(previous?.postgameChecks||{})};
  const schoolChecks=Object.fromEntries(Object.entries(previous?.schoolChecks||{}).filter(([id,check])=>
-  Object.hasOwn(SCHOOLS,id)&&now.getTime()-Date.parse(check.attemptedAt)<72*3600000));
+  Object.hasOwn(TRACKED_SCHOOLS,id)&&now.getTime()-Date.parse(check.attemptedAt)<72*3600000));
  const accessed=new Set();let activeSchool=null;
  const read=url=>{if(activeSchool)accessed.add(activeSchool);if(!cache.has(url))cache.set(url,fetchText(url));return cache.get(url);};
- for(const [schoolId,school] of Object.entries(SCHOOLS)){
+ for(const [schoolId,school] of Object.entries(TRACKED_SCHOOLS)){
   activeSchool=schoolId;
   const old=previous?.schools?.find(s=>s.schoolId===schoolId);let records=null;
   if(postgameOnly&&!selected.has(schoolId)){const retained=publishSchool(old,null,now);if(retained)schools.push(retained);continue;}
@@ -296,7 +298,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
    const g=normalizeRecord(record),last=postgameChecks[checkKey(record)];postgameChecks[checkKey(record)]={startsAt:g.startsAt,sourceDate:record.date,lastCheckedAt:now.toISOString(),attempts:Math.min((last?.startsAt===g.startsAt?last.attempts||0:0)+1,100)};
   }
  }
- for(const [key,check]of Object.entries(postgameChecks))if(now.getTime()-Date.parse(check.lastCheckedAt)>8*86400000)delete postgameChecks[key];
+ for(const [key,check]of Object.entries(postgameChecks))
+  if(!Object.hasOwn(TRACKED_SCHOOLS,key.split(':')[0])||now.getTime()-Date.parse(check.lastCheckedAt)>8*86400000)delete postgameChecks[key];
  const result={schemaVersion:1,league:LEAGUE,season:SEASON,generatedAt:now.toISOString(),schools,sources,postgameChecks,schoolChecks};
  validateSnapshot(result,now);return result;
 }

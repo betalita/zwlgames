@@ -2,16 +2,17 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const {dueSchools,collect,publishSchool,publishSnapshot}=require('./high-school-collector.cjs');
 const {parseMediaPage,parseMediaListing}=require('./high-school-media.cjs');
-const {HIGH_SCHOOL_PLAYERS,SCHOOLS}=require('./high-school-lib/high-school-roster');
+const {HIGH_SCHOOL_PLAYERS,KNOWN_HIGH_SCHOOL_PLAYERS,SCHOOLS}=require('./high-school-lib/high-school-roster');
 const now=new Date('2026-11-13T04:20:00Z');
 const row=(p=HIGH_SCHOOL_PLAYERS[0])=>({id:'fixture-'+p.id,schoolId:p.schoolId,season:2027,date:'2026-11-12',localTime:'19:00',timeZone:'America/Phoenix',opponent:'Elite Sports Academy',venue:'unknown',state:'pre',sourceUrl:SCHOOLS[p.schoolId].url});
 const snapshot=(games=[row()])=>({schemaVersion:1,league:'high-school-basketball',season:2027,generatedAt:'2026-11-13T03:00:00.000Z',schools:games.map(game=>({schoolId:game.schoolId,mode:'automatic',fetchedAt:'2026-11-13T03:00:00.000Z',games:[game]}))});
 const url='https://m.zhibo8.com/news/web/nba/2026-11-13/6af68b22f283fnative.htm';
 const html='<h1 class="title">张宇辰15分钟6分3篮板</h1><span class="createtime">2026-11-13 12:12:58</span><div id="content"><div>media</div><p>美高热身赛，贝拉维斯塔预科学院以78-58战胜精英体育学院。</p><p>贝拉维斯塔预科学院的张宇辰替补登场15分钟，全场3投2中，拿下6分3篮板2助攻1抢断。</p></div><p>推荐：张宇辰99分</p>';
-test('all registered schools participate, future and fully checked games do not create requests',()=>{
+test('only tracked schools participate, future and fully checked games do not create requests',()=>{
  const before=new Date('2026-11-13T03:59:00Z');
  assert.equal(dueSchools(snapshot(),before).size,0);
- const all=snapshot(HIGH_SCHOOL_PLAYERS.map(row));assert.equal(dueSchools(all,now).size,9);
+ const all=snapshot(KNOWN_HIGH_SCHOOL_PLAYERS.map(row));
+ assert.deepEqual([...dueSchools(all,now).keys()],['bella-vista','wasatch-national','providence-tn-varsity','veritas-national','notre-dame-prep-ny']);
  const previous=snapshot();previous.postgameChecks={'bella-vista:fixture-zhangyuchen':{startsAt:'2026-11-13 02:00:00',sourceDate:'2026-11-12',lastCheckedAt:now.toISOString()}};
  assert.equal(dueSchools(previous,now).size,0);
  assert.equal(dueSchools(previous,new Date('2026-11-13T04:40:00Z')).size,1);
@@ -79,15 +80,15 @@ test('postgame no-op has zero external reads; due schools share one listing and 
  const previous=snapshot();let calls=[];
  const early=await collect({now:new Date('2026-11-13T03:00:00Z'),previous,postgameOnly:true,fetchText:async u=>{calls.push(u);throw Error('must not fetch');}});
  assert.equal(calls.length,0);assert.equal(early.generatedAt,previous.generatedAt);
- const other={schoolId:'link-hs-elite',mode:'automatic',fetchedAt:'2026-11-13T03:00:00.000Z',games:[{...row(HIGH_SCHOOL_PLAYERS.find(p=>p.schoolId==='link-hs-elite')),date:'2026-11-20'}]};
+ const other={schoolId:'veritas-national',mode:'automatic',fetchedAt:'2026-11-13T03:00:00.000Z',games:[{...row(HIGH_SCHOOL_PLAYERS.find(p=>p.schoolId==='veritas-national')),date:'2026-11-20'}]};
  previous.schools.push(other);
  const result=await collect({now,previous,postgameOnly:true,fetchText:async u=>{
   calls.push(u);if(u==='https://news.zhibo8.com/nba/')return `<a href="${url}">张宇辰拿下6分</a>`;if(u===url)return html;throw Error('source outage');
  }});
  assert.equal(calls.filter(u=>u==='https://news.zhibo8.com/nba/').length,1);
  const game=result.schools.find(s=>s.schoolId==='bella-vista').games[0];assert.equal(game.state,'post');assert.equal(game.players[0].stats.PTS,'6');
- assert.equal(result.schools.find(s=>s.schoolId==='link-hs-elite').fetchedAt,other.fetchedAt);
- assert.ok(!calls.some(u=>u.includes('linkhoops.com')));
+ assert.equal(result.schools.find(s=>s.schoolId==='veritas-national').fetchedAt,other.fetchedAt);
+ assert.ok(!calls.some(u=>u.includes('veritasbasketball.com')));
  assert.equal(dueSchools(result,now).size,0);
 });
 test('desktop signals body is parsed without recommendation statistics leaking',()=>{
@@ -122,4 +123,32 @@ test('full refresh checks recent missing media data even between scheduled postg
  assert.equal(dueSchools(previous,now).size,0);
  const result=await collect({now,previous,fetchText:async u=>{if(u==='https://news.zhibo8.com/nba/')return `<a href="${url}">张宇辰拿下6分</a>`;if(u===url)return html;throw Error('official source outage');}});
  assert.equal(result.schools.find(s=>s.schoolId==='bella-vista')?.games[0].players?.[0].stats.PTS,'6');
+});
+
+test('legacy schools never consume a postgame slot or fetch pages during full or scoped collections', async () => {
+ const stopped=['phelps-national','peddie-varsity','patrick-school','link-hs-elite'];
+ const old=KNOWN_HIGH_SCHOOL_PLAYERS.filter(p=>stopped.includes(p.schoolId)).map(row);
+ assert.equal(old.length,4);
+ const previous=snapshot(old);
+ previous.postgameChecks=Object.fromEntries(old.map(g=>[g.schoolId+':'+g.id,{lastCheckedAt:now.toISOString()}]));
+ previous.schoolChecks=Object.fromEntries(stopped.map(id=>[id,{attemptedAt:now.toISOString(),status:'source_error'}]));
+ const urls=[];
+ const fetchText=async url=>{urls.push(url);throw Error('offline');};
+ assert.equal(await collect({now,previous,postgameOnly:true,fetchText}),previous);
+ previous.schools.push(...snapshot(HIGH_SCHOOL_PLAYERS.map(row)).schools);
+ assert.equal(await collect({now,previous,postgameOnly:true,schoolIds:stopped.slice(0,3),fetchText}),previous);
+ assert.deepEqual(urls,[]);
+ for(const postgameOnly of [true,false]){
+  const result=await collect({now,previous,postgameOnly,fetchText});
+  assert.equal(Object.keys(result.schoolChecks).length,postgameOnly?3:5);
+  assert.equal(result.schools.length,5);
+  for(const school of stopped){
+   assert.ok(!result.schools.some(s=>s.schoolId===school));
+   assert.ok(!result.sources.some(s=>s.schoolId===school));
+   assert.ok(!result.schoolChecks[school]);
+   assert.ok(!Object.keys(result.postgameChecks).some(k=>k.startsWith(school+':')));
+  }
+ }
+ assert.ok(urls.length>0);
+ assert.deepEqual(urls.filter(url=>/linkhoops|patrickschool|thephelpsschool|peddie|261681|261677/i.test(url)),[]);
 });
