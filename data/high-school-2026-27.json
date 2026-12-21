@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-21T07:10:57.573Z",
+  "generatedAt": "2026-12-21T09:13:51.681Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3065,8 +3065,9 @@
     {
       "schoolId": "phelps-national",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "phelps-national",
@@ -3274,8 +3275,8 @@
     "phelps-national:neprep-10054541": {
       "startsAt": "2026-12-21 01:00:00",
       "sourceDate": "2026-12-20",
-      "lastCheckedAt": "2026-12-21T07:10:57.573Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-21T09:13:51.681Z",
+      "attempts": 6
     },
     "notre-dame-prep-ny:neprep-10124852": {
       "startsAt": "2026-12-20 12:00:00",
@@ -3310,7 +3311,7 @@
       "status": "ok"
     },
     "phelps-national": {
-      "attemptedAt": "2026-12-21T07:10:57.573Z",
+      "attemptedAt": "2026-12-21T09:13:51.681Z",
       "status": "source_error"
     },
     "peddie-varsity": {
