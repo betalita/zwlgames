@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T21:04:51.433Z",
+  "generatedAt": "2026-12-22T22:30:57.293Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1508,7 +1508,8 @@
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
           "schoolScore": 65,
           "opponentScore": 47,
-          "players": []
+          "players": [],
+          "bootstrap": false
         },
         {
           "id": "tarkanian-44055249",
@@ -1590,7 +1591,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T17:58:42.353Z"
+      "fetchedAt": "2026-12-22T22:30:57.293Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2055,139 +2056,53 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "legitgm",
       "status": "pending",
       "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "nike-eybl",
       "status": "ok",
       "message": null,
       "games": 14
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "article_parse_failed",
-      "sourceUrl": "https://bbs.hupu.com/644850492.html"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644850491.html"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "organizer",
       "status": "ok",
-      "message": "BasketBull HoopsFest 2026",
-      "games": 0
+      "message": "Tarkanian Classic Prep",
+      "games": 3
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2212,8 +2127,8 @@
     "veritas-national:tarkanian-44055224": {
       "startsAt": "2026-12-15 22:20:00",
       "sourceDate": "2026-12-15",
-      "lastCheckedAt": "2026-12-21T22:34:40.180Z",
-      "attempts": 12
+      "lastCheckedAt": "2026-12-22T22:30:57.293Z",
+      "attempts": 13
     },
     "notre-dame-prep-ny:neprep-9534480": {
       "startsAt": "2026-12-15 22:30:00",
@@ -2302,7 +2217,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-22T17:58:42.353Z",
+      "attemptedAt": "2026-12-22T22:30:57.293Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
