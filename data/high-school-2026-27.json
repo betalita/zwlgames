@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T12:15:29.960Z",
+  "generatedAt": "2026-12-22T14:10:35.754Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -648,7 +648,8 @@
           "state": "post",
           "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
           "schoolScore": 47,
-          "opponentScore": 38
+          "opponentScore": 38,
+          "players": []
         },
         {
           "id": "iolani-2026-game-32",
@@ -923,7 +924,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T12:15:29.960Z"
+      "fetchedAt": "2026-12-22T14:10:35.754Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2108,14 +2109,16 @@
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "ok",
+      "message": null,
+      "games": 1
     },
     {
       "schoolId": "wasatch-national",
@@ -2123,6 +2126,13 @@
       "status": "pending",
       "message": null,
       "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644850491.html"
     },
     {
       "schoolId": "wasatch-national",
@@ -2239,8 +2249,8 @@
     "wasatch-national:iolani-2026-game-24": {
       "startsAt": "2026-12-22 06:00:00",
       "sourceDate": "2026-12-21",
-      "lastCheckedAt": "2026-12-22T12:15:29.960Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-22T14:10:35.754Z",
+      "attempts": 5
     }
   },
   "schoolChecks": {
@@ -2249,7 +2259,7 @@
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-22T12:15:29.960Z",
+      "attemptedAt": "2026-12-22T14:10:35.754Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
