@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T07:15:13.971Z",
+  "generatedAt": "2026-12-22T07:50:07.371Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -408,7 +408,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T07:15:13.971Z"
+      "fetchedAt": "2026-12-22T07:50:07.371Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -2194,13 +2194,13 @@
     "bella-vista:iolani-2026-game-23": {
       "startsAt": "2026-12-22 04:30:00",
       "sourceDate": "2026-12-21",
-      "lastCheckedAt": "2026-12-22T07:15:13.971Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-22T07:50:07.371Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-22T07:15:13.971Z",
+      "attemptedAt": "2026-12-22T07:50:07.371Z",
       "status": "ok"
     },
     "wasatch-national": {
