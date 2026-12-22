@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T15:46:43.356Z",
+  "generatedAt": "2026-12-22T16:02:21.764Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -168,6 +168,125 @@
           "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
         },
         {
+          "id": "nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27",
+          "sourceNativeId": "nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27",
+          "schoolId": "bella-vista",
+          "season": 2027,
+          "date": "2026-12-04",
+          "localTime": "19:45",
+          "timeZone": "America/Phoenix",
+          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
+          "opponent": "Faith Family",
+          "venue": "unknown",
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/7ebe1511-3106-5a3c-a8d8-7dba86564d27",
+          "schoolScore": 69,
+          "opponentScore": 66,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "8:47",
+                "PTS": "6",
+                "REB": "0",
+                "AST": "0",
+                "STL": "0",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "2-3",
+                "3PT": "2-3",
+                "FT": "0-0"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
+          "sourceNativeId": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
+          "schoolId": "bella-vista",
+          "season": 2027,
+          "date": "2026-12-05",
+          "localTime": "17:45",
+          "timeZone": "America/Phoenix",
+          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
+          "opponent": "Dream City Christian",
+          "venue": "unknown",
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/b4ea4255-c854-5758-b7fd-531cc3b31b90",
+          "schoolScore": 61,
+          "opponentScore": 45,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "9:20",
+                "PTS": "3",
+                "REB": "2",
+                "AST": "2",
+                "STL": "1",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "1-4",
+                "3PT": "1-4",
+                "FT": "0-0"
+              }
+            }
+          ]
+        },
+        {
+          "id": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
+          "sourceNativeId": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2026-12-10",
+          "localTime": "16:30",
+          "timeZone": "America/Phoenix",
+          "location": "Millennium High School, Goodyear, AZ",
+          "opponent": "CIA Bella Vista",
+          "opponentSchoolId": "bella-vista",
+          "venue": "unknown",
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/9ba2260d-e78a-555f-b3fb-334f8e215333",
+          "schoolScore": 65,
+          "opponentScore": 51,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "13:19",
+                "PTS": "6",
+                "REB": "1",
+                "AST": "0",
+                "STL": "0",
+                "BLK": "0",
+                "TO": "0",
+                "PF": "0",
+                "FG": "2-7",
+                "3PT": "2-6",
+                "FT": "0-0"
+              }
+            },
+            {
+              "playerId": "zhangyizhaojie",
+              "stats": {
+                "MIN": "20:05",
+                "PTS": "7",
+                "REB": "3",
+                "AST": "1",
+                "STL": "2",
+                "BLK": "0",
+                "TO": "1",
+                "PF": "4",
+                "FG": "2-7",
+                "3PT": "0-3",
+                "FT": "3-4"
+              }
+            }
+          ]
+        },
+        {
           "id": "nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
           "sourceNativeId": "nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
           "schoolId": "bella-vista",
@@ -299,129 +418,10 @@
           "venue": "away",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27",
-          "sourceNativeId": "nike-7ebe1511-3106-5a3c-a8d8-7dba86564d27",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-04",
-          "localTime": "19:45",
-          "timeZone": "America/Phoenix",
-          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
-          "opponent": "Faith Family",
-          "venue": "unknown",
-          "state": "post",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/7ebe1511-3106-5a3c-a8d8-7dba86564d27",
-          "schoolScore": 69,
-          "opponentScore": 66,
-          "players": [
-            {
-              "playerId": "zhangyuchen",
-              "stats": {
-                "MIN": "8:47",
-                "PTS": "6",
-                "REB": "0",
-                "AST": "0",
-                "STL": "0",
-                "BLK": "0",
-                "TO": "0",
-                "PF": "0",
-                "FG": "2-3",
-                "3PT": "2-3",
-                "FT": "0-0"
-              }
-            }
-          ]
-        },
-        {
-          "id": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
-          "sourceNativeId": "nike-b4ea4255-c854-5758-b7fd-531cc3b31b90",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2026-12-05",
-          "localTime": "17:45",
-          "timeZone": "America/Phoenix",
-          "location": "2020 N Arizona Ave, Unit 206, Chandler, AZ",
-          "opponent": "Dream City Christian",
-          "venue": "unknown",
-          "state": "post",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/b4ea4255-c854-5758-b7fd-531cc3b31b90",
-          "schoolScore": 61,
-          "opponentScore": 45,
-          "players": [
-            {
-              "playerId": "zhangyuchen",
-              "stats": {
-                "MIN": "9:20",
-                "PTS": "3",
-                "REB": "2",
-                "AST": "2",
-                "STL": "1",
-                "BLK": "0",
-                "TO": "0",
-                "PF": "0",
-                "FG": "1-4",
-                "3PT": "1-4",
-                "FT": "0-0"
-              }
-            }
-          ]
-        },
-        {
-          "id": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
-          "sourceNativeId": "nike-9ba2260d-e78a-555f-b3fb-334f8e215333",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-10",
-          "localTime": "16:30",
-          "timeZone": "America/Phoenix",
-          "location": "Millennium High School, Goodyear, AZ",
-          "opponent": "CIA Bella Vista",
-          "opponentSchoolId": "bella-vista",
-          "venue": "unknown",
-          "state": "post",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/9ba2260d-e78a-555f-b3fb-334f8e215333",
-          "schoolScore": 65,
-          "opponentScore": 51,
-          "players": [
-            {
-              "playerId": "zhangyuchen",
-              "stats": {
-                "MIN": "13:19",
-                "PTS": "6",
-                "REB": "1",
-                "AST": "0",
-                "STL": "0",
-                "BLK": "0",
-                "TO": "0",
-                "PF": "0",
-                "FG": "2-7",
-                "3PT": "2-6",
-                "FT": "0-0"
-              }
-            },
-            {
-              "playerId": "zhangyizhaojie",
-              "stats": {
-                "MIN": "20:05",
-                "PTS": "7",
-                "REB": "3",
-                "AST": "1",
-                "STL": "2",
-                "BLK": "0",
-                "TO": "1",
-                "PF": "4",
-                "FG": "2-7",
-                "3PT": "0-3",
-                "FT": "3-4"
-              }
-            }
-          ]
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T15:46:43.356Z"
+      "fetchedAt": "2026-12-22T16:02:21.764Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -563,15 +563,16 @@
         },
         {
           "id": "seed2027-veritas-wasatch",
+          "sourceNativeId": "nike-b710e837-7edb-5d0f-9058-1be0eb9a0587",
           "schoolId": "veritas-national",
-          "date": "2027-02-14",
-          "opponent": "Wasatch Academy",
-          "venue": "home",
-          "sourceUrl": "https://veritasbasketball.com/schedule",
           "season": 2027,
-          "state": "pre",
+          "date": "2027-02-14",
+          "timeZone": "America/Los_Angeles",
+          "opponent": "Wasatch Academy",
           "opponentSchoolId": "wasatch-national",
-          "bootstrap": true
+          "venue": "home",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
         },
         {
           "id": "seed2027-wasatch-iolani-kahuku",
@@ -663,111 +664,6 @@
           "location": "ʻIolani School, Honolulu, HI",
           "state": "pre",
           "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
-        },
-        {
-          "id": "nike-ed999139-b148-5f15-adc0-7317ba7c24ba",
-          "sourceNativeId": "nike-ed999139-b148-5f15-adc0-7317ba7c24ba",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-28",
-          "localTime": "12:30",
-          "timeZone": "America/New_York",
-          "location": "478 Gerard Ave, Bronx, NY",
-          "opponent": "Masters Academy International",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-030b66da-2e12-5561-9c94-64b20c9f2b6d",
-          "sourceNativeId": "nike-030b66da-2e12-5561-9c94-64b20c9f2b6d",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2026-12-29",
-          "localTime": "15:45",
-          "timeZone": "America/New_York",
-          "location": "478 Gerard Ave, Bronx, NY",
-          "opponent": "Monarch Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-7fa25096-3e6b-513c-bec8-4e04fccf7de9",
-          "sourceNativeId": "nike-7fa25096-3e6b-513c-bec8-4e04fccf7de9",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-01-09",
-          "localTime": "15:00",
-          "timeZone": "America/Chicago",
-          "opponent": "Oak Hill Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-c5965691-ada8-517d-8d4b-864ae9683571",
-          "sourceNativeId": "nike-c5965691-ada8-517d-8d4b-864ae9683571",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-01-10",
-          "localTime": "16:00",
-          "timeZone": "America/Chicago",
-          "opponent": "La Lumiere School",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-04614d87-4f9f-5c89-8d3e-c0e619be6d60",
-          "sourceNativeId": "nike-04614d87-4f9f-5c89-8d3e-c0e619be6d60",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-01-29",
-          "localTime": "19:00",
-          "timeZone": "America/New_York",
-          "opponent": "Long Island Lutheran",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-aa525a06-2aa3-528e-8c1b-0a106db7aac6",
-          "sourceNativeId": "nike-aa525a06-2aa3-528e-8c1b-0a106db7aac6",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-02-05",
-          "localTime": "19:00",
-          "timeZone": "America/New_York",
-          "location": "500 Dodds Ave, Chattanooga, TN",
-          "opponent": "Montverde Academy",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-a433f043-b964-585a-800a-fd274dac1c0a",
-          "sourceNativeId": "nike-a433f043-b964-585a-800a-fd274dac1c0a",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-02-13",
-          "timeZone": "America/Los_Angeles",
-          "opponent": "AZ Compass Prep",
-          "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
-        },
-        {
-          "id": "nike-f80fdb14-183a-5311-aac1-6889306a32cd",
-          "sourceNativeId": "nike-f80fdb14-183a-5311-aac1-6889306a32cd",
-          "schoolId": "wasatch-national",
-          "season": 2027,
-          "date": "2027-02-27",
-          "timeZone": null,
-          "opponent": "Iowa United",
-          "venue": "home",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
         },
         {
           "id": "nike-6feefaab-3595-520b-bd23-475ca398abf2",
@@ -921,10 +817,115 @@
               }
             }
           ]
+        },
+        {
+          "id": "nike-ed999139-b148-5f15-adc0-7317ba7c24ba",
+          "sourceNativeId": "nike-ed999139-b148-5f15-adc0-7317ba7c24ba",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2026-12-28",
+          "localTime": "12:30",
+          "timeZone": "America/New_York",
+          "location": "478 Gerard Ave, Bronx, NY",
+          "opponent": "Masters Academy International",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-030b66da-2e12-5561-9c94-64b20c9f2b6d",
+          "sourceNativeId": "nike-030b66da-2e12-5561-9c94-64b20c9f2b6d",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2026-12-29",
+          "localTime": "15:45",
+          "timeZone": "America/New_York",
+          "location": "478 Gerard Ave, Bronx, NY",
+          "opponent": "Monarch Academy",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-7fa25096-3e6b-513c-bec8-4e04fccf7de9",
+          "sourceNativeId": "nike-7fa25096-3e6b-513c-bec8-4e04fccf7de9",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-01-09",
+          "localTime": "15:00",
+          "timeZone": "America/Chicago",
+          "opponent": "Oak Hill Academy",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-c5965691-ada8-517d-8d4b-864ae9683571",
+          "sourceNativeId": "nike-c5965691-ada8-517d-8d4b-864ae9683571",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-01-10",
+          "localTime": "16:00",
+          "timeZone": "America/Chicago",
+          "opponent": "La Lumiere School",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-04614d87-4f9f-5c89-8d3e-c0e619be6d60",
+          "sourceNativeId": "nike-04614d87-4f9f-5c89-8d3e-c0e619be6d60",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-01-29",
+          "localTime": "19:00",
+          "timeZone": "America/New_York",
+          "opponent": "Long Island Lutheran",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-aa525a06-2aa3-528e-8c1b-0a106db7aac6",
+          "sourceNativeId": "nike-aa525a06-2aa3-528e-8c1b-0a106db7aac6",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-02-05",
+          "localTime": "19:00",
+          "timeZone": "America/New_York",
+          "location": "500 Dodds Ave, Chattanooga, TN",
+          "opponent": "Montverde Academy",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-a433f043-b964-585a-800a-fd274dac1c0a",
+          "sourceNativeId": "nike-a433f043-b964-585a-800a-fd274dac1c0a",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-02-13",
+          "timeZone": "America/Los_Angeles",
+          "opponent": "AZ Compass Prep",
+          "venue": "unknown",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "nike-f80fdb14-183a-5311-aac1-6889306a32cd",
+          "sourceNativeId": "nike-f80fdb14-183a-5311-aac1-6889306a32cd",
+          "schoolId": "wasatch-national",
+          "season": 2027,
+          "date": "2027-02-27",
+          "timeZone": null,
+          "opponent": "Iowa United",
+          "venue": "home",
+          "state": "pre",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T14:10:35.754Z"
+      "fetchedAt": "2026-12-22T16:02:21.764Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -1187,7 +1188,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T02:41:02.699Z"
+      "fetchedAt": "2026-12-22T16:02:21.764Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1589,7 +1590,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T02:41:02.699Z"
+      "fetchedAt": "2026-12-22T16:02:21.764Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -1831,15 +1832,16 @@
           "players": []
         },
         {
-          "id": "neprep-10124852",
+          "id": "basketbull-43456957",
           "sourceNativeId": "neprep-10124852",
           "schoolId": "notre-dame-prep-ny",
           "season": 2027,
           "date": "2026-12-20",
-          "opponent": "St Thomas More Prep (CT)",
-          "location": "St Joes U",
+          "opponent": "St. Thomas More Prep",
+          "location": "BasketBull HoopsFest, University of Saint Joseph, West Hartford, CT",
           "venue": "neutral",
           "timeZone": "America/New_York",
+          "localTime": "13:15",
           "state": "post",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
           "schoolScore": 79,
@@ -2045,23 +2047,10 @@
           "timeZone": "America/New_York",
           "state": "pre",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
-        },
-        {
-          "id": "basketbull-43456957",
-          "schoolId": "notre-dame-prep-ny",
-          "date": "2026-12-20",
-          "opponent": "St. Thomas More Prep",
-          "season": 2027,
-          "timeZone": "America/New_York",
-          "localTime": "13:15",
-          "venue": "neutral",
-          "location": "BasketBull HoopsFest, University of Saint Joseph, West Hartford, CT",
-          "state": "pre",
-          "sourceUrl": "https://basketball.exposureevents.com/272953/notre-dame-ny/documents/schedulestandingsbrackets?divisionteamid=5626819&divisionid=1461272"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T07:58:34.051Z"
+      "fetchedAt": "2026-12-22T16:02:21.764Z"
     }
   ],
   "sources": [
@@ -2089,9 +2078,9 @@
     {
       "schoolId": "bella-vista",
       "source": "nike-eybl",
-      "status": "pending",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 14
     },
     {
       "schoolId": "bella-vista",
@@ -2127,6 +2116,247 @@
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "zhibo8-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://news.zhibo8.com/nba/2026-12-22/6b2a5f0f17d81native.htm"
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 8
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "3 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 13
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "organizer",
+      "status": "ok",
+      "message": "Tarkanian Classic Prep",
+      "games": 3
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
+      "status": "ok",
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "organizer",
+      "status": "ok",
+      "message": "BasketBull HoopsFest 2026",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2214,12 +2444,6 @@
       "lastCheckedAt": "2026-12-21T18:29:38.336Z",
       "attempts": 5
     },
-    "notre-dame-prep-ny:neprep-10124852": {
-      "startsAt": "2026-12-20 12:00:00",
-      "sourceDate": "2026-12-20",
-      "lastCheckedAt": "2026-12-22T07:58:34.051Z",
-      "attempts": 5
-    },
     "bella-vista:iolani-2026-game-23": {
       "startsAt": "2026-12-22 04:30:00",
       "sourceDate": "2026-12-21",
@@ -2235,23 +2459,23 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-22T15:46:43.356Z",
+      "attemptedAt": "2026-12-22T16:02:21.764Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-22T14:10:35.754Z",
+      "attemptedAt": "2026-12-22T16:02:21.764Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-22T02:41:02.699Z",
+      "attemptedAt": "2026-12-22T16:02:21.764Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-22T02:41:02.699Z",
+      "attemptedAt": "2026-12-22T16:02:21.764Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-22T07:58:34.051Z",
+      "attemptedAt": "2026-12-22T16:02:21.764Z",
       "status": "ok"
     }
   }
