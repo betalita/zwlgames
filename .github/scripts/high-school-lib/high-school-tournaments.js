@@ -40,38 +40,71 @@ const tournaments = [
 
 const plain = value => value.replace(/<[^>]*>/g, ' ').replace(/&amp;/gi, '&').replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim();
 const localDate = date => date.slice(5).split('-').map(Number).join('/');
+const weekdays = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+function matchesDate(cell, date) {
+  const parts = /^(?:(Sun(?:day)?|Mon(?:day)?|Tue(?:s|sday)?|Wed(?:nesday)?|Thu(?:rs|rsday)?|Fri(?:day)?|Sat(?:urday)?)[.,]? )?(\d{1,2}\/\d{1,2})$/i.exec(cell);
+  return parts && parts[2] === localDate(date) &&
+    (!parts[1] || parts[1].slice(0, 3).toLowerCase() === weekdays[new Date(date).getUTCDay()]);
+}
+
+function nonFinalOrganizer(markup) {
+  const interim = /\b(?:scheduled|half[ -]?time|live|in[ -]?progress|q[1-4]|[1-4](?:st|nd|rd|th) (?:half|quarter)|cancell?ed|postponed|suspended)\b/i;
+  if (/\sdata-(?:live=["'](?:true|1)|final=["'](?:false|0))["']/i.test(markup)) return true;
+  for (const [, value] of markup.matchAll(/\s(?:data-(?:game-)?(?:status|state|period)|title|aria-label|class)=["']([^"']+)["']/gi))
+    if (interim.test(value.replace(/_/g, ' '))) return true;
+  return false;
+}
 
 function organizerFor(record) {
   return tournaments.find(tournament => record?.sourceUrl === tournament.url && record.schoolId === tournament.schoolId &&
     tournament.matchups.some(([date, , id, opponent]) => record.id === id && record.date === date && record.opponent === opponent));
 }
 
+// Only the two individually reviewed ZG corrections may supersede an
+// existing NEPrep final. All other discrepancies require review.
+const reviewedCorrections = new Map([
+  ['neprep-9860994', ['18:20', 50, 91, 51, 90]],
+  ['neprep-9752685', ['15:45', 56, 77, 53, 77]],
+]);
 function preferOrganizerScore(prior, incoming) {
-  return prior?.sourceUrl === NEPREP_RESULTS && !prior.players?.length &&
-    prior.id === incoming.id && prior.date === incoming.date && prior.opponent === incoming.opponent && Boolean(organizerFor(incoming));
+  const correction = reviewedCorrections.get(prior?.id);
+  if (!correction || prior.sourceUrl !== NEPREP_RESULTS || prior.players?.length || prior.evidence ||
+      prior.opponent !== incoming.opponent || prior.date !== incoming.date || !organizerFor(incoming)) return false;
+  const [time, oldSchool, oldOpponent, school, opponent] = correction;
+  return [prior, incoming].every(game => game.schoolId === 'notre-dame-prep-ny' && game.season === SEASON &&
+    game.id === prior.id && game.sourceNativeId === prior.id && game.state === 'post' && !game.scheduleStatus &&
+    game.localTime === time && game.timeZone === 'America/New_York' && game.venue === 'neutral') &&
+    prior.schoolScore === oldSchool && prior.opponentScore === oldOpponent &&
+    incoming.schoolScore === school && incoming.opponentScore === opponent;
 }
 
 function parseOrganizer(tournament, html, now) {
+  html = html.replace(/<!--[\s\S]*?-->|<(script|style|template)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
   const canonical = /<link\s+href="([^"]+)"\s+rel="canonical"/.exec(html)?.[1];
   const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
   if (canonical !== tournament.url.split('?')[0] || title !== tournament.title) throw Error('organizer identity mismatch');
 
   const fixtures = new Map();
-  for (const [, table] of html.matchAll(/<table\b[^>]*class="division-schedule\b[^"]*"[^>]*>([\s\S]*?)<\/table>/gi)) {
-    const header = /<tr\b[^>]*class="header"[^>]*>([\s\S]*?)<\/tr>/i.exec(table)?.[1] || '';
+  for (const [, table] of html.matchAll(/<table\b[^>]*\sclass="division-schedule\b[^"]*"[^>]*>([\s\S]*?)<\/table>/gi)) {
+    const header = /<tr\b[^>]*\sclass="header"[^>]*>([\s\S]*?)<\/tr>/i.exec(table)?.[1] || '';
     const columns = [...header.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(cell => plain(cell[1]));
     if (columns.length !== 7 || columns[0] !== 'Date' || columns[1] !== 'Time' || columns[2] !== 'Venue' ||
         columns[6] !== 'Score' || !['Home:Away', 'Away:Home'].includes(columns.slice(4, 6).join(':'))) continue;
-    for (const [, row] of table.matchAll(/<tr\b[^>]*class="game"[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    for (const [markup, attrs, row] of table.matchAll(/<tr\b([^>]*\sclass="game"[^>]*)>([\s\S]*?)<\/tr>/gi)) {
       const cells = [...row.matchAll(/<td\b([^>]*)>([\s\S]*?)<\/td>/gi)];
       if (cells.length !== 7) continue;
       const [dateCell, time, court, , first, second, score] = cells.map(cell => plain(cell[2]));
-      if ((first === tournament.team) === (second === tournament.team) || court !== tournament.court) continue;
+      if ((first === tournament.team) === (second === tournament.team)) continue;
       const matchup = tournament.matchups.find(([date, opponent]) =>
-        dateCell.split(' ').at(-1) === localDate(date) && opponent === (first === tournament.team ? second : first));
+        matchesDate(dateCell, date) && opponent === (first === tournament.team ? second : first));
       if (!matchup) continue;
       const [date, , id, opponent] = matchup;
       if (fixtures.has(id)) { fixtures.set(id, null); continue; }
+      // Reserve the pairing even when the first listed meeting has an
+      // unknown time or court. Row order cannot resolve a doubleheader.
+      fixtures.set(id, null);
+      const event = /\sdata-game-?id=["']([^"']+)["']/i.exec(attrs)?.[1];
+      if (court !== tournament.court || (event && !id.startsWith('neprep-') && event !== id.split('-')[1])) continue;
       const tipoff = /^(1[0-2]|[1-9]):([0-5]\d) (AM|PM)$/.exec(time);
       if (!tipoff) continue;
       const hour = Number(tipoff[1]) % 12 + (tipoff[3] === 'PM' ? 12 : 0);
@@ -79,9 +112,9 @@ function parseOrganizer(tournament, html, now) {
         date, opponent, season: SEASON, timeZone: tournament.timeZone, localTime: `${String(hour).padStart(2, '0')}:${tipoff[2]}`,
         venue: 'neutral', location: tournament.location, state: 'pre', sourceUrl: tournament.url };
       const final = /^(\d{1,3})\s*[-–]\s*(\d{1,3})$/.exec(score);
-      if (final) {
+      if (final && !nonFinalOrganizer(markup)) {
         const [firstScore, secondScore] = final.slice(1).map(Number);
-        const winner = [cells[4], cells[5]].map(cell => /\bclass="winner"/.test(cell[1]));
+        const winner = [cells[4], cells[5]].map(cell => /\sclass="winner"/.test(cell[1]));
         const started = Date.parse(gameTime(fixture).startsAt.replace(' ', 'T') + 'Z') <= now.getTime();
         if (started && firstScore !== secondScore && Math.max(firstScore, secondScore) <= 250 &&
             winner[0] === (firstScore > secondScore) && winner[1] === (secondScore > firstScore)) {
@@ -95,6 +128,15 @@ function parseOrganizer(tournament, html, now) {
   const rows = [...fixtures.values()].filter(Boolean);
   if (!rows.length) throw Error('organizer has no unique verified fixtures');
   return rows;
+}
+
+function consistentFixture(prior, fixture) {
+  if (prior.schoolId !== fixture.schoolId || prior.season !== fixture.season) return false;
+  if (prior.sourceNativeId && prior.sourceNativeId !== fixture.id &&
+      !(fixture.id === 'basketbull-43456957' && prior.sourceNativeId === 'neprep-10124852')) return false;
+  // Schedule revisions may move an upcoming tipoff. A score alone may not.
+  return fixture.state !== 'post' || (['neutral', 'unknown'].includes(prior.venue) &&
+    (!prior.localTime || prior.localTime === fixture.localTime && prior.timeZone === fixture.timeZone));
 }
 
 async function collectOrganizers(schoolId, current, previous, read, report, now, due) {
@@ -115,6 +157,10 @@ async function collectOrganizers(schoolId, current, previous, read, report, now,
         if (existing.length > 1 || existing.some(row => row.id !== fixture.id || row.scheduleStatus || row.date !== fixture.date ||
             row.opponent !== fixture.opponent)) continue;
         const [prior] = existing;
+        if (prior && !consistentFixture(prior, fixture)) {
+          report('organizer', 'warning', `${tournament.title}: conflicting fixture for ${fixture.id}`);
+          continue;
+        }
         if (prior?.state === 'post') {
           if (fixture.state === 'pre' || prior.players?.length) continue;
           const different = prior.schoolScore !== fixture.schoolScore || prior.opponentScore !== fixture.opponentScore;

@@ -50,7 +50,10 @@ function parseTeamSchedule(scheduleHtml,gamesHtml,schoolId,team){
   // Crossbar uses 1:11 AM as a placeholder. Only use verified Eastern venues.
   // Holiday Hoopla confirms Columbus, Ohio for Phelps vs Evangel on Dec 20.
   const eastern=/^(?:Notre Dame|Boo Williams|Mercersburg|Dana Barros|Perkiomen|Redemption Chr|St Francis)$/i.test(c[5]);
-  const knownCourt=schoolId==='notre-dame-prep-ny'?eastern:
+  // Keep an explicit time even when it disagrees with the reviewed
+  // BasketBull tipoff, so the cross-source check can reject a conflict.
+  const knownCourt=schoolId==='notre-dame-prep-ny'?eastern||
+   (native==='neprep-10124852'&&date==='2026-12-20'&&c[5]==='St Joes U'):
    (schoolId==='phelps-national'&&native==='neprep-10054541'&&c[5]==='Columbus')||
    /^(?:Phelps|Peddie|Hill School|Life Center|Dana Barros|DeMatha|Gauchos Gym|Penn Charter|Mercersburg|Perkiomen|Salesianum|Blair|York College|AlbertusMagnus|Westtown|Hun|Paramus Cathlc|John Carroll|ANC|Crdnl Spellman|Holy Cross|Achievement1st)$/.test(c[5]);
   const time=t&&c[2]!=='1:11 AM'&&knownCourt&&(team.id===272487||t[3]==='PM'||Number(t[1])>=7)?

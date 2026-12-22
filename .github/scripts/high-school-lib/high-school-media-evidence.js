@@ -216,8 +216,19 @@ function mergePlayerStats(record,candidate){
  }
  return {...candidate,players};
 }
+function interimTitle(value){
+ const title=decoded(value).replace(/[\s\u200b\ufeff]/g,'');
+ // A score-like sentence in the body is insufficient when the publisher
+ // explicitly labels this as an in-progress report.
+ if(/进行中|比赛(?:正在|仍在|还在)进行|实时战报|直播中(?!国)|(?:中场|半场|首节|第?[一二三123]节|前[两二三23]节)(?:比赛)?(?:战报|快报|简报|速报)/.test(title))return true;
+ // Finals often mention the opening quarter or compare the two halves.
+ // Strip the period first so “半场比赛结束” cannot count as “比赛结束”.
+ const rest=title.replace(/(?:中场休息|半场|首节|第?[一二三123]节|前[两二三23]节)(?:比赛)?/g,' ');
+ if(rest===title)return false;
+ return !/(?:终场|比赛结束)(?!前)|完场|赛后|最终|全场(?:比赛|战报|数据|得到|拿下|砍下|贡献|出战|出场|\d)|(?:逆转|助队|随队)取胜/.test(rest);
+}
 function inspectMediaResult(e,records,now=null){
- if(!validEvidence(e)||/预告|回顾|上一场|上赛季|明日|明天|场均/.test(e.title)||now&&Date.parse(e.publishedAt)>now.getTime()+300000)return {result:null,reason:'invalid_evidence'};
+ if(!validEvidence(e)||/预告|回顾|上一场|上赛季|明日|明天|场均/.test(e.title)||interimTitle(e.title)||now&&Date.parse(e.publishedAt)>now.getTime()+300000)return {result:null,reason:'invalid_evidence'};
  const unique=new Map(records.map(r=>[`${r.schoolId}:${r.id}`,r]));
  const matches=[...unique.values()].map(record=>({record,candidate:matchRecord(e,record)})).filter(m=>m.candidate);
  if(matches.length!==1)return {result:null,reason:matches.length?'ambiguous_fixture':'unmatched_report'};

@@ -27,7 +27,12 @@ async function fetchOfficialSource(value, allowedHost, { fetchImpl = fetch, time
         url = checkedUrl(new URL(location, url).href, allowedHost);
         continue;
       }
-      if (!response.ok) throw new Error(`official source HTTP ${response.status}`);
+      if (!response.ok) {
+        const error = new Error(`official source HTTP ${response.status}`);
+        error.status = response.status;
+        if ([403, 429].includes(response.status)) error.retryAfter = response.headers?.get?.('retry-after');
+        throw error;
+      }
       phase = 'body';
       const contentType = (response.headers.get('content-type') || '').split(';')[0].toLowerCase();
       if (!contentTypes.includes(contentType))

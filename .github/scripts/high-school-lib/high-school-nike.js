@@ -23,6 +23,8 @@ const schoolOf = side => Object.keys(SCHOOLS).find(id => SCHOOLS[id][0] === side
 const statKeys = { PTS: 'points', REB: 'rebounds', AST: 'assists', STL: 'steals', BLK: 'blocks', TO: 'turnovers', PF: 'fouls' };
 const shots = { FG: ['fgm', 'fga'], '3PT': ['tpm', 'tpa'], FT: ['ftm', 'fta'] };
 const count = n => Number.isInteger(n) && n >= 0;
+const unavailable = feed => feed.stale === true || feed.feedUnavailable === true;
+const nikeId = row => [row.sourceNativeId, row.id].find(id => id?.startsWith('nike-') && UUID.test(id.slice(5)));
 
 function preserveMediaFields(candidate, previous) {
   if (!previous?.evidence || candidate.schoolScore !== previous.schoolScore || candidate.opponentScore !== previous.opponentScore)
@@ -55,6 +57,7 @@ function isNikeSource(value, record) {
 
 function parseNikeFixtures(input) {
   const data = JSON.parse(input);
+  if (unavailable(data)) throw new Error('Nike fixture feed freshness mismatch');
   if (data.defaultSeason !== NIKE_SEASON || !Array.isArray(data.games) || !data.games.length || data.games.length > 500)
     throw new Error('Nike current season or fixtures mismatch');
   const games = new Map();
@@ -129,7 +132,10 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
     .map(row => [row.id, row]));
   for (const row of previous) {
     const latest = known.get(row.id);
-    if (row.state === 'post' && latest && (latest.state !== 'post' || row.players?.length && !latest.players?.length))
+    // A static seed still has the original date even when Nike has moved
+    // the fixture. Keep the native key for matching the new schedule.
+    if (latest?.bootstrap && nikeId(row) && row.schoolId === latest.schoolId ||
+        row.state === 'post' && latest && (latest.state !== 'post' || row.players?.length && !latest.players?.length))
       known.set(row.id, row);
   }
   let boxes = 0;
@@ -145,7 +151,7 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
     const a = schoolOf(game.a), b = schoolOf(game.b);
     if (![a, b].includes(schoolId) || !['scheduled', 'final'].includes(game.status)) continue;
     const native = 'nike-' + game.id;
-    const sameNative = [...known.values()].filter(row => row.sourceNativeId === native);
+    const sameNative = [...known.values()].filter(row => nikeId(row) === native);
     const matchesTeams = row => {
       if (row.schoolId !== a && row.schoolId !== b) return false;
       const followsAway = row.schoolId === a;
@@ -156,6 +162,9 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
     };
     if (sameNative.some(row => !matchesTeams(row))) { onWarning('changed teams for Nike fixture ' + game.id); continue; }
     const sameDate = [...known.values()].filter(row => row.date === game.date && matchesTeams(row));
+    if (!sameNative.length && sameDate.some(row => nikeId(row))) {
+      onWarning('conflicting Nike fixture ID ' + game.id); continue;
+    }
     const repeatedPair = counts.get(fixtureKey(game)) > 1;
     if (repeatedPair && !sameNative.length) { onWarning('repeated Nike teams and date for fixture ' + game.id); continue; }
     const sameFixture = sameNative.length ? sameNative : sameDate;
@@ -165,6 +174,7 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
     const own = owner === a ? game.a : game.b, away = own === game.a;
     const rival = away ? game.b : game.a, opponentSchoolId = away ? b : a;
     if (match?.scheduleStatus || (due && (!match || !due.has(match.schoolId + ':' + match.id)))) continue;
+    if (unavailable(game)) { onWarning('Nike fixture freshness mismatch ' + game.id); continue; }
     if (!due && !match && game.date < recentFrom) continue;
     if (!match && [...known.values()].some(row => row.schoolId === owner && row.date === game.date)) {
       onWarning('same-date opponent conflict for Nike fixture ' + game.id); continue;
@@ -184,6 +194,14 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
       venue: /^(?:On Campus Game|Home Games(?: — .+)?)$/.test(game.label) ? (away ? 'away' : 'home') :
         previousTiming?.venue || 'unknown',
       state: final ? 'post' : 'pre', sourceUrl: NIKE_FIXTURES };
+    // Reject inconsistent clocks before spending a box request or its quota.
+    if (hasTipoff) {
+      try {
+        const { startsAt } = require('./high-school-records').gameTime(candidate);
+        if (Date.parse(startsAt.replace(' ', 'T') + 'Z') !== Date.parse(game.time))
+          throw new Error('Nike fixture tipoff time mismatch');
+      } catch (error) { onWarning(error.message); continue; }
+    }
     if (final) {
       candidate.schoolScore = own.score;
       candidate.opponentScore = rival.score;
@@ -203,9 +221,7 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
     }
     try {
       if (final && candidate.players.length) preserveMediaFields(candidate, match);
-      const normalized = require('./high-school-records').normalizeRecord(candidate);
-      if (hasTipoff && Date.parse(normalized.startsAt.replace(' ', 'T') + 'Z') !== Date.parse(game.time))
-        throw new Error('Nike fixture tipoff time mismatch');
+      require('./high-school-records').normalizeRecord(candidate);
       if (sameNative.length && !repeatedPair) {
         const duplicate = sameDate.filter(row => row.id !== candidate.id);
         if (duplicate.length === 1 && duplicate[0].state === 'pre' && !duplicate[0].sourceNativeId?.startsWith('nike-') &&
