@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T04:45:02.651Z",
+  "generatedAt": "2026-12-22T06:45:06.312Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -148,8 +148,10 @@
           "opponent": "St. Paul VI",
           "venue": "neutral",
           "location": "ʻIolani School, Honolulu, HI",
-          "state": "pre",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
+          "state": "post",
+          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
+          "schoolScore": 67,
+          "opponentScore": 68
         },
         {
           "id": "nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
@@ -405,7 +407,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T04:45:02.651Z"
+      "fetchedAt": "2026-12-22T06:45:06.312Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -2071,95 +2073,25 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 3
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "maxpreps-finals",
       "status": "error",
-      "message": "MaxPreps identity payload missing"
+      "message": "fetch failed"
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "bella-vista",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2256,11 +2188,17 @@
       "sourceDate": "2026-12-20",
       "lastCheckedAt": "2026-12-21T20:15:27.353Z",
       "attempts": 4
+    },
+    "bella-vista:iolani-2026-game-23": {
+      "startsAt": "2026-12-22 04:30:00",
+      "sourceDate": "2026-12-21",
+      "lastCheckedAt": "2026-12-22T06:45:06.312Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-22T04:45:02.651Z",
+      "attemptedAt": "2026-12-22T06:45:06.312Z",
       "status": "ok"
     },
     "wasatch-national": {
