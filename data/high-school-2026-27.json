@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-21T23:04:39.155Z",
+  "generatedAt": "2026-12-22T01:34:51.971Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1245,19 +1245,19 @@
           "bootstrap": true
         },
         {
-          "id": "tarkanian-44055224",
+          "id": "tarkanian-44055276",
           "schoolId": "veritas-national",
-          "date": "2026-12-15",
-          "opponent": "Central Pointe",
+          "date": "2026-12-17",
+          "opponent": "Iowa United Black",
           "season": 2027,
           "timeZone": "America/Los_Angeles",
-          "localTime": "14:20",
+          "localTime": "17:00",
           "venue": "neutral",
           "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
           "state": "post",
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
-          "schoolScore": 65,
-          "opponentScore": 47,
+          "schoolScore": 49,
+          "opponentScore": 54,
           "players": []
         },
         {
@@ -1321,6 +1321,22 @@
           "venue": "home",
           "state": "pre",
           "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+        },
+        {
+          "id": "tarkanian-44055224",
+          "schoolId": "veritas-national",
+          "date": "2026-12-15",
+          "opponent": "Central Pointe",
+          "season": 2027,
+          "timeZone": "America/Los_Angeles",
+          "localTime": "14:20",
+          "venue": "neutral",
+          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
+          "state": "post",
+          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
+          "schoolScore": 65,
+          "opponentScore": 47,
+          "players": []
         },
         {
           "id": "nike-e881ad10-6303-5fab-a532-259bc7ccce7c",
@@ -1491,22 +1507,6 @@
           "players": []
         },
         {
-          "id": "tarkanian-44055276",
-          "schoolId": "veritas-national",
-          "date": "2026-12-17",
-          "opponent": "Iowa United Black",
-          "season": 2027,
-          "timeZone": "America/Los_Angeles",
-          "localTime": "17:00",
-          "venue": "neutral",
-          "location": "Tarkanian Classic, Bishop Gorman High School, Las Vegas, NV",
-          "state": "post",
-          "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
-          "schoolScore": 49,
-          "opponentScore": 54,
-          "players": []
-        },
-        {
           "id": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
           "sourceNativeId": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
           "schoolId": "veritas-national",
@@ -1554,7 +1554,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-21T22:34:40.180Z"
+      "fetchedAt": "2026-12-22T01:34:51.971Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2031,63 +2031,66 @@
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
       "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "error",
+      "message": "MaxPreps identity payload missing"
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "organizer",
+      "status": "ok",
+      "message": "Tarkanian Classic Prep",
+      "games": 3
+    },
+    {
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2130,8 +2133,8 @@
     "veritas-national:tarkanian-44055276": {
       "startsAt": "2026-12-18 01:00:00",
       "sourceDate": "2026-12-17",
-      "lastCheckedAt": "2026-12-21T01:12:58.726Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-22T01:34:51.971Z",
+      "attempts": 5
     },
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
@@ -2196,7 +2199,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-21T22:34:40.180Z",
+      "attemptedAt": "2026-12-22T01:34:51.971Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
