@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-22T16:02:21.764Z",
+  "generatedAt": "2026-12-22T17:58:42.353Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -421,7 +421,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T16:02:21.764Z"
+      "fetchedAt": "2026-12-22T17:58:42.353Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -925,7 +925,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T16:02:21.764Z"
+      "fetchedAt": "2026-12-22T17:58:42.353Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -1188,7 +1188,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T16:02:21.764Z"
+      "fetchedAt": "2026-12-22T17:58:42.353Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1590,7 +1590,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T16:02:21.764Z"
+      "fetchedAt": "2026-12-22T17:58:42.353Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2050,7 +2050,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T16:02:21.764Z"
+      "fetchedAt": "2026-12-22T17:58:42.353Z"
     }
   ],
   "sources": [
@@ -2148,9 +2148,9 @@
     {
       "schoolId": "wasatch-national",
       "source": "zhibo8-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
       "schoolId": "wasatch-national",
@@ -2178,7 +2178,7 @@
       "source": "media-article",
       "status": "warning",
       "reason": "unmatched_report",
-      "sourceUrl": "https://news.zhibo8.com/nba/2026-12-22/6b2a5f0f17d81native.htm"
+      "sourceUrl": "https://bbs.hupu.com/644850491.html"
     },
     {
       "schoolId": "wasatch-national",
@@ -2447,8 +2447,8 @@
     "bella-vista:iolani-2026-game-23": {
       "startsAt": "2026-12-22 04:30:00",
       "sourceDate": "2026-12-21",
-      "lastCheckedAt": "2026-12-22T15:46:43.356Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-22T17:58:42.353Z",
+      "attempts": 7
     },
     "wasatch-national:iolani-2026-game-24": {
       "startsAt": "2026-12-22 06:00:00",
@@ -2459,23 +2459,23 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-22T16:02:21.764Z",
+      "attemptedAt": "2026-12-22T17:58:42.353Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-22T16:02:21.764Z",
+      "attemptedAt": "2026-12-22T17:58:42.353Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-22T16:02:21.764Z",
+      "attemptedAt": "2026-12-22T17:58:42.353Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-22T16:02:21.764Z",
+      "attemptedAt": "2026-12-22T17:58:42.353Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-22T16:02:21.764Z",
+      "attemptedAt": "2026-12-22T17:58:42.353Z",
       "status": "ok"
     }
   }
