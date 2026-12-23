@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T05:10:53.439Z",
+  "generatedAt": "2026-12-23T05:40:50.632Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -421,7 +421,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T05:10:53.439Z"
+      "fetchedAt": "2026-12-23T05:40:50.632Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -2211,8 +2211,9 @@
     {
       "schoolId": "bella-vista",
       "source": "iolani",
-      "status": "error",
-      "message": "Iolani canonical URL missing or mismatched"
+      "status": "ok",
+      "message": null,
+      "games": 4
     },
     {
       "schoolId": "bella-vista",
@@ -2231,8 +2232,9 @@
     {
       "schoolId": "bella-vista",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "bella-vista",
@@ -2244,8 +2246,9 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "bella-vista",
@@ -2362,13 +2365,13 @@
     "bella-vista:iolani-2026-game-30": {
       "startsAt": "2026-12-23 03:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-23T05:10:53.439Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-23T05:40:50.632Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-23T05:10:53.439Z",
+      "attemptedAt": "2026-12-23T05:40:50.632Z",
       "status": "ok"
     },
     "wasatch-national": {
