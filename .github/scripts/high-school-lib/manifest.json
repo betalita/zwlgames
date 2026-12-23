@@ -2,7 +2,7 @@
   "high-school-roster.js": "942210e7735391c35d42bf484161c25dad6c16b44aa1759a4ce4d0384cc1964b",
   "high-school-sources.js": "fb4194f426daa452a027b73192ac6546e0ed4443e2ecfc7a12f3938766f9c1ec",
   "high-school-schedule-seeds.js": "785dd87b4648e47871d5e49b4b417bfd84be8b99969283e6198e539dbb6c73a7",
-  "high-school-records.js": "b593eb24f1f90f1aa246c3fa3c798fe807d7a3eeaf957f18965069af24dc6372",
+  "high-school-records.js": "e486f4445f12b26894d6db51fad88fbb6f35b692ab839e48dd0b3a447bc97365",
   "high-school-snapshot.js": "ddacdb87679eed3156187feabc10fef113d42185ea32726d966ebdd0e1c78de6",
   "high-school-external.js": "4eb08e304b1f92a96bd8caf24e9b0bbc3086ee2012d44a3fd136527556a00746",
   "official-source-fetch.js": "8b9c339d6175f20da64c2a1234a8d8deb566932939b6867513217e7f463d5228",
@@ -15,5 +15,7 @@
   "high-school-nike.js": "0ce9a91256fbd3d2eacbdb0d1b6134f15dc783fdae5a73f83f1696236588c4ab",
   "high-school-tournaments.js": "00cbb4b829f7d95cfa707dd385e8a0f6130ed2f5bf1238a21d67e9809d6d65cf",
   "high-school-iolani.js": "e407f40f4ffbef2a4a01bc83e0ba4c359e2cf3a30dd76dc90d193deea094bbae",
-  "high-school-notre-dame.js": "1797fc9dd1092f71417366f8b97f83d107e15f5b4bd6ea72ecf94c71ada5a21d"
+  "high-school-notre-dame.js": "1797fc9dd1092f71417366f8b97f83d107e15f5b4bd6ea72ecf94c71ada5a21d",
+  "high-school-nashville-fixtures.js": "b1882b0d60ffc2491238a97abb5241d6bc81453170f6a68932704132f5247b9d",
+  "high-school-nashville.js": "fc43c7513c76099c85465f88b685373879e7c326b15b528dbca4d2c30cdf188c"
 }

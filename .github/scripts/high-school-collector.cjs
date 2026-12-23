@@ -18,6 +18,7 @@ const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
 const {needsIolani,collectIolani,shareIolaniFinals,url:iolaniUrl}=require('./high-school-lib/high-school-iolani');
 const {fillPrepSchedule}=require('./high-school-lib/high-school-result-sources');
+const {collectNashville}=require('./high-school-lib/high-school-nashville');
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const FILE='data/high-school-2026-27.json';
 const day=value=>new Date(value).toISOString().slice(0,10);
@@ -305,6 +306,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report('nike-eybl',count?'ok':'pending',null,count);
    }catch(error){report('nike-eybl','error',error.message);}
   }
+  if(isProvidence)records=await collectNashville(records,old?.games,read,report,now,checks);
   records=await collectOrganizers(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
   // A targeted probe is not an authoritative replacement for the season.
   if(postgameOnly&&records?.length&&old){

@@ -4,6 +4,7 @@ const { createHash } = require('node:crypto');
 const { chinaDate } = require('./transform');
 const { LEAGUE, SEASON, SCHOOLS, KNOWN_HIGH_SCHOOL_PLAYERS } = require('./high-school-roster');
 const { isHupuUrl, isMediaUrl, validateMediaRecord } = require('./high-school-media-evidence');
+const nashville = require('./high-school-nashville-fixtures');
 const { isNikeSource } = require('./high-school-nike');
 
 const extraHosts = ['nikeeyblscholastic.com', 'grindsession.com', 'grindsession.sportstrack.app',
@@ -66,7 +67,8 @@ function sourceUrl(value, schoolId, allowMedia = false, record) {
   const isNikeBoxScore = nikeFixture && record &&
     Object.entries(nikeFixture).every(([field, expected]) => record[field] === expected);
   const isNike = nikeFixture ? isNikeBoxScore : isNikeSource(url.href, record);
-  const isTournamentSource = reviewedTournamentSources.get(url.href)?.includes(schoolId);
+  const isTournamentSource = reviewedTournamentSources.get(url.href)?.includes(schoolId) ||
+    (url.href === nashville.url && nashville.isNashvilleFixture(record));
   if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' ||
       (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && !isTournamentSource &&
        verifiedMediaSources.get(url.href) !== schoolId &&
