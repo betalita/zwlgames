@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T01:40:46.490Z",
+  "generatedAt": "2026-12-23T02:30:51.253Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1524,7 +1524,8 @@
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
           "schoolScore": 32,
           "opponentScore": 54,
-          "players": []
+          "players": [],
+          "bootstrap": false
         },
         {
           "id": "tarkanian-44055276",
@@ -1590,7 +1591,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T01:25:15.518Z"
+      "fetchedAt": "2026-12-23T02:30:51.253Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2055,91 +2056,49 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "legitgm",
       "status": "pending",
       "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "nike-eybl",
       "status": "ok",
       "message": null,
       "games": 14
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
+      "schoolId": "veritas-national",
+      "source": "organizer",
       "status": "ok",
-      "message": null,
-      "games": 1
+      "message": "Tarkanian Classic Prep",
+      "games": 3
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644850491.html"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2180,8 +2139,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-22T02:34:52.101Z",
-      "attempts": 12
+      "lastCheckedAt": "2026-12-23T02:30:51.253Z",
+      "attempts": 13
     },
     "veritas-national:tarkanian-44055276": {
       "startsAt": "2026-12-18 01:00:00",
@@ -2258,7 +2217,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-23T01:25:15.518Z",
+      "attemptedAt": "2026-12-23T02:30:51.253Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
