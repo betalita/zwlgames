@@ -1,12 +1,14 @@
 'use strict';
 const { MAXPREPS, WASATCH_MAXPREPS, LEGIT_TEAMS } = require('./high-school-lib/high-school-external');
-const { LISTING, HUPU_LISTINGS, DAILY_ARCHIVE } = require('./high-school-media.cjs');
+const { LISTING, ZHIBO_ARCHIVE, HUPU_LISTINGS, DAILY_PAGES } = require('./high-school-media.cjs');
 
-// Closed list of nine exact resources. In particular, keep the main Hupu
+// Closed list of exact resources. In particular, keep the main Hupu
 // player board, tournament/league feeds and all individual game pages live.
-const feeds = new Map([[LISTING,'zhibo8'],[HUPU_LISTINGS[0],'hupu-cba'],[DAILY_ARCHIVE,'hupu-archive']]);
+const feeds = new Map([[LISTING,'zhibo8'],[ZHIBO_ARCHIVE,'zhibo8-archive'],[HUPU_LISTINGS[0],'hupu-cba'],
+  ...DAILY_PAGES.map((url,i)=>[url,i===0?'hupu-archive':'hupu-archive-'+(i+2)])]);
 const resources = new Map([
   ...feeds,
+  [require('./high-school-lib/high-school-nashville-fixtures').url,'nashville'],
   [WASATCH_MAXPREPS.url,'maxpreps-wasatch'],
   [MAXPREPS['veritas-national'].url,'maxpreps-veritas'],
   [MAXPREPS['providence-tn-varsity'].url,'maxpreps-providence'],

@@ -13,13 +13,17 @@ const {reconcileNotreDame,isNotreDameFixture,reconcileNotreDameChecks}=require('
 const {normalizeRecord,gameTime}=require('./high-school-lib/high-school-records');
 const {recoverHighSchoolDeadline,highSchoolTiming}=require('./high-school-lib/high-school-postgame');
 const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-media-evidence');
-const {DAILY_ARCHIVE,LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
+const {DAILY_PAGES,ZHIBO_ARCHIVE,DAILY_ARCHIVE,LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
 const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('./high-school-lib/high-school-result-sources');
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
 const {needsIolani,collectIolani,shareIolaniFinals,url:iolaniUrl}=require('./high-school-lib/high-school-iolani');
 const {fillPrepSchedule}=require('./high-school-lib/high-school-result-sources');
 const {collectNashville}=require('./high-school-lib/high-school-nashville');
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
+const tournamentReports=new Map(Object.entries({
+ 'seed2027-wasatch-iolani-kahuku':require('./high-school-lib/kahuku-2026-report.json'),
+ ...require('./high-school-lib/tournament-2026-reports.json')
+}));
 const FILE='data/high-school-2026-27.json';
 const day=value=>new Date(value).toISOString().slice(0,10);
 const maxPrepsId = /^mp-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i;
@@ -113,12 +117,35 @@ function publishSchool(previous,current,now,onConflict){
   if(officialUpgrade&&(!old.evidence||row.players?.length))return row;
   if(old.evidence&&!row.players?.length&&old.date===row.date&&old.opponent===row.opponent)
    return {...row,players:old.players,evidence:old.evidence};
+  // Full rebuilds may independently rediscover a different article.
+  // Merge official fields first, then replay only the new article against
+  // the retained one so no field outlives its proof.
+  const compareReports=old.evidence&&row.evidence&&old.sourceUrl===row.sourceUrl&&
+   old.date===row.date&&old.opponent===row.opponent;
   const players=new Map((old.players||[]).map(p=>[p.playerId,p]));
   for(const player of row.players||[]){
    const prior=players.get(player.playerId);
    if(prior&&(prior.stats&&player.dnp||prior.dnp&&player.stats))return conflict('DNP/ready statistics conflict');
    if(prior?.stats&&player.stats&&Object.entries(player.stats).some(([k,v])=>prior.stats[k]!=null&&String(prior.stats[k])!==String(v)))return conflict('confirmed player statistics conflict');
-   players.set(player.playerId,prior?.stats&&player.stats?{...prior,...player,stats:{...prior.stats,...player.stats}}:player);
+   if(!compareReports){
+    players.set(player.playerId,prior?.stats&&player.stats?{...prior,...player,stats:{...prior.stats,...player.stats}}:player);
+    continue;
+   }
+   if(player.dnp){players.set(player.playerId,player);continue;}
+   const verified=Object.keys(player.stats||{}).filter(k=>!isMediaUrl(player.statSources?.[k]||row.sourceUrl));
+   if(!verified.length)continue;
+   const stats={...prior?.stats},statSources={...prior?.statSources};
+   for(const k of verified){
+    stats[k]=player.stats[k];
+    statSources[k]=player.statSources?.[k]||row.sourceUrl;
+   }
+   players.set(player.playerId,{playerId:player.playerId,stats,statSources});
+  }
+  if(compareReports){
+   const base={...row,players:[...players.values()],evidence:old.evidence};
+   const compared=inspectMediaResult(row.evidence,[base],now);
+   if(!compared.result)return conflict('confirmed media statistics conflict');
+   return compared.result;
   }
   return {...row,sourceUrl:organizerFor(old)&&!row.players?.length?old.sourceUrl:row.sourceUrl,players:[...players.values()]};
  };
@@ -158,6 +185,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  // checkpoints. Cheap postgame probes retain their no-work/no-request behavior.
  const mediaDue=postgameOnly?due:dueSchools(previous?{...previous,postgameChecks:{}}:null,now);
  const sources=[],schools=[],today=day(now);
+ // One shared older page per run, even when several schools have gaps.
+ const dailyPage=postgameOnly||!previous?DAILY_ARCHIVE:DAILY_PAGES[Math.floor(+now/43200000)%DAILY_PAGES.length];
  let mediaReads=0;
  let nikeFixtures,iolaniBracket;
  const previousNikeRecords=trackedEntries(previous).flatMap(entry=>entry.games);
@@ -334,15 +363,20 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     if(baseRecords?.length){
      const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===schoolId);
      const names=members.flatMap(p=>[p.name,p.englishName,...(p.aliases||[])]);
+     const dates=new Set(baseRecords.filter(r=>r.localTime&&mediaDue.get(schoolId).has(checkKey(r))).map(r=>gameTime(r).dateKey));
      const feeds=[LISTING,...HUPU_LISTINGS];
-     if(baseRecords.some(r=>r.id.includes('iolani')&&mediaDue.get(schoolId).has(checkKey(r))))feeds.push(DAILY_ARCHIVE);
+     // The longer index is shared by the twice-daily full runs only.
+     if(!postgameOnly&&dates.size)feeds.push(ZHIBO_ARCHIVE);
+     if(baseRecords.some(r=>r.id.includes('iolani')&&mediaDue.get(schoolId).has(checkKey(r)))||
+       !postgameOnly&&[...dates].some(date=>date<today))feeds.push(dailyPage);
      const listings=await Promise.allSettled(feeds.map(async listing=>({listing,
-      links:parseMediaListing(await read(listing),names,listing)})));
+      links:parseMediaListing(await read(listing),names,listing,dates)})));
      const hupuLinks=[],zhiboLinks=[];
      for(const [index,result] of listings.entries()){
-      const source=index===0?'zhibo8-listing':'hupu-listing';
+      const zhibo=feeds[index]===LISTING||feeds[index]===ZHIBO_ARCHIVE;
+      const source=zhibo?'zhibo8-listing':'hupu-listing';
       if(result.status==='rejected'){report(source,'error',result.reason.message);continue;}
-      const links=index===0?zhiboLinks:hupuLinks;
+      const links=zhibo?zhiboLinks:hupuLinks;
       for(const link of result.value.links)if(!links.some(prior=>prior.url===link.url))links.push(link);
       report(source,result.value.links.length?'ok':'pending',null,result.value.links.length);
      }
@@ -365,7 +399,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
          ...(candidate?{gameId:candidate.id,storedScore,reportedScore,candidate:{players:candidate.players.map(p=>({playerId:p.playerId,stats:p.stats}))}}:{})});
         continue;
        }
-       const candidate=inspection.result;if(!mediaDue.get(schoolId).has(checkKey(candidate)))continue;
+       const candidate=inspection.result;
+       if(baseRecords.includes(candidate)||!mediaDue.get(schoolId).has(checkKey(candidate)))continue;
        if(!proposals.has(candidate.id))proposals.set(candidate.id,[]);proposals.get(candidate.id).push(candidate);
       }catch(error){sources.push({schoolId,source:'media-article',status:'warning',reason:'article_fetch_failed',sourceUrl:link.url,message:error.message});}
      }
@@ -383,15 +418,16 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     }
    }catch(error){report('verified-media','error',error.message);}
   }
-  // The reviewed opening-round report has already moved off the front page.
-  // Replay only its player section against the confirmed official result.
-  if(schoolId==='wasatch-national'&&records?.length){
-   const opening=records.find(g=>g.id==='seed2027-wasatch-iolani-kahuku'&&g.state==='post'&&
-    g.sourceUrl==='https://iolaniclassic.com/boys-schedule-26/'&&!g.players?.length);
-   if(opening){
-    const {result}=inspectMediaResult(require('./high-school-lib/kahuku-2026-report.json'),[opening],now);
-    if(result)records=records.map(g=>g===opening?result:g);
-   }
+  // Retain reviewed sections after the short rolling indexes expire.
+  // Replay against the entire slate so a doubleheader is never disambiguated by ID alone.
+  if((!onlyStats||statsRead)&&records?.some(g=>tournamentReports.has(g.id))){
+   records=records.map(row=>{
+    const article=tournamentReports.get(row.id);
+    if(!article||row.state!=='post'||row.players?.length)return row;
+    if(row.id.startsWith('tarkanian-')?!organizerFor(row):row.sourceUrl!==iolaniUrl)return row;
+    const {result}=inspectMediaResult(article,records,now);
+    return result?.id===row.id?result:row;
+   });
   }
   const success=onlyStats?statsRead:!!records?.length;
   if(accessed.has(schoolId))schoolChecks[schoolId]={attemptedAt:now.toISOString(),status:success?'ok':'source_error'};

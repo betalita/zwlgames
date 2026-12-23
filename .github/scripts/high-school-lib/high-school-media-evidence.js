@@ -1,39 +1,60 @@
 'use strict';
 const {createHash}=require('node:crypto');
 const {SCHOOLS,KNOWN_HIGH_SCHOOL_PLAYERS,SEASON}=require('./high-school-roster');
-const EXTRA_SCHOOLS={'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
+const EXTRA_SCHOOLS={'wasatch-national':['瓦萨奇学院'],'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
 const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas Academy'],
  'wasatch-national':['Wasatch Academy','瓦萨奇学院']};
 // Aliases are reviewed against registered fixtures and the corresponding reports.
-const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View']};
+const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View'],
+ Southridge:['Southridge High School','南岭高中'],'St. Paul VI':['Paul VI','保罗六世']};
 const decoded=value=>String(value||'').normalize('NFKC');
 // This publisher uses one four-line section per player. Do not mix a score
 // from one section with another player's line or infer missing shooting stats.
 const DAILY_AUTHOR='94610075';
+function dailyStats(line,score,sourceUrl){
+ const match=/^数据:\s*(?:(\d{1,2})分钟\s+)?((?:\d{1,3}(?:分|板(?:\((?:\d{1,2}前板|前场\/后场情况不详)\))?|助|断|帽|失误|犯规))+)(?:\s+(\d{1,3}\/\d{1,3}))?(?:\s+三分(\d{1,3}\/\d{1,3}))?(?:\s+罚球(\d{1,3}\/\d{1,3}))?(?:\(官方数据暂缺,部分不详\))?$/.exec(line);
+ if(!match)return null;
+ const values=match[1]?{MIN:match[1]}:{};
+ for(const [,value,unit] of match[2].matchAll(/(\d+)(分|前板|板|助|断|帽|失误|犯规)/g)){
+  const label=({分:'PTS',板:'REB',前板:'OREB',助:'AST',断:'STL',帽:'BLK',失误:'TO',犯规:'PF'})[unit];
+  if(values[label]!=null)return null;
+  values[label]=value;
+ }
+ if(values.PTS==null&&!values.MIN||+values.OREB>+values.REB)return null;
+ // Two independent reports disagree on turnovers in the Father Judge game.
+ if(sourceUrl==='https://bbs.hupu.com/644850491.html')delete values.TO;
+ const {statsMap}=require('./high-school-records');
+ const counting=statsMap(values,score);
+ // Partial reports sometimes have internally inconsistent shooting totals.
+ // Only attach an explicit, reconcilable set. Never infer a missing split.
+ if(values.PTS==null||!match[3]||!match[4]||!match[5])return counting;
+ const [fg,three,ft]=match.slice(3).map(pair=>pair.replace('/','-'));
+ const [made,attempts]=fg.split('-').map(Number), [threes,taken]=three.split('-').map(Number);
+ if(threes>made||taken-threes>attempts-made)return counting;
+ try{return statsMap({...counting,FG:fg,'3PT':three,FT:ft},score);}catch{return counting;}
+}
 function dailyResult(e,record,members,day){
  if(e.board!=='5073'||!/^【留洋日报】/.test(e.title)||day!==new Date(Date.parse(e.publishedAt)+8*3600000).toISOString().slice(0,10)||
     record.opponentSchoolId||members.length!==1||!record.localTime)return null;
  const [member]=members, matches=[];
+ const opponents=[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])];
+ // The bracket has both Orange and Black. Never alias the entire program.
+ if(record.schoolId==='veritas-national'&&record.id==='tarkanian-44055276'&&record.date==='2026-12-17'&&
+    record.opponent==='Iowa United Black'&&e.sourceUrl==='https://bbs.hupu.com/644748032.html')opponents.push('Iowa United Prep');
  for(let i=0;i+3<e.paragraphs.length;i+=4){
   const [subject,other,result,line]=e.paragraphs.slice(i,i+4).map(decoded);
   const who=/^([^()]+)\(美高(?:EYBL)?\s+([^()]+)\)$/.exec(subject);
   const vs=/^对手:\s*([^()]+)\((中立|主|客)\)$/.exec(other);
   const final=/^赛果:\s*(\d{1,3})[-–](\d{1,3})\s+([胜负])$/.exec(result);
   if(!who||who[1]!==member.name||!exactName(who[2],hupuNames(record.schoolId))||
-    !vs||!exactName(vs[1],[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])])||
+    !vs||!exactName(vs[1],opponents)||
     !final||/半场|首节|前三节|预计|预测|暂时|领先|落后/.test(line))continue;
   const a=Number(final[1]),b=Number(final[2]);
   if(!a||!b||a===b||Math.max(a,b)>250||(a>b)!==(final[3]==='胜'))continue;
-  const summary=/^数据:\s*(?:(\d{1,2})分钟\s+)?(\d{1,3}分(?:\d{1,3}[板助断帽])*)(?:\s+(?:三分|罚球)?\d+\/\d+)*(?:\(官方数据暂缺,部分不详\))?$/.exec(line);
-  if(!summary)continue;
-  const values=summary[1]?{MIN:summary[1]}:{};
-  for(const [,value,unit] of summary[2].matchAll(/(\d+)([分板助断帽])/g)){
-   const label=({分:'PTS',板:'REB',助:'AST',断:'STL',帽:'BLK'})[unit];
-   if(values[label]!=null)return null;
-   values[label]=value;
-  }
-  try{matches.push({score:[a,b],member,stats:require('./high-school-records').statsMap(values,a)});}
-  catch{return null;}
+  try{
+   const stats=dailyStats(line,a,e.sourceUrl);
+   if(stats)matches.push({score:[a,b],member,stats});
+  }catch{return null;}
  }
  return matches.length===1?matches[0]:null;
 }
@@ -105,9 +126,15 @@ function hupuPlayerStats(e,member,score,allowUnnamedTeam,requireFullGame){
   if(team?!exactName(team[1],hupuNames(member.schoolId)):!allowUnnamedTeam)continue;
   const metrics=body.slice(team?.[0].length||0).trim().replace(/[。.]$/,'');
   if(requireFullGame&&!/^全场(?:比赛)?\s*(?:得到|贡献|拿下|砍下|\d)/.test(metrics))continue;
+  const values=statClauses(metrics);
+  if(values)matching.push(values);
+ }
+ if(matching.length!==1)return null;
+ try{return require('./high-school-records').statsMap(matching[0],score);}catch{return null;}
+}
+function statClauses(metrics){
   const values={};
   const labels={'分':'PTS','篮板':'REB','助攻':'AST','抢断':'STL','盖帽':'BLK','失误':'TO','犯规':'PF'};
-  let valid=true;
   for(const clause of metrics.split(',').map(value=>value.trim())){
    let match=/^(?:首发|替补)?(?:出场|出战|登场)\s*(\d{1,2}(?:\.\d)?)\s*分钟$/.exec(clause);
    if(match&&values.MIN==null){values.MIN=match[1];continue;}
@@ -120,12 +147,29 @@ function hupuPlayerStats(e,member,score,allowUnnamedTeam,requireFullGame){
     for(const [,value,label] of fields)values[labels[label]]=value;
     continue;
    }
-   valid=false;break;
+   return null;
   }
-  if(valid&&(values.PTS!=null||values.MIN!=null&&Object.keys(values).length>1))matching.push(values);
+  return values.PTS!=null||values.MIN!=null&&Object.keys(values).length>1?values:null;
+}
+
+// A tournament recap can lead with the losing team and identify the player
+// in the same sentence. The next sentence must still have the same subject.
+function compactRecap(e,record,member){
+ if(!contains(e.title,member.name)||record.opponentSchoolId)return null;
+ const matches=[];
+ for(const paragraph of e.paragraphs){
+  const text=decoded(paragraph);
+  const pair=/^在北京时间今天(?:上午|下午|晚上)?结束的一场[^,。]{1,50}赛上,(?:来自[^,。]{1,25}的强校)?([^,。]+?)以(\d{1,3})比(\d{1,3})(不敌|战胜|击败)([^,。]+?)效力的([^,。]+)。小伙子本场(?:继续)?(?:首发|替补)出战,([^。]+?)(?:,帮助球队[^。]*)?。$/.exec(text);
+  if(!pair||/半场|首节|前三节|进行中|预计|预测/.test(text))continue;
+  const [,other,b,a,verb,name,team,line]=pair;
+  if(name!==member.name||!exactName(team,aliases(record))||!exactName(other,[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])])||
+    +a===+b||Math.max(+a,+b)>250||Math.min(+a,+b)<1||(+a>+b)!==(verb==='不敌'))continue;
+  const values=statClauses(line.replace(/\((三分\d+中\d+)\)/,',$1'));
+  if(!values?.PTS)continue;
+  try{matches.push({member,score:[+a,+b],stats:require('./high-school-records').statsMap(values,+a)});}
+  catch{return null;}
  }
- if(matching.length!==1)return null;
- try{return require('./high-school-records').statsMap(matching[0],score);}catch{return null;}
+ return matches.length===1?matches[0]:null;
 }
 function scoreIn(e,record){
  const school=aliases(record),opponent=[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])];
@@ -154,6 +198,13 @@ function playerStats(e,member,record,score){
  const text=decoded(paragraphs[0]);
  if(/上一场|上轮|此前|场均|上赛季|明日|预计|队友|另外|此外|另有|其他球员|其余球员|全队|对手|分别/.test(text)||KNOWN_HIGH_SCHOOL_PLAYERS.some(p=>p.id!==member.id&&contains(text,p.name)))return null;
  const nameAt=text.indexOf(member.name),prefix=text.slice(0,nameAt);
+ if(prefix.startsWith('效力于')){
+  if(!aliases(record).some(team=>['的中国小将','的中国球员','的'].some(role=>prefix==='效力于'+team+role)))return null;
+  const line=text.slice(nameAt+member.name.length).replace(/。$/,'').replace(/、/g,',').replace(/,出现了?(?=\d+次失误)/g,',');
+  const values=statClauses(line);
+  if(!values?.PTS)return null;
+  try{return require('./high-school-records').statsMap(values,score);}catch{return null;}
+ }
  const schoolName=aliases(record).map(decoded).find(n=>prefix.startsWith(n));
  const subject=/^(?:的|中国|旅美|小将|球员|后卫|前锋|中锋)*$/;
  if(!(schoolName&&subject.test(prefix.slice(schoolName.length)))){
@@ -194,10 +245,11 @@ function matchRecord(e,record){
  const hupu=isHupuUrl(e.sourceUrl);
  const members=KNOWN_HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
  const daily=hupu&&e.publisher===DAILY_AUTHOR;
- const reported=daily?dailyResult(e,record,members,time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)};
+ const recap=!hupu&&members.length===1?compactRecap(e,record,members[0]):null;
+ const reported=recap|| (daily?dailyResult(e,record,members,time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)});
  if(!reported?.score||daily&&published-start<60*60000)return null;
  const {score}=reported;
- const candidates=daily?[reported]:members.map(member=>({member,stats:hupu?
+ const candidates=daily||recap?[reported]:members.map(member=>({member,stats:hupu?
   hupuPlayerStats(e,member,score[member.schoolId===record.schoolId?0:1],members.length===1&&reported.scoreLines===1,reported.friendly):
   playerStats(e,member,record,score[0])})).filter(p=>p.stats);
  if(!candidates.length)return null;
@@ -207,12 +259,28 @@ function matchRecord(e,record){
 }
 function mergePlayerStats(record,candidate){
  const players=(record.players||[]).map(p=>({...p,stats:p.stats?{...p.stats}:undefined,statSources:p.stats?Object.fromEntries(Object.keys(p.stats).map(k=>[k,p.statSources?.[k]||record.sourceUrl])):undefined}));
+ let added=false;
  for(const row of candidate.players){
   const prior=players.find(p=>p.playerId===row.playerId);
   if(prior?.dnp||Object.entries(row.stats).some(([k,v])=>prior?.stats?.[k]!=null&&String(prior.stats[k])!==v))return null;
-  const sources=Object.fromEntries(Object.keys(row.stats).map(k=>[k,prior?.statSources?.[k]||row.statSources[k]]));
+  if(Object.keys(row.stats).some(k=>prior?.stats?.[k]==null))added=true;
+  const sources=Object.fromEntries(Object.keys(row.stats).map(k=>{
+   const existing=prior?.statSources?.[k];
+   return [k,existing&&!isMediaUrl(existing)?existing:row.statSources[k]];
+  }));
   if(prior){prior.stats={...prior.stats,...row.stats};prior.statSources={...prior.statSources,...sources};}
   else players.push({...row,statSources:sources});
+ }
+ // A snapshot carries one article per game. Do not switch citations for
+ // identical data or orphan a field that only the previous report supports.
+ if(record.state==='post'&&!added)return record;
+ if(record.evidence){
+  const url=candidate.evidence.sourceUrl;
+  if(isMediaUrl(record.sourceUrl)&&record.sourceUrl!==url)return record;
+  for(const player of players){
+   const next=candidate.players.find(p=>p.playerId===player.playerId);
+   if(Object.entries(player.statSources||{}).some(([k,source])=>isMediaUrl(source)&&!next?.statSources[k]))return record;
+  }
  }
  return {...candidate,players};
 }
