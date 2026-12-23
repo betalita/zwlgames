@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T09:10:54.963Z",
+  "generatedAt": "2026-12-23T15:14:01.470Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -742,8 +742,53 @@
           "opponent": "St. Paul VI",
           "venue": "neutral",
           "location": "ʻIolani School, Honolulu, HI",
-          "state": "pre",
-          "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/"
+          "state": "post",
+          "sourceUrl": "https://bbs.hupu.com/644869267.html",
+          "bootstrap": false,
+          "schoolScore": 32,
+          "opponentScore": 48,
+          "players": [
+            {
+              "playerId": "zhangyizhaojie",
+              "stats": {
+                "PTS": "9",
+                "REB": "2",
+                "AST": "2",
+                "STL": "2",
+                "TO": "4",
+                "PF": "3",
+                "FG": "3-9",
+                "3PT": "1-6",
+                "FT": "2-2"
+              },
+              "statSources": {
+                "PTS": "https://bbs.hupu.com/644869267.html",
+                "REB": "https://bbs.hupu.com/644869267.html",
+                "AST": "https://bbs.hupu.com/644869267.html",
+                "STL": "https://bbs.hupu.com/644869267.html",
+                "TO": "https://bbs.hupu.com/644869267.html",
+                "PF": "https://bbs.hupu.com/644869267.html",
+                "FG": "https://bbs.hupu.com/644869267.html",
+                "3PT": "https://bbs.hupu.com/644869267.html",
+                "FT": "https://bbs.hupu.com/644869267.html"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://bbs.hupu.com/644869267.html",
+            "title": "【留洋日报】朱正做饼为先 张懿赵杰无力回天",
+            "publishedAt": "2026-12-23T13:00:06.000Z",
+            "paragraphs": [
+              "张懿赵杰（美高 Wasatch Academy）",
+              "对手：St. Paul VI（中立）",
+              "赛果：32-48 负",
+              "数据：9分2板2助2断4失误3犯规 3/9 三分1/6 罚球2/2（官方数据暂缺，部分不详）"
+            ],
+            "publisher": "94610075",
+            "board": "5073",
+            "bodyHash": "fe2aea8c721fb4d9b26c1cf00721c5f3bc35c7fcc1b8670730bda50462767c97",
+            "kind": "media-report"
+          }
         },
         {
           "id": "nike-ed999139-b148-5f15-adc0-7317ba7c24ba",
@@ -1005,7 +1050,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T09:10:54.963Z"
+      "fetchedAt": "2026-12-23T15:14:01.470Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2207,7 +2252,7 @@
       "schoolId": "bella-vista",
       "source": "iolani",
       "status": "error",
-      "message": "Iolani season mismatch"
+      "message": "Iolani canonical URL missing or mismatched"
     },
     {
       "schoolId": "bella-vista",
@@ -2233,9 +2278,15 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "pending",
+      "status": "error",
+      "message": "fetch failed"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 1
     },
     {
       "schoolId": "bella-vista",
@@ -2246,10 +2297,10 @@
     },
     {
       "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644869267.html"
     },
     {
       "schoolId": "bella-vista",
@@ -2269,7 +2320,7 @@
       "schoolId": "wasatch-national",
       "source": "iolani",
       "status": "error",
-      "message": "Iolani season mismatch"
+      "message": "Iolani canonical URL missing or mismatched"
     },
     {
       "schoolId": "wasatch-national",
@@ -2302,9 +2353,8 @@
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "wasatch-national",
@@ -2316,16 +2366,16 @@
     {
       "schoolId": "wasatch-national",
       "source": "hupu-listing",
-      "status": "pending",
+      "status": "ok",
       "message": null,
-      "games": 0
+      "games": 1
     },
     {
       "schoolId": "wasatch-national",
       "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
+      "status": "ok",
+      "message": null,
+      "games": 1
     }
   ],
   "postgameChecks": {
@@ -2428,23 +2478,23 @@
     "bella-vista:iolani-2026-game-30": {
       "startsAt": "2026-12-23 03:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-23T09:10:54.963Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-23T15:14:01.470Z",
+      "attempts": 6
     },
     "wasatch-national:iolani-2026-game-32": {
       "startsAt": "2026-12-23 06:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-23T09:10:54.963Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-23T15:14:01.470Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-23T09:10:54.963Z",
+      "attemptedAt": "2026-12-23T15:14:01.470Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-23T09:10:54.963Z",
+      "attemptedAt": "2026-12-23T15:14:01.470Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
