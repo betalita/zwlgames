@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T02:30:51.253Z",
+  "generatedAt": "2026-12-23T04:09:05.998Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -421,7 +421,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T01:25:15.518Z"
+      "fetchedAt": "2026-12-23T04:09:05.998Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -634,7 +634,45 @@
           "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
           "schoolScore": 63,
           "opponentScore": 36,
-          "players": []
+          "bootstrap": false,
+          "players": [
+            {
+              "playerId": "zhangyizhaojie",
+              "stats": {
+                "FG": "6-10",
+                "3PT": "2-5",
+                "FT": "2-4",
+                "PTS": "16",
+                "REB": "4",
+                "AST": "2",
+                "STL": "1",
+                "BLK": "1",
+                "TO": "2"
+              },
+              "statSources": {
+                "FG": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "3PT": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "FT": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "PTS": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "REB": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "AST": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "STL": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "BLK": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+                "TO": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://news.zhibo8.com/nba/2026-12-20/6b27958b8a18anative.htm",
+            "title": "美高夏威夷Lolani经典赛-张懿赵杰10投6中得到16分4板2助1断1帽",
+            "publishedAt": "2026-12-20T08:56:35.000Z",
+            "paragraphs": [
+              "今天结束的一场夏威夷Lolani经典赛1/4决赛，瓦萨奇学院63-36击败南岭高中。",
+              "效力于瓦萨奇学院的中国小将张懿赵杰10投6中，三分5中2、罚球4中2，得到16分4篮板2助攻1抢断1盖帽，出现了2次失误。"
+            ],
+            "bodyHash": "467e541c2c9fc9da817d48b269568d917454173543d605fc8a690777e4d719a6",
+            "kind": "media-report"
+          }
         },
         {
           "id": "iolani-2026-game-24",
@@ -650,7 +688,47 @@
           "sourceUrl": "https://iolaniclassic.com/boys-schedule-26/",
           "schoolScore": 47,
           "opponentScore": 38,
-          "players": []
+          "bootstrap": false,
+          "players": [
+            {
+              "playerId": "zhangyizhaojie",
+              "stats": {
+                "PTS": "17",
+                "REB": "4",
+                "STL": "3",
+                "BLK": "1",
+                "PF": "4",
+                "FG": "6-15",
+                "3PT": "3-9",
+                "FT": "2-2"
+              },
+              "statSources": {
+                "PTS": "https://bbs.hupu.com/644850491.html",
+                "REB": "https://bbs.hupu.com/644850491.html",
+                "STL": "https://bbs.hupu.com/644850491.html",
+                "BLK": "https://bbs.hupu.com/644850491.html",
+                "PF": "https://bbs.hupu.com/644850491.html",
+                "FG": "https://bbs.hupu.com/644850491.html",
+                "3PT": "https://bbs.hupu.com/644850491.html",
+                "FT": "https://bbs.hupu.com/644850491.html"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://bbs.hupu.com/644850491.html",
+            "title": "【留洋日报】杨瀚森惊艳回归 张懿赵杰追逐奖杯",
+            "publishedAt": "2026-12-22T13:00:05.000Z",
+            "paragraphs": [
+              "张懿赵杰（美高 Wasatch Academy）",
+              "对手：Father Judge（中立）",
+              "赛果：47-38 胜",
+              "数据：17分4板3断1帽3失误4犯规 6/15 三分3/9 罚球2/2（官方数据暂缺，部分不详）"
+            ],
+            "publisher": "94610075",
+            "board": "5073",
+            "bodyHash": "4ec096fb08ec30f0ea8cb477490655568c21316208f6c75852345fbe5b607521",
+            "kind": "media-report"
+          }
         },
         {
           "id": "iolani-2026-game-32",
@@ -925,7 +1003,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T01:25:15.518Z"
+      "fetchedAt": "2026-12-23T04:09:05.998Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -935,12 +1013,13 @@
           "schoolId": "providence-tn-varsity",
           "season": 2027,
           "date": "2026-12-28",
-          "opponent": "Battle for Nashville",
-          "sourceUrl": "https://providencechristian.com/calendar/athletics-calendar-list/",
-          "state": "pre",
-          "venue": "away",
+          "localTime": "16:30",
           "timeZone": "America/Chicago",
-          "scheduleStatus": null
+          "opponent": "Knox Webb",
+          "venue": "neutral",
+          "location": "Battle Ground Academy, Franklin, TN",
+          "state": "pre",
+          "sourceUrl": "https://battle-for-nashville.com/boys"
         },
         {
           "id": "74a06f9faa9f425a73594af65fb97707",
@@ -1188,7 +1267,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-22T17:58:42.353Z"
+      "fetchedAt": "2026-12-23T04:09:05.998Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1524,8 +1603,37 @@
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
           "schoolScore": 32,
           "opponentScore": 54,
-          "players": [],
-          "bootstrap": false
+          "bootstrap": false,
+          "players": [
+            {
+              "playerId": "yangyixuan",
+              "stats": {
+                "MIN": "9",
+                "REB": "2",
+                "PF": "1"
+              },
+              "statSources": {
+                "MIN": "https://bbs.hupu.com/644723710.html",
+                "REB": "https://bbs.hupu.com/644723710.html",
+                "PF": "https://bbs.hupu.com/644723710.html"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://bbs.hupu.com/644723710.html",
+            "title": "【留洋日报】张博源自信初显 林葳炸裂表演",
+            "publishedAt": "2026-12-17T13:00:08.000Z",
+            "paragraphs": [
+              "杨易轩（美高 Veritas Academy）",
+              "对手：Dynamic Prep（中立）",
+              "赛果：32-54 负",
+              "数据：9分钟 2板（前场/后场情况不详）1犯规"
+            ],
+            "publisher": "94610075",
+            "board": "5073",
+            "bodyHash": "5d339dcc1601f8610c56933434efa5126a7db50b0f9f0d79a4af92e6f3fb6f20",
+            "kind": "media-report"
+          }
         },
         {
           "id": "tarkanian-44055276",
@@ -1541,7 +1649,45 @@
           "sourceUrl": "https://basketball.exposureevents.com/281700/veritas-academy-eybl-ca/documents/schedulestandingsbrackets?divisionteamid=5675050",
           "schoolScore": 49,
           "opponentScore": 54,
-          "players": []
+          "bootstrap": false,
+          "players": [
+            {
+              "playerId": "yangyixuan",
+              "stats": {
+                "MIN": "9",
+                "PTS": "6",
+                "REB": "1",
+                "AST": "1",
+                "FG": "2-3",
+                "3PT": "1-2",
+                "FT": "1-2"
+              },
+              "statSources": {
+                "MIN": "https://bbs.hupu.com/644748032.html",
+                "PTS": "https://bbs.hupu.com/644748032.html",
+                "REB": "https://bbs.hupu.com/644748032.html",
+                "AST": "https://bbs.hupu.com/644748032.html",
+                "FG": "https://bbs.hupu.com/644748032.html",
+                "3PT": "https://bbs.hupu.com/644748032.html",
+                "FT": "https://bbs.hupu.com/644748032.html"
+              }
+            }
+          ],
+          "evidence": {
+            "sourceUrl": "https://bbs.hupu.com/644748032.html",
+            "title": "【留洋日报】张懿赵杰肆虐夏威夷 杨舒予后发难解急",
+            "publishedAt": "2026-12-18T13:00:07.000Z",
+            "paragraphs": [
+              "杨易轩（美高EYBL Veritas Academy）",
+              "对手：Iowa United Prep（中立）",
+              "赛果：49-54 负",
+              "数据：9分钟 6分1板（前场/后场情况不详）1助 2/3 三分1/2 罚球1/2"
+            ],
+            "publisher": "94610075",
+            "board": "5073",
+            "bodyHash": "9b3fc90dd75d942ab4b618813e771911cf43df346ba6bab8dcee3bffd1656bfd",
+            "kind": "media-report"
+          }
         },
         {
           "id": "nike-bd4de65d-0d6a-5f2d-8aec-98d7ccfa8c90",
@@ -1591,7 +1737,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T02:30:51.253Z"
+      "fetchedAt": "2026-12-23T04:09:05.998Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2051,15 +2197,225 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T01:25:15.518Z"
+      "fetchedAt": "2026-12-23T04:09:05.998Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
+      "source": "school-ical",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "legitgm",
       "status": "pending",
       "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644799029.html"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "zhibo8-listing",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-media",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 8
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "3 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "organizer",
+      "status": "ok",
+      "message": "Battle for Nashville",
+      "games": 1
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
       "games": 0
     },
     {
@@ -2067,7 +2423,7 @@
       "source": "nike-eybl",
       "status": "ok",
       "message": null,
-      "games": 14
+      "games": 13
     },
     {
       "schoolId": "veritas-national",
@@ -2099,10 +2455,111 @@
     },
     {
       "schoolId": "veritas-national",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
+      "status": "ok",
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "organizer",
+      "status": "ok",
+      "message": "BasketBull HoopsFest 2026",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "article_parse_failed",
+      "sourceUrl": "https://bbs.hupu.com/644824890.html"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2205,23 +2662,23 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-23T01:25:15.518Z",
+      "attemptedAt": "2026-12-23T04:09:05.998Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-23T01:40:46.490Z",
+      "attemptedAt": "2026-12-23T04:09:05.998Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-23T01:40:46.490Z",
+      "attemptedAt": "2026-12-23T04:09:05.998Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-23T02:30:51.253Z",
+      "attemptedAt": "2026-12-23T04:09:05.998Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-23T01:25:15.518Z",
+      "attemptedAt": "2026-12-23T04:09:05.998Z",
       "status": "ok"
     }
   }
