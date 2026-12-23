@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T07:27:45.919Z",
+  "generatedAt": "2026-12-23T08:10:55.841Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1005,7 +1005,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T06:10:55.299Z"
+      "fetchedAt": "2026-12-23T08:10:55.841Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2204,63 +2204,74 @@
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
       "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
+      "source": "iolani",
+      "status": "ok",
+      "message": null,
+      "games": 4
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "maxpreps-finals",
+      "status": "ok",
+      "message": "0 exact varsity tipoffs enriched",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2365,6 +2376,12 @@
       "sourceDate": "2026-12-22",
       "lastCheckedAt": "2026-12-23T07:10:53.948Z",
       "attempts": 4
+    },
+    "wasatch-national:iolani-2026-game-32": {
+      "startsAt": "2026-12-23 06:00:00",
+      "sourceDate": "2026-12-22",
+      "lastCheckedAt": "2026-12-23T08:10:55.841Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -2373,7 +2390,7 @@
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-23T06:10:55.299Z",
+      "attemptedAt": "2026-12-23T08:10:55.841Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
