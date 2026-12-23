@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T04:40:47.104Z",
+  "generatedAt": "2026-12-23T05:10:53.439Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -421,7 +421,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T04:40:47.104Z"
+      "fetchedAt": "2026-12-23T05:10:53.439Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -2211,9 +2211,8 @@
     {
       "schoolId": "bella-vista",
       "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 4
+      "status": "error",
+      "message": "Iolani canonical URL missing or mismatched"
     },
     {
       "schoolId": "bella-vista",
@@ -2232,9 +2231,8 @@
     {
       "schoolId": "bella-vista",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "bella-vista",
@@ -2246,89 +2244,18 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
       "schoolId": "bella-vista",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644850491.html"
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644799029.html"
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2431,11 +2358,17 @@
       "sourceDate": "2026-12-21",
       "lastCheckedAt": "2026-12-22T21:04:51.433Z",
       "attempts": 6
+    },
+    "bella-vista:iolani-2026-game-30": {
+      "startsAt": "2026-12-23 03:00:00",
+      "sourceDate": "2026-12-22",
+      "lastCheckedAt": "2026-12-23T05:10:53.439Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-23T04:40:47.104Z",
+      "attemptedAt": "2026-12-23T05:10:53.439Z",
       "status": "ok"
     },
     "wasatch-national": {
