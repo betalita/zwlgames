@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-23T07:10:53.948Z",
+  "generatedAt": "2026-12-23T07:27:45.919Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2199,72 +2199,68 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-23T04:09:05.998Z"
+      "fetchedAt": "2026-12-23T07:27:45.919Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "bella-vista",
-      "source": "school-ical",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": null,
-      "games": 1
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 30
     },
     {
-      "schoolId": "bella-vista",
-      "source": "iolani",
-      "status": "ok",
-      "message": null,
-      "games": 4
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "nike-eybl",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2319,8 +2315,8 @@
     "notre-dame-prep-ny:neprep-10124657": {
       "startsAt": "2026-12-19 12:00:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-22T07:58:34.051Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-23T07:27:45.919Z",
+      "attempts": 6
     },
     "bella-vista:iolani-bella-vista-saint-louis": {
       "startsAt": "2026-12-19 04:30:00",
@@ -2389,7 +2385,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-23T04:09:05.998Z",
+      "attemptedAt": "2026-12-23T07:27:45.919Z",
       "status": "ok"
     }
   }
