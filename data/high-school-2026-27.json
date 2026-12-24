@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-24T01:41:00.339Z",
+  "generatedAt": "2026-12-24T02:31:05.897Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2250,83 +2250,48 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "error",
-      "message": "Iolani season mismatch"
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "legitgm",
       "status": "pending",
       "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "veritas-national",
       "source": "nike-eybl",
       "status": "ok",
       "message": null,
       "games": 14
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
+      "schoolId": "veritas-national",
+      "source": "organizer",
       "status": "ok",
-      "message": null,
-      "games": 1
+      "message": "Tarkanian Classic Prep",
+      "games": 3
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 2
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "veritas-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2361,8 +2326,8 @@
     "veritas-national:tarkanian-44055249": {
       "startsAt": "2026-12-17 02:20:00",
       "sourceDate": "2026-12-16",
-      "lastCheckedAt": "2026-12-23T02:30:51.253Z",
-      "attempts": 13
+      "lastCheckedAt": "2026-12-24T02:31:05.897Z",
+      "attempts": 14
     },
     "veritas-national:tarkanian-44055276": {
       "startsAt": "2026-12-18 01:00:00",
@@ -2451,7 +2416,7 @@
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-24T01:29:40.626Z",
+      "attemptedAt": "2026-12-24T02:31:05.897Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
