@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-24T03:11:08.469Z",
+  "generatedAt": "2026-12-24T04:41:09.320Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2253,7 +2253,7 @@
       "schoolId": "bella-vista",
       "source": "iolani",
       "status": "error",
-      "message": "Iolani canonical URL missing or mismatched"
+      "message": "Iolani season mismatch"
     },
     {
       "schoolId": "bella-vista",
@@ -2286,26 +2286,88 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
       "schoolId": "bella-vista",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644869267.html"
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 2
     },
     {
       "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644850491.html"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644799029.html"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "iolani",
+      "status": "error",
+      "message": "Iolani season mismatch"
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2358,20 +2420,20 @@
     "bella-vista:iolani-bella-vista-saint-louis": {
       "startsAt": "2026-12-19 04:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-23T04:40:47.104Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-24T04:41:09.320Z",
+      "attempts": 5
     },
     "bella-vista:iolani-2026-game-15": {
       "startsAt": "2026-12-20 04:30:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-23T04:40:47.104Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-24T04:41:09.320Z",
+      "attempts": 7
     },
     "wasatch-national:seed2027-wasatch-iolani-kahuku": {
       "startsAt": "2026-12-18 04:30:00",
       "sourceDate": "2026-12-17",
-      "lastCheckedAt": "2026-12-23T04:40:47.104Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-24T04:41:09.320Z",
+      "attempts": 5
     },
     "wasatch-national:iolani-2026-game-13": {
       "startsAt": "2026-12-20 01:30:00",
@@ -2388,8 +2450,8 @@
     "bella-vista:iolani-2026-game-23": {
       "startsAt": "2026-12-22 04:30:00",
       "sourceDate": "2026-12-21",
-      "lastCheckedAt": "2026-12-23T04:40:47.104Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-24T04:41:09.320Z",
+      "attempts": 9
     },
     "wasatch-national:iolani-2026-game-24": {
       "startsAt": "2026-12-22 06:00:00",
@@ -2412,11 +2474,11 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-24T03:11:08.469Z",
+      "attemptedAt": "2026-12-24T04:41:09.320Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-24T01:41:00.339Z",
+      "attemptedAt": "2026-12-24T04:41:09.320Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
