@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-24T01:29:40.626Z",
+  "generatedAt": "2026-12-24T01:41:00.339Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2250,89 +2250,6 @@
   ],
   "sources": [
     {
-      "schoolId": "bella-vista",
-      "source": "school-ical",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "iolani",
-      "status": "error",
-      "message": "Iolani season mismatch"
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644869267.html"
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
       "schoolId": "wasatch-national",
       "source": "iolani",
       "status": "error",
@@ -2375,230 +2292,45 @@
     },
     {
       "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "ok",
-      "message": null,
-      "games": 3
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 8
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "pending",
-      "message": "no individually dated current matchups",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "3 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Battle for Nashville",
-      "games": 1
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "pending",
-      "message": "no individually dated current matchups",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 13
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 3
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
       "source": "hupu-listing",
       "status": "ok",
       "message": null,
       "games": 2
     },
     {
-      "schoolId": "veritas-national",
-      "source": "verified-media",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "organizer",
-      "status": "ok",
-      "message": "BasketBull HoopsFest 2026",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
+      "schoolId": "providence-tn-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
     }
   ],
   "postgameChecks": {
@@ -2607,12 +2339,6 @@
       "sourceDate": "2026-12-08",
       "lastCheckedAt": "2026-12-16T02:35:15.512Z",
       "attempts": 11
-    },
-    "providence-tn-varsity:mp-abdedb76-554d-49c4-ac44-13235b35034c": {
-      "startsAt": "2026-12-09 01:30:00",
-      "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-16T01:35:21.250Z",
-      "attempts": 9
     },
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
@@ -2647,8 +2373,8 @@
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-23T01:40:46.490Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-24T01:41:00.339Z",
+      "attempts": 11
     },
     "notre-dame-prep-ny:neprep-10124657": {
       "startsAt": "2026-12-19 12:00:00",
@@ -2677,8 +2403,8 @@
     "wasatch-national:iolani-2026-game-13": {
       "startsAt": "2026-12-20 01:30:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-23T01:40:46.490Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-24T01:41:00.339Z",
+      "attempts": 7
     },
     "notre-dame-prep-ny:basketbull-43456957": {
       "startsAt": "2026-12-20 18:15:00",
@@ -2717,11 +2443,11 @@
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-24T01:29:40.626Z",
+      "attemptedAt": "2026-12-24T01:41:00.339Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-24T01:29:40.626Z",
+      "attemptedAt": "2026-12-24T01:41:00.339Z",
       "status": "ok"
     },
     "veritas-national": {
