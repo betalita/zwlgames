@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-24T02:31:05.897Z",
+  "generatedAt": "2026-12-24T03:11:08.469Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2250,48 +2250,62 @@
   ],
   "sources": [
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
+      "source": "iolani",
+      "status": "error",
+      "message": "Iolani canonical URL missing or mismatched"
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "legitgm",
       "status": "pending",
       "message": "no verified current matchup/player statistics found",
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
       "source": "nike-eybl",
       "status": "ok",
       "message": null,
       "games": 14
     },
     {
-      "schoolId": "veritas-national",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Tarkanian Classic Prep",
-      "games": 3
-    },
-    {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "veritas-national",
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644869267.html"
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -2299,12 +2313,6 @@
     }
   ],
   "postgameChecks": {
-    "wasatch-national:seed2027-wasatch-pineview": {
-      "startsAt": "2026-12-09 02:00:00",
-      "sourceDate": "2026-12-08",
-      "lastCheckedAt": "2026-12-16T02:35:15.512Z",
-      "attempts": 11
-    },
     "providence-tn-varsity:26fbef1fb1c4bfe5e67fc5f3a435ae49": {
       "startsAt": "2026-12-12 01:30:00",
       "sourceDate": "2026-12-11",
@@ -2392,8 +2400,8 @@
     "bella-vista:iolani-2026-game-30": {
       "startsAt": "2026-12-23 03:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-23T15:14:01.470Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-24T03:11:08.469Z",
+      "attempts": 7
     },
     "wasatch-national:iolani-2026-game-32": {
       "startsAt": "2026-12-23 06:00:00",
@@ -2404,7 +2412,7 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-24T01:29:40.626Z",
+      "attemptedAt": "2026-12-24T03:11:08.469Z",
       "status": "ok"
     },
     "wasatch-national": {
