@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-26T03:11:45.150Z",
+  "generatedAt": "2026-12-26T04:41:46.355Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2300,23 +2300,23 @@
     {
       "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
       "schoolId": "bella-vista",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
       "source": "media-article",
       "status": "warning",
       "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/644869267.html"
+      "sourceUrl": "https://bbs.hupu.com/644850491.html"
     },
     {
       "schoolId": "bella-vista",
@@ -2372,14 +2372,14 @@
     "bella-vista:iolani-bella-vista-saint-louis": {
       "startsAt": "2026-12-19 04:30:00",
       "sourceDate": "2026-12-18",
-      "lastCheckedAt": "2026-12-25T04:41:32.592Z",
-      "attempts": 6
+      "lastCheckedAt": "2026-12-26T04:41:46.355Z",
+      "attempts": 7
     },
     "bella-vista:iolani-2026-game-15": {
       "startsAt": "2026-12-20 04:30:00",
       "sourceDate": "2026-12-19",
-      "lastCheckedAt": "2026-12-25T04:41:32.592Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-26T04:41:46.355Z",
+      "attempts": 9
     },
     "wasatch-national:seed2027-wasatch-iolani-kahuku": {
       "startsAt": "2026-12-18 04:30:00",
@@ -2402,8 +2402,8 @@
     "bella-vista:iolani-2026-game-23": {
       "startsAt": "2026-12-22 04:30:00",
       "sourceDate": "2026-12-21",
-      "lastCheckedAt": "2026-12-25T04:41:32.592Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-26T04:41:46.355Z",
+      "attempts": 11
     },
     "wasatch-national:iolani-2026-game-24": {
       "startsAt": "2026-12-22 06:00:00",
@@ -2426,7 +2426,7 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-26T03:11:45.150Z",
+      "attemptedAt": "2026-12-26T04:41:46.355Z",
       "status": "ok"
     },
     "wasatch-national": {
