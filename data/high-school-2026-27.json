@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-27T18:26:57.431Z",
+  "generatedAt": "2026-12-27T20:04:52.424Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2697,70 +2697,46 @@
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
+      "schoolId": "palos-verdes-varsity",
+      "source": "verified-seed",
       "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 30
+      "message": "2026-12-27 reviewed varsity schedule",
+      "games": 26
     },
     {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "organizer",
-      "status": "ok",
-      "message": "BasketBull HoopsFest 2026",
+      "schoolId": "palos-verdes-varsity",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -2857,8 +2833,8 @@
     "palos-verdes-varsity:pv-varsity-2026-12-26": {
       "startsAt": "2026-12-26 12:00:00",
       "sourceDate": "2026-12-26",
-      "lastCheckedAt": "2026-12-27T15:40:35.271Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-27T20:04:52.424Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -2883,7 +2859,7 @@
       "status": "ok"
     },
     "palos-verdes-varsity": {
-      "attemptedAt": "2026-12-27T17:23:39.394Z",
+      "attemptedAt": "2026-12-27T20:04:52.424Z",
       "status": "ok"
     }
   }
