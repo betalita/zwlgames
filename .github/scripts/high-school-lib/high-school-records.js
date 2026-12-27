@@ -4,6 +4,8 @@ const { createHash } = require('node:crypto');
 const { chinaDate } = require('./transform');
 const { LEAGUE, SEASON, SCHOOLS, KNOWN_HIGH_SCHOOL_PLAYERS } = require('./high-school-roster');
 const { isHupuUrl, isMediaUrl, validateMediaRecord } = require('./high-school-media-evidence');
+const { gamebookDetail } = require('./high-school-gamebook-detail');
+const { boxes, gamebookId, isGamebookFixture, isReviewedPalosReport } = require('./high-school-palos-verdes');
 const nashville = require('./high-school-nashville-fixtures');
 const { isNikeSource } = require('./high-school-nike');
 
@@ -67,11 +69,11 @@ function sourceUrl(value, schoolId, allowMedia = false, record) {
   const isNikeBoxScore = nikeFixture && record &&
     Object.entries(nikeFixture).every(([field, expected]) => record[field] === expected);
   const isNike = nikeFixture ? isNikeBoxScore : isNikeSource(url.href, record);
-  const isTournamentSource = reviewedTournamentSources.get(url.href)?.includes(schoolId) ||
+  const isTournamentSource = isGamebookFixture(url.href, record) || reviewedTournamentSources.get(url.href)?.includes(schoolId) ||
     (url.href === nashville.url && nashville.isNashvilleFixture(record));
   if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' ||
       (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && !isTournamentSource &&
-       verifiedMediaSources.get(url.href) !== schoolId &&
+       verifiedMediaSources.get(url.href) !== schoolId && !isReviewedPalosReport(url.href, record) &&
        reviewedResult(url.href)?.schoolId !== schoolId && !(allowMedia && isMediaUrl(url.href))) ||
       url.href.length > 500) throw new Error('unapproved high school source URL');
   return url.href;
@@ -187,10 +189,12 @@ function normalizeRecord(record) {
     }
     return { ...identity, state: 'missing', reason: '赛后个人统计待更新', stats: null };
   });
+  const gamebook = isGamebookFixture(source, record) ? boxes[record.date] : null;
   const metadata = { timeKnown: time.timeKnown, sourceDate: record.date, sourceDateLabel: '美国当地日期', sourceRecordId: record.id,
     sourceSchoolId: record.schoolId, neutralSite: record.venue === 'neutral', homeAwayKnown: record.venue !== 'unknown',
     sourceObservedId: record.id,
-    sourceNativeId: record.sourceNativeId || null, scheduleStatus: record.scheduleStatus || null,
+    sourceNativeId: gamebook ? gamebookId(record.date) : record.sourceNativeId || null,
+    scheduleStatus: record.scheduleStatus || null,
     sourceUrl: source, dataSource: reviewedMedia || isMediaUrl(source) ? 'verified-media-import' : 'high-school-official', liveSupported: false,
     venue: record.venue, location: record.location || (record.venue === 'home' ? SCHOOLS[record.schoolId].location : null), timeZone: time.timeZone };
   const school = { id: record.schoolId, name: SCHOOLS[record.schoolId].name, logo: SCHOOLS[record.schoolId].logo, ...metadata,
@@ -206,7 +210,8 @@ function normalizeRecord(record) {
     state: record.state, name: `${away.name} at ${home.name}`,
     statusText: record.scheduleStatus === 'cancelled' ? '比赛取消' : record.scheduleStatus === 'postponed' ? '比赛延期（时间待确认）' :
       isFinal ? '比赛结束' : time.timeKnown ? '未开始（无直播）' : '时间待定（美国当地日期）',
-    period: 0, players, schoolId: record.schoolId, sourceUrl: source,
+    ...(gamebook ? gamebookDetail(record, gamebook, school, opponent) : { period: 0 }),
+    players, schoolId: record.schoolId, sourceUrl: source,
     ...(record.evidence?{evidence:record.evidence}:{} ) };
 }
 

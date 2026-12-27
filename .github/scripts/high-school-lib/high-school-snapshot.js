@@ -2,10 +2,14 @@
 const { normalizeRecord } = require('./high-school-records');
 const { SCHOOLS, LEAGUE, SEASON } = require('./high-school-roster');
 const { SEEDS } = require('./high-school-schedule-seeds');
+const knownSchoolCount=Object.keys(SCHOOLS).length;
 const SEED_VERIFIED_AT='2026-11-11T00:00:00.000Z';
+const palos = require('./high-school-palos-verdes');
+const { isDeepStrictEqual } = require('node:util');
+const seedVerifiedAt = id => id === palos.schoolId ? palos.verifiedAt : SEED_VERIFIED_AT;
 function reviewedSeed(record){
-  const seed=SEEDS.find(s=>s.id===record?.id);
-  return !!seed&&record.bootstrap===true&&Object.keys(seed).every(k=>record[k]===seed[k])&&
+  const seed=(record?.schoolId===palos.schoolId?palos.fixtures:SEEDS).find(s=>s.id===record?.id);
+  return !!seed&&record.bootstrap===true&&Object.keys(seed).every(k=>isDeepStrictEqual(record[k],seed[k]))&&
     Object.keys(record).every(k=>k==='bootstrap'||Object.hasOwn(seed,k));
 }
 const SNAPSHOT_URL='https://raw.githubusercontent.com/betalita/zwlgames/master/data/high-school-2026-27.json';
@@ -18,19 +22,19 @@ function timestamp(value,now) {
 }
 function validateSnapshot(input,now=new Date()) {
   if(!input||input.schemaVersion!==1||input.league!==LEAGUE||input.season!==SEASON||
-    !Array.isArray(input.schools)||input.schools.length>9)throw new Error('invalid high school snapshot identity');
+    !Array.isArray(input.schools)||input.schools.length>knownSchoolCount)throw new Error('invalid high school snapshot identity');
   const published=timestamp(input.generatedAt,now),seen=new Set();
   if(input.schoolChecks){
-    if(typeof input.schoolChecks!=='object'||Array.isArray(input.schoolChecks)||Object.keys(input.schoolChecks).length>9)throw Error('invalid school checks');
+    if(typeof input.schoolChecks!=='object'||Array.isArray(input.schoolChecks)||Object.keys(input.schoolChecks).length>knownSchoolCount)throw Error('invalid school checks');
     for(const [id,check]of Object.entries(input.schoolChecks))if(!Object.hasOwn(SCHOOLS,id)||
       !['ok','source_error'].includes(check?.status)||timestamp(check.attemptedAt,now)>published+300000)throw Error('invalid school check');
   }
   for(const school of input.schools){
-    if(!SCHOOLS[school?.schoolId]||seen.has(school.schoolId)||!Array.isArray(school.games)||school.games.length>150)
+    if(!Object.hasOwn(SCHOOLS,school?.schoolId)||seen.has(school.schoolId)||!Array.isArray(school.games)||school.games.length>150)
       throw new Error('invalid snapshot school');
     seen.add(school.schoolId);
     if(school.mode==='verified-seed'){
-      if(school.fetchedAt!==SEED_VERIFIED_AT||!school.games.length||!school.games.every(reviewedSeed))throw new Error('unverified static seed');
+      if(school.fetchedAt!==seedVerifiedAt(school.schoolId)||!school.games.length||!school.games.every(reviewedSeed))throw new Error('unverified static seed');
     }else if(timestamp(school.fetchedAt,now)>published+300000)throw new Error('school fetched after publication');
     const ids=new Set();
     for(const record of school.games){
@@ -68,4 +72,4 @@ async function loadSnapshot(url,{fetchImpl=fetch,clock=()=>new Date(),revision}=
     try{return await read(apiUrl);}catch(apiError){throw new Error(`high school snapshot unavailable: Raw ${rawError.message}; API ${apiError.message}`);}
   }
 }
-module.exports={SNAPSHOT_URL,validateSnapshot,loadSnapshot,SEED_VERIFIED_AT};
+module.exports={SNAPSHOT_URL,validateSnapshot,loadSnapshot,SEED_VERIFIED_AT,seedVerifiedAt};

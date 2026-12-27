@@ -16,6 +16,36 @@
 
 2026-11-15 修复 Notre Dame Prep NY 的 NEPrep 重复未来对阵：非终场卡片按美国日期和对手分组核对数量，保留各条原生赛程 ID，不将重复安排配上比分；唯一匹配的明确 Final 继续采集。缺卡、多卡、未知对阵、错校/错季、终场比分不符，以及无法唯一对应原生比赛的 Final 仍拒绝刷新，保留上次有效数据。该修复仅涉及海外采集器，不改后端、个人统计规则和检查频率。
 
+## 2026-12-27 Liga U 穆尔西亚
+
+复用美高工作流的定时检查和并发锁。北京时间 06:00、18:00 到期后才在 GitHub runner 打开公开球队页，其他时间只在已知比赛开赛 150、210 分钟后或终场复核到期时查。每次最多读 3 场相关详情，保留单队赛程、吴嘉浩的赛季数据和相关比赛的必要统计。已归档比赛不回扫。连续失败时由双数 UTC 小时首个时段和原全量时段补查。赛季截止后仅保留有限复核。
+
+只在本仓运行，可用变量 `LIGAU_SITE_DISABLED=true` 暂停。首次发布提交标题加入 `[ligau-check]` 会验证一次官网，平常推送无需加。成功后仅提交 `data/ligau-2026-27.json`，失败保留旧快照。后端按需求读取，沿用单独的展示开关。美高回调与 Liga U 浏览器步骤分离。
+
+## 2026-12-27 Palos Verdes 男篮校队
+
+### 跟踪范围
+
+两仓 `high-school-roster.js` 中的崔世一（Max Cui，`cuishiyi`）绑定 `palos-verdes-varsity`，限 2026–27 赛季。按 [Prep Hoops](https://prephoops.com/player/max-cui/)、[Hudl](https://www.hudl.com/profile/20803985/Max-Cui) 和[虎扑](https://bbs.hupu.com/644223210.html)核对，出生日期为 2008-10-12，位置 PF，2027 届，身高采用 203 cm（6′8″）。MaxPreps 另列 6′9″，不自动改写。33 号由四场主办方统计确认，仅用于当前赛季和对应场次的身份核验。
+
+[校队赛程](https://www.maxpreps.com/ca/palos-verdes-estates/palos-verdes-sea-kings/basketball/schedule/)共 26 场，14 场有终场，5 场有个人统计。结合[赛事时间表](https://www.calhisports.com/2026/11/17/boys-bb-major-showcase-schedules-13/)、[NFHS 校队页](https://www.nfhsnetwork.com/schools/palos-verdes-high-school-palos-verdes-estates-ca/basketball/boys/varsity)与 [On3](https://www.on3.com/high-school/palos-verdes-palos-verdes-peninsula-ca-9825/basketball/schedule/)等来源，已确认 15 场开赛时间，其余 11 场保留当地日期。11 月 30 日对 Beverly Hills 为当地 19:30。12 月 10 日对 Long Beach Poly 的比分以校队与 [SI 近期赛果列表](https://www.si.com/high-school/stats/california/basketball/games/7198619-warren-vs-palos-verdes)一致的 57–46 为准，On3 另列 56–46。12 月 12 日对 Etiwanda 的 17:30 与 19:30 仍有冲突。12 月 26 日对 Warren 尚无终场证据。
+
+### 证据与快照
+
+- 11 月 25 日对 Rolling Hills Prep 63–60，[虎扑](https://bbs.hupu.com/644223210.html)与[直播吧](https://honor-h5.zhibo8.cc/news/web/nba/2026-11-26/6b083d78aee6cnative.htm)共同确认 32 分钟、投篮 19 中 10、27 分、7 篮板、4 助攻、1 盖帽。三分命中数冲突，罚球缺少独立印证，两项均留空。12 月 19 日再战该队 45–42，不能套用前一场数据。包括 12 月 19 日在内的 9 场只有赛果，不补零或 DNP。
+- [Pac Shores](https://www.gamebookstats.com/ryse-williams-pac-shores-2026)（11 月 30 日、12 月 2、3 日）和 [Take Flight](https://www.gamebookstats.com/take-flight-challenge-2026-stats)（12 月 5 日）均在 Redondo Union High School 举办。两站的官方场号会重复，`high-school-palos-verdes.js` 用赛事、日期、天次、场地号和场号中已明确的部分组成 `sourceNativeId`，保留原比赛 ID。
+- `high-school-gamebook.js` 仅解析登记页中的比赛 JSON，不运行页面脚本或遍历球员目录。`high-school-gamebook-detail.js` 核对分节总和、每队 160 分钟、五名首发、个人投篮与得分、篮板拆分和全队合计。`TEAM` 行的篮板与失误单独核算。四场均确认崔世一首发。技术犯规口径不统一，暂不输出。
+- 两仓本地保留同一份已核定的比赛表。四场共 68 条实际出场记录，每队 19 项统计，只有崔世一绑定正式球员 ID。其他球员仅在当场详情使用局部编号，不进入快照、球员档案或任务队列。后端只按有记录的五场计算样本均值，三分命中率覆盖四场。
+
+### 请求与复验
+
+沿用全量和到期补查，复用共享媒体索引，不增加计划任务或个人轮询。初始记录的时间固定。来源失败时保留核定数据，不刷新来源时间。2026-12-27 已确认两项自动读取授权，工作流仅在 `betalita/zwlgames` 开启。对应变量设为 `false` 可独立停用。本地脚本未传授权时仍关闭。小程序展示由后端另行控制。
+
+- `PALOS_VERDES_MAXPREPS_APPROVED` 只读取登记校队 URL，校验男篮 Varsity 身份、赛季和明确赛果。比分、身份冲突保留原值。
+- `PALOS_VERDES_GAMEBOOK_APPROVED` 仅在全量任务缺少已登记场次的个人表时读取对应比赛页。同一 URL 每轮只读一次。已核齐的四场不持续轮询。新增赛事须在两仓同步登记。
+
+在采集仓库根目录运行 `node --test .github/scripts/high-school-collector-palos-verdes.test.cjs`，离线覆盖默认关闭、精确对阵、名单与分节变动、重复运行及请求去重。运行 `node --test .github/scripts/*.test.cjs` 验证其他学校。更新共享模块后核对 `.github/scripts/high-school-lib/manifest.json` 的 SHA-256。经批准发布时先部署 cnhoops 后端契约，再运行一次全量采集。仅运行到期补查无法初始化新学校。
+
 ## 2026-12-23 媒体归档与 Nashville
 
 - 保留原全量和赛后时段、选校、URL 去重、正文额度和失败退避。全量任务有待补的已知时间比赛时共享一份直播吧分类索引，按北京时间比赛日和次日筛选。旧日报同轮只读一个归档页，全量在留洋球员区第 2～5 页轮换，定向补查保留原夏威夷第 2 页入口。每份索引独立记 403/429 冷却。

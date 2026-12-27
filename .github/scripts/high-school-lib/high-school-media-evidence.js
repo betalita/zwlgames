@@ -1,11 +1,11 @@
 'use strict';
 const {createHash}=require('node:crypto');
 const {SCHOOLS,KNOWN_HIGH_SCHOOL_PLAYERS,SEASON}=require('./high-school-roster');
-const EXTRA_SCHOOLS={'wasatch-national':['瓦萨奇学院'],'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
+const EXTRA_SCHOOLS={'palos-verdes-varsity':['Palos Verdes','Palos Verdes Sea Kings'],'wasatch-national':['瓦萨奇学院'],'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
 const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas Academy'],
  'wasatch-national':['Wasatch Academy','瓦萨奇学院']};
 // Aliases are reviewed against registered fixtures and the corresponding reports.
-const OPPONENT_ALIASES={'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View'],
+const OPPONENT_ALIASES={'Rolling Hills Prep':['若灵山预备学校'],'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View'],
  Southridge:['Southridge High School','南岭高中'],'St. Paul VI':['Paul VI','保罗六世']};
 const decoded=value=>String(value||'').normalize('NFKC');
 // This publisher uses one four-line section per player. Do not mix a score
@@ -101,10 +101,12 @@ function hupuScore(e,record){
  const found=[];
  let scoreLines=0;
  for(const paragraph of e.paragraphs){
-  const match=/^虎扑(\d{1,2})月(\d{1,2})日讯\s+(EYBL(?: Scholastic)?(?:联赛)?|美高(?:篮球|赛事)?|热身赛):\s*(.+?)\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*(.+?)[。.]?$/.exec(decoded(paragraph));
+  const match=/^虎扑(\d{1,2})月(\d{1,2})日讯\s+(EYBL(?: Scholastic)?(?:联赛)?|美高(?:篮球|赛事|比赛)?|热身赛):\s*(.+?)\s*(\d{1,3})\s*[-–]\s*(\d{1,3})\s*(.+?)[。.]?$/.exec(decoded(paragraph));
   if(!match||Number(match[1])!==Number(day.slice(5,7))||Number(match[2])!==Number(day.slice(8)))continue;
   scoreLines++;
-  const [, , , competition,first,a,b,second]=match;
+  const [, , , competition,first,a,b,tail]=match;
+  if(tail.startsWith('战胜')&&Number(a)<=Number(b))continue;
+  const second=tail.replace(/^战胜/,'');
   const friendly=competition==='热身赛';
   if(a===b||Number(a)>250||Number(b)>250)continue;
   if(exactName(first,hupuNames(record.schoolId))&&exactName(second,opponent))found.push({score:[Number(a),Number(b)],friendly});
@@ -126,7 +128,12 @@ function hupuPlayerStats(e,member,score,allowUnnamedTeam,requireFullGame){
   if(team?!exactName(team[1],hupuNames(member.schoolId)):!allowUnnamedTeam)continue;
   const metrics=body.slice(team?.[0].length||0).trim().replace(/[。.]$/,'');
   if(requireFullGame&&!/^全场(?:比赛)?\s*(?:得到|贡献|拿下|砍下|\d)/.test(metrics))continue;
-  const values=statClauses(metrics);
+  // A made-three count alone supplies no attempts. Keep the explicit
+  // overall field goals and counting line only, never infer a shooting split.
+  const full=/^打满全场,(\d{1,2})分钟内(\d{1,2})投(\d{1,2})中,其中命中(\d{1,2})记三分,(得到[\d分篮板助攻盖帽抢断失误犯规]+)(?:,下半场带队逆转)?$/.exec(metrics);
+  if(full&&(+full[1]!==32||+full[4]>+full[3]))continue;
+  const values=full?statClauses('出场'+full[1]+'分钟,'+full[2]+'投'+full[3]+'中,'+full[5]):statClauses(metrics);
+  if(full&&!(Number(values?.PTS)>=2*Number(full[3])+Number(full[4])))continue;
   if(values)matching.push(values);
  }
  if(matching.length!==1)return null;

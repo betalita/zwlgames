@@ -3,6 +3,7 @@ const {SEASON,HIGH_SCHOOL_PLAYERS}=require('./high-school-roster');
 const {matchupKey}=require('./high-school-result-sources');
 const WASATCH_MAXPREPS={name:'Wasatch Academy',url:'https://www.maxpreps.com/ut/mt-pleasant/wasatch-academy-tigers/basketball/schedule/'};
 const MAXPREPS={
+  'palos-verdes-varsity':{name:'Palos Verdes',url:require('./high-school-palos-verdes').schedule},
   'providence-tn-varsity':{name:'Providence Christian Academy',url:'https://www.maxpreps.com/tn/murfreesboro/providence-christian-academy-lions/basketball/schedule/'},
   'veritas-national':{name:'Veritas Academy',url:'https://www.maxpreps.com/ca/ontario/veritas-academy-titans/basketball/schedule/'},
   'peddie-varsity':{name:'Peddie',url:'https://www.maxpreps.com/nj/hightstown/peddie-falcons/basketball/schedule/'},
@@ -33,6 +34,7 @@ function interimResult(raw) {
 // team metadata. Visible pages may confirm an existing result, never create
 // fixtures for the other divisions or infer a time zone.
 const varsity = {
+  'palos-verdes-varsity':['Sea Kings','Palos Verdes Estates, CA'],
   'wasatch-national':['Tigers','Mt. Pleasant, UT'],
   'providence-tn-varsity':['LIONS','Murfreesboro, TN'],
   'veritas-national':['Titans','Ontario, CA'],

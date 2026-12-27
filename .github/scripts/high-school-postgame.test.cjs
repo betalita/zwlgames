@@ -12,7 +12,7 @@ test('only tracked schools participate, future and fully checked games do not cr
  const before=new Date('2026-11-13T03:59:00Z');
  assert.equal(dueSchools(snapshot(),before).size,0);
  const all=snapshot(KNOWN_HIGH_SCHOOL_PLAYERS.map(row));
- assert.deepEqual([...dueSchools(all,now).keys()],['bella-vista','wasatch-national','providence-tn-varsity','veritas-national','notre-dame-prep-ny']);
+ assert.deepEqual([...dueSchools(all,now).keys()],['bella-vista','wasatch-national','providence-tn-varsity','veritas-national','notre-dame-prep-ny','palos-verdes-varsity']);
  const previous=snapshot();previous.postgameChecks={'bella-vista:fixture-zhangyuchen':{startsAt:'2026-11-13 02:00:00',sourceDate:'2026-11-12',lastCheckedAt:now.toISOString()}};
  assert.equal(dueSchools(previous,now).size,0);
  assert.equal(dueSchools(previous,new Date('2026-11-13T04:40:00Z')).size,1);

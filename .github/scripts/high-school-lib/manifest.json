@@ -1,16 +1,16 @@
 {
-  "high-school-roster.js": "942210e7735391c35d42bf484161c25dad6c16b44aa1759a4ce4d0384cc1964b",
+  "high-school-roster.js": "5b0710cc19ff136bdfefce199c0e8903fa16ba007b71ade100a5e62d683104fc",
   "high-school-sources.js": "fb4194f426daa452a027b73192ac6546e0ed4443e2ecfc7a12f3938766f9c1ec",
   "high-school-schedule-seeds.js": "785dd87b4648e47871d5e49b4b417bfd84be8b99969283e6198e539dbb6c73a7",
-  "high-school-records.js": "e486f4445f12b26894d6db51fad88fbb6f35b692ab839e48dd0b3a447bc97365",
-  "high-school-snapshot.js": "ddacdb87679eed3156187feabc10fef113d42185ea32726d966ebdd0e1c78de6",
-  "high-school-external.js": "4eb08e304b1f92a96bd8caf24e9b0bbc3086ee2012d44a3fd136527556a00746",
+  "high-school-records.js": "698a3f7b65918f071ff38fd27b14d2aefc0c95cfd6b1af3e8baf7b7665f72935",
+  "high-school-snapshot.js": "cfb5525261a1bee40fb45dea4c74788122e5821b5430d6af3df453a9d2d47a40",
+  "high-school-external.js": "32cee67d46ae758585949720a240a185434a864f4f00103455639a8ae0116839",
   "official-source-fetch.js": "8b9c339d6175f20da64c2a1234a8d8deb566932939b6867513217e7f463d5228",
   "transform.js": "59276a8d3ddb7af2f20b86503efc0ebd2934f5cc320bcf8c39c70a2e58077302",
   "high-school-bella-vista.js": "f1d17cd5e20ee6851ff959e6a04b6a24e26a745b09f5a8fc94673b1bc92d3c84",
   "high-school-neprep.js": "a945d26ddbb4d2c5be3bcd72a47721980589fee96c5bc1f2349d6643eb3df4ba",
   "high-school-postgame.js": "c2dd29c4798a1faf56941aed92bf6ed5b17070c4a05c0db16e753b2099034cd9",
-  "high-school-media-evidence.js": "3ee1fd9f52b42c0a8a55f174d49a3ba6a3db583b36ec8ebd0f6929381b498ec1",
+  "high-school-media-evidence.js": "ca05b0e8dfc68a19531f66a49e2e83d46b01d029e58f8eb44fd1c4fe0981de37",
   "high-school-result-sources.js": "fb8a45dd82292fa8bea3a1458f4c24f4569179e9d61acf29aa7f7ef625c5a1ad",
   "high-school-nike.js": "0ce9a91256fbd3d2eacbdb0d1b6134f15dc783fdae5a73f83f1696236588c4ab",
   "high-school-tournaments.js": "00cbb4b829f7d95cfa707dd385e8a0f6130ed2f5bf1238a21d67e9809d6d65cf",
@@ -18,5 +18,8 @@
   "high-school-notre-dame.js": "1797fc9dd1092f71417366f8b97f83d107e15f5b4bd6ea72ecf94c71ada5a21d",
   "high-school-nashville-fixtures.js": "b1882b0d60ffc2491238a97abb5241d6bc81453170f6a68932704132f5247b9d",
   "high-school-nashville.js": "fc43c7513c76099c85465f88b685373879e7c326b15b528dbca4d2c30cdf188c",
-  "tournament-2026-reports.json": "d12ea2c27c58e4ffdb93f222d4f72ff09a9d977d2c5b53508140ed7671bf0403"
+  "tournament-2026-reports.json": "d12ea2c27c58e4ffdb93f222d4f72ff09a9d977d2c5b53508140ed7671bf0403",
+  "high-school-gamebook.js": "950cb32ac347c0a1e4cf2db7ce63975387629b0547f94fb69c8d55517321f3df",
+  "high-school-palos-verdes.js": "9c2858ef7522dbd9760023515f4ea83cc7577a5f979ebe734bc34fd9a7e753a9",
+  "high-school-gamebook-detail.js": "d0d8c155477968af3a01cbcfbf681e7a1fc30f2b71f0539bfd7f221d4d7ef3a4"
 }

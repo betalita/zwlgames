@@ -3,7 +3,9 @@ const fs=require('node:fs/promises');const path=require('node:path');
 const {SCHOOLS,TRACKED_SCHOOLS,SEASON,LEAGUE,HIGH_SCHOOL_PLAYERS,isInactiveHighSchoolPlayer}=require('./high-school-lib/high-school-roster');
 const {SEEDS}=require('./high-school-lib/high-school-schedule-seeds');
 const {parseSchoolSchedule}=require('./high-school-lib/high-school-sources');
-const {validateSnapshot,SEED_VERIFIED_AT}=require('./high-school-lib/high-school-snapshot');
+const palos=require('./high-school-lib/high-school-palos-verdes');
+const {palosSchedule}=require('./high-school-lib/high-school-gamebook');
+const {validateSnapshot,seedVerifiedAt}=require('./high-school-lib/high-school-snapshot');
 const {fetchOfficialSource}=require('./high-school-lib/official-source-fetch');
 const {createReader}=require('./high-school-collector-backoff.cjs');
 const {MAXPREPS,WASATCH_MAXPREPS,LEGIT_TEAMS,parseMaxPreps,parseLegitBox,mergeSchedules}=require('./high-school-lib/high-school-external');
@@ -92,13 +94,21 @@ function publishSchool(previous,current,now,onConflict){
   if(!previous||previous.mode!=='verified-seed'&&now.getTime()-Date.parse(previous.fetchedAt)>72*3600000)return null;
   return previous;
  }
- if(current.games.every(g=>g.bootstrap===true)&&previous?.games.some(g=>g.bootstrap!==true))
-   return publishSchool(previous,null,now);
+ if(current.games.every(g=>g.bootstrap===true)&&previous?.games.some(g=>g.bootstrap!==true)){
+   const retained=publishSchool(previous,null,now);
+   if(retained||current.schoolId!==palos.schoolId)return retained;
+   // The dated baseline can still be published after dynamic sources expire.
+   // The backend rejects an older source for an already imported schedule.
+   previous=null;
+ }
  if(previous?.games.some(isNotreDameFixture)&&(Date.parse(previous.fetchedAt)>=now.getTime()||
    current.games.every(row=>previous.games.includes(row))))return publishSchool(previous,null,now);
  ({previous,current}=reconcileNotreDame(previous,current,now,onConflict));
  const preserveFinal = (row, old) => {
   if(!old||old.state!=='post')return row;
+  // A reviewed bootstrap final cannot overwrite an enriched publication or
+  // acquire extra properties from an earlier run (the full seed is pinned).
+  if(row.schoolId===palos.schoolId&&row.bootstrap)return old;
   const retained = sameMaxPrepsGame(row, old) ? { ...old, id: row.id, opponent: row.opponent } : old;
   if(row.state==='pre')return retained;
   const officialUpgrade=isMediaUrl(old.sourceUrl)&&!isMediaUrl(row.sourceUrl)&&row.date===old.date&&row.schoolId===old.schoolId&&row.opponent===old.opponent;
@@ -162,7 +172,7 @@ function publishSchool(previous,current,now,onConflict){
   });
  for(const old of previous?.games||[])if(old.state==='post'&&!games.some(g=>same(g,old)))games.push(old);
  const mode=games.every(g=>g.bootstrap===true)?'verified-seed':'automatic';
- const result={...current,mode,fetchedAt:mode==='verified-seed'?SEED_VERIFIED_AT:now.toISOString(),games};
+ const result={...current,mode,fetchedAt:mode==='verified-seed'?seedVerifiedAt(current.schoolId):now.toISOString(),games};
  validateSnapshot({schemaVersion:1,league:LEAGUE,season:SEASON,generatedAt:now.toISOString(),schools:[result]},now);
  return result;
 }
@@ -171,7 +181,8 @@ async function defaultFetch(url){
  const result=await fetchOfficialSource(url,new URL(url).hostname,{timeoutMs:12000,maxBytes:3*1024*1024,contentTypes});
  return result.body.toString('utf8');
 }
-async function collect({now=new Date(),previous=null,fetchText=defaultFetch,postgameOnly=false,schoolIds}={}){
+async function collect({now=new Date(),previous=null,fetchText=defaultFetch,postgameOnly=false,schoolIds,
+ palosGamebookApproved=false,palosMaxPrepsApproved=false}={}){
  if(schoolIds!==undefined&&(!postgameOnly||!Array.isArray(schoolIds)||!schoolIds.length||schoolIds.length>3||
   new Set(schoolIds).size!==schoolIds.length||schoolIds.some(id=>!Object.hasOwn(SCHOOLS,id))))throw Error('invalid high school dispatch scope');
  const due=dueSchools(previous,now);
@@ -198,6 +209,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  const {read,cache,skipped,sourceBackoff}=createReader({previous,now,fetchText,onAccess:()=>accessed.add(activeSchool)});
  for(const [schoolId,school] of Object.entries(TRACKED_SCHOOLS)){
   activeSchool=schoolId;
+  const isPalos=schoolId===palos.schoolId;
+  if(isPalos&&now.getTime()<Date.parse(palos.verifiedAt))continue;
   const old=previous?.schools?.find(s=>s.schoolId===schoolId);let records=null;
   if(postgameOnly&&!selected.has(schoolId)){const retained=publishSchool(old,null,now);if(retained)schools.push(retained);continue;}
   const checks=postgameOnly?due.get(schoolId):undefined;
@@ -205,7 +218,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   let statsRead=false;
   const report=(source,status,message,games)=>{
    const cooldown=skipped.get(message);
-   if(onlyStats&&!cooldown&&['legitgm','nike-eybl','iolani','organizer','zhibo8-listing','hupu-listing'].includes(source)){
+   if((onlyStats||isPalos)&&!cooldown&&['maxpreps','gamebook','legitgm','nike-eybl','iolani','organizer','zhibo8-listing','hupu-listing'].includes(source)){
     // Shared URLs are read once, but each school actually examined the response.
     accessed.add(schoolId);
     if(status==='ok'||status==='pending')statsRead=true;
@@ -223,6 +236,10 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     records=mergeSchedules(seeds,calendar,{onConflict:message=>report('calendar-identity','warning',message)});
    }
    else if(schoolId==='notre-dame-prep-ny')records=await collectNotreDame(read,report);
+   else if(isPalos){
+    records=await palosSchedule({previous:old,read,report,verifyBoxes:!postgameOnly&&palosGamebookApproved===true});
+    report('verified-seed','ok','2026-12-27 reviewed varsity schedule',records.length);
+   }
    else if(school.adapter){records=parseSchoolSchedule(schoolId,await read(school.url));report('official','ok',null,records.length);}
    else if(school.seed){
     records=SEEDS.filter(r=>r.schoolId===schoolId||r.opponentSchoolId===schoolId).map(r=>({...r,bootstrap:true}));
@@ -234,11 +251,11 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   }catch(error){report('official','error',error.message);records=null;}
   const hasFinal=row=>row.state==='post'||old?.games?.some(g=>g.state==='post'&&g.schoolId===row.schoolId&&
    g.season===row.season&&g.id===row.id&&g.date===row.date&&g.opponent===row.opponent);
-  if(!onlyStats&&MAXPREPS[schoolId]){
+  if(!onlyStats&&MAXPREPS[schoolId]&&(!isPalos||palosMaxPrepsApproved===true)){
    try{
     // Never suppress a fallback when the school page failed or a score is
     // outstanding in the retained or freshly transcribed schedule.
-    const optional=!!records?.length&&![...records,...old?.games||[]].some(g=>
+    const optional=isPalos||!!records?.length&&![...records,...old?.games||[]].some(g=>
      g.schoolId===schoolId&&!g.scheduleStatus&&g.date<=today&&!hasFinal(g));
     const extra=parseMaxPreps(schoolId,await read(MAXPREPS[schoolId].url,{optional}),MAXPREPS[schoolId].url,{known:records||old?.games||[],now});
     if(extra.length){
@@ -429,7 +446,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     return result?.id===row.id?result:row;
    });
   }
-  const success=onlyStats?statsRead:!!records?.length;
+  const success=onlyStats||isPalos?statsRead:!!records?.length;
   if(accessed.has(schoolId))schoolChecks[schoolId]={attemptedAt:now.toISOString(),status:success?'ok':'source_error'};
   // Report a real check separately from the last verified publication.
   if(onlyStats&&JSON.stringify(records)===JSON.stringify(old.games))records=null;
@@ -462,7 +479,9 @@ async function main(){
  let previous=null;
  try{previous=JSON.parse(await fs.readFile(FILE,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
  const schoolIds=process.env.HIGH_SCHOOL_IDS?process.env.HIGH_SCHOOL_IDS.split(','):undefined;
- const snapshot=await collect({previous,postgameOnly:process.argv.includes('--postgame'),schoolIds});
+ const snapshot=await collect({previous,postgameOnly:process.argv.includes('--postgame'),schoolIds,
+  palosGamebookApproved:process.env.PALOS_VERDES_GAMEBOOK_APPROVED==='true',
+  palosMaxPrepsApproved:process.env.PALOS_VERDES_MAXPREPS_APPROVED==='true'});
  if(snapshot===previous){console.log('No high school postgame checks due; no source requests or publication.');return;}
  console.log(JSON.stringify({sources:snapshot.sources},null,2));
  await publishSnapshot(snapshot,{allowCheckpoints:process.argv.includes('--postgame')});
