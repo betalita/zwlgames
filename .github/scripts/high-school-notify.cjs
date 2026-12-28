@@ -1,6 +1,6 @@
 'use strict';
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-async function notifySnapshot({url,token,revision,generatedAt,fetchImpl=fetch,wait:pause=wait}){
+async function notifySnapshot({url,token,revision,generatedAt,snapshot,fetchImpl=fetch,wait:pause=wait}){
  if(!url||!token)return {skipped:true};
  let endpoint;try{endpoint=new URL(url);}catch{throw Error('invalid high school notification URL');}
  if(endpoint.protocol!=='https:'||endpoint.username||endpoint.password||endpoint.search||endpoint.hash||
@@ -8,15 +8,19 @@ async function notifySnapshot({url,token,revision,generatedAt,fetchImpl=fetch,wa
    !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/.test(generatedAt||'')||!Number.isFinite(Date.parse(generatedAt)))throw Error('invalid high school notification');
  // Snapshot loading can use two 12s reads before bounded database imports.
  // Keep the receipt deadline longer than that server-side work.
+ const checkpoint=snapshot?.generatedAt===generatedAt
+  ?require('./high-school-lib/high-school-checkpoint').checkpoint(snapshot):undefined;
+ const notification=JSON.stringify({revision,generatedAt,checkpoint});
  let retryDelay=null,failure=null;
  for(let attempt=0;attempt<3;attempt++){
   if(attempt)await pause(retryDelay??(attempt===1?5000:20000));
   try{
    const response=await fetchImpl(endpoint.href,{method:'POST',redirect:'error',signal:AbortSignal.timeout(45000),
-    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({revision,generatedAt})});
+    headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:notification});
    if([200,202].includes(response.status)){
     const body=await response.json();
-    if(body.ok===true&&(response.status===200||body.accepted===true))return {ok:true,pending:!!body.pending,attempts:attempt+1};
+    if(body.ok===true&&(response.status===200||body.accepted===true))return {ok:true,pending:!!body.pending,
+     ...(body.checkpoint===true?{checkpoint:true}:{}),attempts:attempt+1};
    }
    failure={kind:'http',status:response.status};
    if([400,401,403,404,409,422].includes(response.status))return {ok:false,reason:'rejected',attempts:attempt+1};
@@ -30,7 +34,8 @@ async function notifySnapshot({url,token,revision,generatedAt,fetchImpl=fetch,wa
 async function main(){
  const fs=require('node:fs/promises');const snapshot=JSON.parse(await fs.readFile('data/high-school-2026-27.json','utf8'));
  const result=await notifySnapshot({url:process.env.HIGH_SCHOOL_CALLBACK_URL,token:process.env.HIGH_SCHOOL_CALLBACK_TOKEN,
-  revision:process.env.HIGH_SCHOOL_SNAPSHOT_REVISION,generatedAt:snapshot.generatedAt});
+  revision:process.env.HIGH_SCHOOL_SNAPSHOT_REVISION,generatedAt:snapshot.generatedAt,
+  snapshot:process.env.HS_CHECKPOINT_DISABLED==='true'?undefined:snapshot});
  console.log(JSON.stringify(result));if(result.ok===false)process.exitCode=1;
 }
 module.exports={notifySnapshot};
