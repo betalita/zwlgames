@@ -105,6 +105,20 @@ test('Baylor has one school ID and keeps MaxPreps native ID only on its own URL'
   }
 });
 
+test('Baylor keeps the reviewed venue when a later school calendar omits the final',()=>{
+  const other={...home,id:'450fcb11e2e9b6543226bd8062edf39b',opponent:'BGA',date:'2026-12-18',
+    localTime:'19:30',schoolScore:55,opponentScore:57};
+  const retained={...baylor,id:home.id,sourceNativeId:bid};
+  for (const row of [baylor,retained]) {
+    const games=publish([row],[other],assert.fail);
+    const stored=games.find(g=>g.id===home.id);
+    assert.deepEqual(stored,{...retained,venue:'home',location:'Murfreesboro, TN'});
+    assert.deepEqual(publish(games,[other],assert.fail),games);
+  }
+  assert.deepEqual(publish(null,[other],assert.fail),[other]);
+  assert.deepEqual(publishSchool(entry([retained]),null,now).games,[retained]);
+});
+
 test('Peddie requires exact pre and final evidence, with no second game on either slate',()=>{
   assert.deepEqual(publish([placeholder],[peddie],assert.fail),[peddie]);
   assert.deepEqual(publish([peddie],[placeholder],assert.fail),[peddie]);

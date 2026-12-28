@@ -159,11 +159,13 @@ function reconcileReviewed(previous,current,now,onConflict) {
     }
   } else if (school==='providence-tn-varsity') {
     const rows=[...past,...fresh].filter(g=>g.id===ballfrog||g.id===baylor);
-    if (rows.some(baylorFinal)) resolve([baylor,ballfrog],'2026-11-20',baylorFinal,(group,old,incoming)=>{
+    if (rows.some(baylorFinal)) resolve([baylor,ballfrog],'2026-11-20',baylorFinal,group=>{
       const valid=group.filter(g=>group.every(row=>containsLines(g,row)));
       const best=valid.find(g=>g.sourceUrl===BALLFROG_URL && g.venue==='home')||valid.at(-1);
       if (!best) return;
-      const home=incoming.length && reviewedEvidence(archive,now,g=>g.id===ballfrog && g.sourceUrl===BALLFROG_URL &&
+      // The school calendar can drop completed games. The same checks
+      // apply to an already published final retained from the last run.
+      const home=reviewedEvidence(archive,now,g=>g.id===ballfrog && g.sourceUrl===BALLFROG_URL &&
         g.venue==='home' && baylorFinal(g));
       return {...best,id:ballfrog,...(best.sourceUrl===baylorUrl?{sourceNativeId:baylor}:{}),
         ...(home?{venue:home.venue,location:best.location||normalizeRecord(home).home.location}:{})};
