@@ -240,6 +240,21 @@ test('full schedule refresh retains previously announced Nike games during a fix
   assert.ok(result.sources.some(r=>r.schoolId===upcoming.schoolId&&r.source==='nike-eybl'&&r.status==='error'));
 });
 
+test('optional school, opponent and box sources share the existing bounded denial cooldown',async()=>{
+  const { schoolUrl,opponentUrl,grind }=require('./high-school-lib/high-school-supplements');
+  const { createReader }=require('./high-school-collector-backoff.cjs');
+  const urls=[schoolUrl,opponentUrl,...grind.map(g=>g.url)];
+  const calls=[];
+  const options={now,fetchText:async url=>{calls.push(url);throw Error('HTTP 429');},onAccess:()=>{}};
+  const reader=createReader(options);
+  for(const u of urls)await assert.rejects(reader.read(u,{optional:true}),/429/);
+  const held=createReader({...options,previous:reader,now:new Date(+now+60000)});
+  const details=detailBudget(held.read,held.cache,held.skipped);
+  for(const u of urls)await assert.rejects(details.supplement(u,{optional:true}),/cooldown/);
+  assert.deepEqual(calls,urls);
+  assert.equal(details.remaining,4);
+});
+
 test('urgent schools read first, shared fixtures advance once, published order stays stable',async()=>{
   const shared = {...prior, opponentSchoolId:'bella-vista',opponent:'CIA Bella Vista'};
   const pending = {...prior,id:'neprep-200',sourceNativeId:'neprep-200',schoolId:'notre-dame-prep-ny',

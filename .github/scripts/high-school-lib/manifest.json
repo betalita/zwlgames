@@ -2,7 +2,7 @@
   "high-school-roster.js": "5b0710cc19ff136bdfefce199c0e8903fa16ba007b71ade100a5e62d683104fc",
   "high-school-sources.js": "fb4194f426daa452a027b73192ac6546e0ed4443e2ecfc7a12f3938766f9c1ec",
   "high-school-schedule-seeds.js": "785dd87b4648e47871d5e49b4b417bfd84be8b99969283e6198e539dbb6c73a7",
-  "high-school-records.js": "698a3f7b65918f071ff38fd27b14d2aefc0c95cfd6b1af3e8baf7b7665f72935",
+  "high-school-records.js": "7ea1e3090f36b032f713f0c48b3bb841f3828def70ed7cf9baea7c7c1ef8d0a1",
   "high-school-snapshot.js": "cfb5525261a1bee40fb45dea4c74788122e5821b5430d6af3df453a9d2d47a40",
   "high-school-external.js": "32cee67d46ae758585949720a240a185434a864f4f00103455639a8ae0116839",
   "official-source-fetch.js": "8b9c339d6175f20da64c2a1234a8d8deb566932939b6867513217e7f463d5228",
@@ -22,5 +22,6 @@
   "high-school-gamebook.js": "950cb32ac347c0a1e4cf2db7ce63975387629b0547f94fb69c8d55517321f3df",
   "high-school-palos-verdes.js": "9c2858ef7522dbd9760023515f4ea83cc7577a5f979ebe734bc34fd9a7e753a9",
   "high-school-gamebook-detail.js": "d0d8c155477968af3a01cbcfbf681e7a1fc30f2b71f0539bfd7f221d4d7ef3a4",
-  "high-school-checkpoint.js": "003ce0da182b01c6c1f18d8d9ece5504c71f5dd9c7a6ce4b31c75b0617bde8e1"
+  "high-school-checkpoint.js": "003ce0da182b01c6c1f18d8d9ece5504c71f5dd9c7a6ce4b31c75b0617bde8e1",
+  "high-school-supplements.js": "215a9593cdc0d8ae5541b75a857b871249661e46611638e7a69faab68fa9a339"
 }

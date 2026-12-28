@@ -19,3 +19,21 @@ test('the score-only joint post cannot label statistics in a different fixture',
  const other={...corrected,evidence:undefined,id:'other-fixture',date:'2026-11-15',sourceUrl:'https://www.neprepbasketball.net/team/272487/games',players:[{playerId:'zhangziyi',stats:{PTS:'29'},statSources:{PTS:primary}}]};
  assert.throws(()=>normalizeRecord(other),/statistic|evidence|source/i);
 });
+
+test('Bella Vista schedule URL variants prove scores only and preserve independent player sources', () => {
+  const schedule = 'https://www.bellavistaathletics.com/basketball-schedules';
+  const record = { id:'bella-1', schoolId:'bella-vista', season:2027, date:'2026-11-23',
+    opponent:'Southeastern Prep', venue:'neutral', state:'post', schoolScore:87, opponentScore:86,
+    sourceUrl:'https://www.bellavistaathletics.com/boxscore/1' };
+  const player = { playerId:'zhangyuchen', stats:{ PTS:7 } };
+  for (const suffix of ['', '/', '?season=2026', '#eybl', '/?season=2026#eybl']) {
+    const sourceUrl = schedule + suffix;
+    const game = { ...record, sourceUrl };
+    assert.equal(normalizeRecord(game).home.score, '87');
+    assert.throws(() => normalizeRecord({ ...game, players:[player] }), /score-only/);
+    assert.throws(() => normalizeRecord({ ...game, players:[{ playerId:player.playerId, dnp:true, reason:'DNP' }] }), /score-only/);
+    assert.throws(() => normalizeRecord({ ...record, players:[{ ...player, statSources:{ PTS:sourceUrl } }] }), /score-only/);
+    const verified = normalizeRecord({ ...game, players:[{ ...player, statSources:{ PTS:record.sourceUrl } }] });
+    assert.equal(verified.players[0].statSources.PTS, record.sourceUrl);
+  }
+});

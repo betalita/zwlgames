@@ -21,6 +21,7 @@ const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./h
 const {needsIolani,collectIolani,shareIolaniFinals,url:iolaniUrl}=require('./high-school-lib/high-school-iolani');
 const {fillPrepSchedule}=require('./high-school-lib/high-school-result-sources');
 const {collectNashville}=require('./high-school-lib/high-school-nashville');
+const {collectSupplements}=require('./high-school-lib/high-school-supplements');
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const tournamentReports=new Map(Object.entries({
  'seed2027-wasatch-iolani-kahuku':require('./high-school-lib/kahuku-2026-report.json'),
@@ -224,8 +225,18 @@ async function defaultFetch(url){
  const result=await fetchOfficialSource(url,new URL(url).hostname,{timeoutMs:12000,maxBytes:3*1024*1024,contentTypes});
  return result.body.toString('utf8');
 }
+// The three registered public pages require no credentials. An explicit false
+// can pause one source independently without disabling the others.
+function supplementSettings(env={}){
+ const enabled=value=>value==null||value===''||/^true$/i.test(value);
+ return {
+  bellaVistaSchool:enabled(env.HS_BELLA_VISTA_SCHOOL_APPROVED),
+  grindSession:enabled(env.HS_GRIND_SESSION_APPROVED),
+  opponentSchedule:enabled(env.HS_OPPONENT_SCHEDULE_APPROVED),
+ };
+}
 async function collect({now=new Date(),previous=null,fetchText=defaultFetch,postgameOnly=false,schoolIds,
- palosGamebookApproved=false,palosMaxPrepsApproved=false}={}){
+ palosGamebookApproved=false,palosMaxPrepsApproved=false,supplements={}}={}){
  if(schoolIds!==undefined&&(!postgameOnly||!Array.isArray(schoolIds)||!schoolIds.length||schoolIds.length>3||
   new Set(schoolIds).size!==schoolIds.length||schoolIds.some(id=>!Object.hasOwn(SCHOOLS,id))))throw Error('invalid high school dispatch scope');
  const due=dueSchools(previous,now);
@@ -235,6 +246,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   g=>g.state!=='post'&&due.get(id).has(checkKey(g)))).slice(0,2);
  const selected=new Set([...urgent,...ready.filter(id=>!urgent.includes(id))].slice(0,3));
  if(postgameOnly&&!selected.size)return previous;
+ const enabledSupplements={...supplementSettings(),...supplements};
  // A full refresh also checks recent incomplete fixtures between postgame
  // checkpoints. Cheap postgame probes retain their no-work/no-request behavior.
  const mediaDue=postgameOnly?new Map(due):dueSchools(previous?{...previous,postgameChecks:{}}:null,now);
@@ -267,7 +279,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   let statsRead=false,completePrep=false;
   const report=(source,status,message,games)=>{
    const cooldown=skipped.get(message);
-   if((onlyStats||isPalos)&&!cooldown&&['maxpreps','gamebook','legitgm','nike-eybl','iolani','organizer','zhibo8-listing','hupu-listing'].includes(source)){
+   if((onlyStats||isPalos)&&!cooldown&&['maxpreps','gamebook','legitgm','nike-eybl','grind-session','iolani','organizer','zhibo8-listing','hupu-listing'].includes(source)){
     // Shared URLs are read once, but each school actually examined the response.
     accessed.add(schoolId);
     if(status==='ok'||status==='pending')statsRead=true;
@@ -389,6 +401,12 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   if(isProvidence)records=await collectNashville(records,old?.games,read,report,now,checks);
   records=await collectOrganizers(schoolId,records,old?.games,read,report,now,plan.scores);
   const details=detailBudget(read,cache,skipped);
+  if(LEGIT_TEAMS[schoolId]&&Object.values(enabledSupplements).some(flag=>flag===true)){
+   try{
+    records=await collectSupplements(schoolId,records,{read:details.supplement,now,due:checks,
+     report,previous:old,budget:details.remaining-1,enabled:enabledSupplements});
+   }catch(error){report('supplements','error',error.message);}
+  }
   // Only follow links from the registered team page. Bound work and require a
   // current known matchup, exact player name, final scores and consistent box.
   // An evening or unknown tipoff can put the last scheduled check on UTC day +8.
@@ -574,6 +592,7 @@ async function main(){
  try{previous=JSON.parse(await fs.readFile(FILE,'utf8'));}catch(error){if(error.code!=='ENOENT')throw error;}
  const schoolIds=process.env.HIGH_SCHOOL_IDS?process.env.HIGH_SCHOOL_IDS.split(','):undefined;
  const snapshot=await collect({previous,postgameOnly:process.argv.includes('--postgame'),schoolIds,
+  supplements:supplementSettings(process.env),
   palosGamebookApproved:process.env.PALOS_VERDES_GAMEBOOK_APPROVED==='true',
   palosMaxPrepsApproved:process.env.PALOS_VERDES_MAXPREPS_APPROVED==='true'});
  if(snapshot===previous){console.log('No high school postgame checks due; no source requests or publication.');return;}
@@ -583,5 +602,5 @@ async function main(){
  if(process.env.GITHUB_STEP_SUMMARY)await fs.appendFile(process.env.GITHUB_STEP_SUMMARY,
   snapshot.schools.map(s=>`${s.schoolId}: ${s.games.length} games; source checked ${s.fetchedAt}`).join('\n\n'));
 }
-module.exports={collect,publishSchool,publishSnapshot,dueSchools};
+module.exports={collect,publishSchool,publishSnapshot,dueSchools,supplementSettings};
 if(require.main===module)main().catch(error=>{console.error(error.message);process.exitCode=1;});

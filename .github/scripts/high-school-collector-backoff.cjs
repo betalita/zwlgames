@@ -7,7 +7,10 @@ const { LISTING, ZHIBO_ARCHIVE, HUPU_LISTINGS, DAILY_PAGES } = require('./high-s
 const feeds = new Map([[LISTING,'zhibo8'],[ZHIBO_ARCHIVE,'zhibo8-archive'],[HUPU_LISTINGS[0],'hupu-cba'],
   ...DAILY_PAGES.map((url,i)=>[url,i===0?'hupu-archive':'hupu-archive-'+(i+2)])]);
 const palos = require('./high-school-lib/high-school-palos-verdes');
+const supplements = require('./high-school-lib/high-school-supplements');
 const resources = new Map([
+  [supplements.schoolUrl,'bella-vista-eybl'], [supplements.opponentUrl,'opponent-paul-vi'],
+  ...supplements.grind.map(row => [row.url,row.id]),
   [palos.schedule,'maxpreps-palos-verdes'],[palos.pac,'gamebook-pac-shores'],[palos.flight,'gamebook-take-flight'],
   ...feeds,
   [require('./high-school-lib/high-school-nashville-fixtures').url,'nashville'],

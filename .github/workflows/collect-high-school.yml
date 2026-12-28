@@ -54,6 +54,9 @@ jobs:
         env:
           PALOS_VERDES_GAMEBOOK_APPROVED: ${{ github.repository == 'betalita/zwlgames' && vars.PALOS_VERDES_GAMEBOOK_APPROVED != 'false' && 'true' || 'false' }}
           PALOS_VERDES_MAXPREPS_APPROVED: ${{ github.repository == 'betalita/zwlgames' && vars.PALOS_VERDES_MAXPREPS_APPROVED != 'false' && 'true' || 'false' }}
+          HS_BELLA_VISTA_SCHOOL_APPROVED: ${{ github.repository == 'betalita/zwlgames' && (vars.HS_BELLA_VISTA_SCHOOL_APPROVED || 'true') || 'false' }}
+          HS_GRIND_SESSION_APPROVED: ${{ github.repository == 'betalita/zwlgames' && (vars.HS_GRIND_SESSION_APPROVED || 'true') || 'false' }}
+          HS_OPPONENT_SCHEDULE_APPROVED: ${{ github.repository == 'betalita/zwlgames' && (vars.HS_OPPONENT_SCHEDULE_APPROVED || 'true') || 'false' }}
           COLLECT_MODE: ${{ github.event.inputs.mode || (github.event_name == 'schedule' && github.event.schedule == '7,27,47 * * * *' && 'postgame') || 'full' }}
           HIGH_SCHOOL_IDS: ${{ github.event.inputs.school_ids || '' }}
         run: |

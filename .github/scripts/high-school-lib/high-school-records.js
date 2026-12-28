@@ -12,6 +12,11 @@ const { isNikeSource } = require('./high-school-nike');
 const extraHosts = ['nikeeyblscholastic.com', 'grindsession.com', 'grindsession.sportstrack.app',
   'www.maxpreps.com', 'legitgm.com', 'tssaasports.com', 'www.mshsaa.org', 'www.bellavistacollegeprep.com', 'www.neprepbasketball.net'];
 const BALLFROG_URL = 'https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100';
+const PAUL_VI_URL = 'https://www.paulvi.net/team-page?Team=223869&fromId=304717';
+// sourceUrl has already validated and normalized the host. Bella Vista's
+// schedule remains score-only regardless of trailing slashes, query or hash.
+const isScoreOnlySchedule = source => source === PAUL_VI_URL ||
+  /^https:\/\/www\.bellavistaathletics\.com\/basketball-schedules\/*(?:[?#]|$)/.test(source);
 // Reviewed media evidence is approved per article and school, not per domain.
 const verifiedMediaSources = new Map([
   ['https://m.zhibo8.com/news/web/nba/2026-11-13/6af68b22f283fnative.htm', 'bella-vista'],
@@ -69,7 +74,11 @@ function sourceUrl(value, schoolId, allowMedia = false, record) {
   const isNikeBoxScore = nikeFixture && record &&
     Object.entries(nikeFixture).every(([field, expected]) => record[field] === expected);
   const isNike = nikeFixture ? isNikeBoxScore : isNikeSource(url.href, record);
-  const isTournamentSource = isGamebookFixture(url.href, record) || reviewedTournamentSources.get(url.href)?.includes(schoolId) ||
+  const isOpponentSchedule = url.href === PAUL_VI_URL &&
+    schoolId === 'wasatch-national' && record?.season === 2027 && record.date === '2027-01-30' &&
+    record.id === 'pvi-2021271' && record.sourceNativeId === record.id && record.opponent === 'St. Paul VI' &&
+    !record.opponentSchoolId;
+  const isTournamentSource = isOpponentSchedule || isGamebookFixture(url.href, record) || reviewedTournamentSources.get(url.href)?.includes(schoolId) ||
     (url.href === nashville.url && nashville.isNashvilleFixture(record));
   if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' ||
       (!hosts.includes(url.hostname) && !isProvidenceFeed && !isNike && !isTournamentSource &&
@@ -140,6 +149,9 @@ function normalizeRecord(record) {
   if (typeof record.id !== 'string' || !/^[a-zA-Z0-9_-]{1,48}$/.test(record.id)) throw new Error('invalid stable game id');
   if (typeof record.opponent !== 'string' || !record.opponent.trim() || record.opponent.length > 120 || /[<>]/.test(record.opponent)) throw new Error('invalid opponent');
   const source = sourceUrl(record.sourceUrl, record.schoolId, Boolean(record.evidence), record);
+  if (isScoreOnlySchedule(source) && record.players?.some(row => row?.dnp ||
+      Object.keys(row?.stats || {}).some(k => !row.statSources?.[k])))
+    throw new Error('score-only schedule requires separate player evidence');
   const reviewed = reviewedResult(source);
   if (reviewed && Object.entries(reviewed).some(([key,value]) => record[key] !== value))
     throw new Error('reviewed result mismatch');
@@ -180,6 +192,7 @@ function normalizeRecord(record) {
         if(typeof row.statSources!=='object'||Array.isArray(row.statSources)||Object.keys(row.statSources).some(k=>!Object.hasOwn(stats,k)))throw Error('invalid statistic provenance');
         statSources=Object.fromEntries(Object.entries(row.statSources).map(([key,url])=>{
           const approved=sourceUrl(url,record.schoolId,Boolean(record.evidence),record);
+          if(isScoreOnlySchedule(approved))throw Error('score-only schedule cannot prove player statistics');
           if(reviewedResult(approved) && !(approved===source && isHupuUrl(approved) && record.evidence?.sourceUrl===approved))
             throw new Error('score-only source cannot prove player statistics');
           return [key,approved];
