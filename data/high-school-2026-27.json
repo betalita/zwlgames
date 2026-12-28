@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-28T01:07:39.783Z",
+  "generatedAt": "2026-12-28T03:12:12.105Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2744,13 +2744,6 @@
   "sources": [
     {
       "schoolId": "bella-vista",
-      "source": "school-ical",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
       "source": "iolani",
       "status": "error",
       "message": "Iolani season mismatch"
@@ -2792,211 +2785,20 @@
     },
     {
       "schoolId": "bella-vista",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 8
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "iolani",
-      "status": "error",
-      "message": "Iolani season mismatch"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 14
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "ok",
-      "message": null,
-      "games": 2
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 10
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "pending",
-      "message": "no individually dated current matchups",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "5 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Battle for Nashville",
-      "games": 1
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-11-11 transcription; source availability rechecked",
-      "games": 4
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "maxpreps",
-      "status": "pending",
-      "message": "no individually dated current matchups",
-      "games": 0
-    },
-    {
-      "schoolId": "veritas-national",
-      "source": "nike-eybl",
-      "status": "ok",
-      "message": null,
-      "games": 13
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "neprep",
-      "status": "ok",
-      "message": "exact Elmira prep squad; explicit Finals only",
-      "games": 32
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9159073",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9860994",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "publication",
-      "status": "warning",
-      "reason": "source_conflict",
-      "gameId": "neprep-9752685",
-      "message": "confirmed final score conflict"
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-12-27 reviewed varsity schedule",
-      "games": 26
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
-      "source": "maxpreps",
       "status": "ok",
       "message": null,
       "games": 1
     },
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "schoolId": "bella-vista",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://bbs.hupu.com/644869267.html"
     },
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
+      "schoolId": "bella-vista",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3085,8 +2887,8 @@
     "bella-vista:iolani-2026-game-30": {
       "startsAt": "2026-12-23 03:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-27T03:11:51.885Z",
-      "attempts": 10
+      "lastCheckedAt": "2026-12-28T03:12:12.105Z",
+      "attempts": 11
     },
     "wasatch-national:iolani-2026-game-32": {
       "startsAt": "2026-12-23 06:00:00",
@@ -3103,7 +2905,7 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-28T01:07:39.783Z",
+      "attemptedAt": "2026-12-28T03:12:12.105Z",
       "status": "ok"
     },
     "wasatch-national": {
