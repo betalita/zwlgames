@@ -17,8 +17,8 @@ function parseIolani(html, now) {
   if (links.length !== 1 || /\shref\s*=\s*["']([^"']+)["']/i.exec(links[0])?.[1] !== url)
     throw Error('Iolani canonical URL missing or mismatched');
   const titles = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)].map(m => plain(m[1]));
-  if (!titles.some(title => /^2026 BOYS TOURNAMENT SCHEDULE$/i.test(title)) ||
-      titles.some(title => /^\d{4} (BOYS|GIRLS) TOURNAMENT SCHEDULE$/i.test(title) && !/^2026 BOYS /i.test(title)))
+  const tournament = titles.filter(title => /^\d{4} (BOYS|GIRLS) TOURNAMENT (SCHEDULE|RESULTS)$/i.test(title));
+  if (tournament.length !== 1 || !/^2026 BOYS /i.test(tournament[0]))
     throw Error('Iolani season mismatch');
   const games = [], seen = new Set(), teams = new Set();
   let day;
@@ -33,6 +33,10 @@ function parseIolani(html, now) {
     seen.add(number);
     const time = plain(part).match(/^Game \d+ (1[012]|[1-9]):([0-5]\d) (am|pm) Home:/i);
     const cells = [...part.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi)].map(m=>plain(m[1]));
+    // Results append the awards after Game 32, using the same h3 markup
+    // as the score cells. Only the exact heading can end a complete box.
+    if (number === 32 && / RESULTS$/i.test(tournament[0]) &&
+        /^2026 Boys Champion:$/i.test(cells[4])) cells.length = 4;
     if (!time || cells.length!==4 || !plain(part).includes('Visitor:')) throw Error('invalid Iolani matchup');
     const [home,a,away,b] = cells;
     if (number<=8) {
@@ -72,7 +76,9 @@ async function collectIolani(id, current, previous, read, report, now, due, onBr
   if (![...tracked.values()].includes(id)) return current;
   const saved = (previous||[]).filter(g=>g.sourceUrl===url);
   let rows = saved;
-  if (!current?.length && !due && now>=new Date('2027-01-01')) return current;
+  // The saved bracket is useful to merge into another fresh source, but
+  // cannot itself renew a school whose other sources all failed.
+  if (!current?.length && !needsIolani(id, previous, now, due)) return current;
   if (needsIolani(id, previous, now, due)) {
     try {
       const bracket = parseIolani(await read(url),now);

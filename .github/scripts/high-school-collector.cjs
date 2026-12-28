@@ -45,7 +45,7 @@ const same=(a,b)=>a.id===b.id||sameMaxPrepsGame(a,b)||
  !isNotreDameFixture(a)&&!isNotreDameFixture(b)&&
  a.schoolId===b.schoolId&&a.date===b.date&&a.opponent.toLowerCase()===b.opponent.toLowerCase()&&
  (!maxPrepsGame(a)||!maxPrepsGame(b)||maxPrepsGame(a)===maxPrepsGame(b));
-const checkKey=r=>`${r.schoolId}:${r.id}`;
+const {checkKey,classifyGap,stillNeedsData,planSources,detailBudget,nikeReviews}=require('./high-school-collector-plan.cjs');
 function timing(record,previous){
  const g=normalizeRecord(record),old=previous?.postgameChecks?.[checkKey(record)];
  return {...g,...highSchoolTiming(g),starts_at:g.startsAt,players:g.players.filter(p=>!isInactiveHighSchoolPlayer(p.playerId)),
@@ -65,14 +65,20 @@ function dueSchools(previous,now=new Date()){
  }
  return due;
 }
-function statsOnly(entry,checks,now){
+function statsOnly(entry,checks,now,checkpoints){
  // A partial check cannot confirm the absence of a fixture. Notre Dame
  // needs both pages to reconcile native ids and withdrawn games.
- if(!checks?.size||entry?.mode!=='automatic'||entry.schoolId==='notre-dame-prep-ny'||
+ if(!checks?.size||entry?.mode!=='automatic'||
     !(Date.parse(entry.fetchedAt)>now.getTime()-86400000))return false;
  for(const row of entry.games){
-  if(checks.has(checkKey(row))&&(row.state!=='post'||row.scheduleStatus||isMediaUrl(row.sourceUrl)||
-     row.sourceUrl?.startsWith('https://www.maxpreps.com/')))return false;
+  const key=checkKey(row);
+  if(checks.has(key)){
+   if(row.state!=='post'||row.scheduleStatus||isMediaUrl(row.sourceUrl)||isNotreDameFixture(row))return false;
+   // These score feeds have no player data. Keep the initial confirmation
+   // and full-discovery passes, plus the exact alias and stale-data checks.
+   if((row.schoolId==='notre-dame-prep-ny'||row.sourceUrl?.startsWith('https://www.maxpreps.com/'))&&
+      !(checkpoints?.[key]?.attempts>=2))return false;
+  }
   // A second game may have started since the last publication and need
   // its own source even if it has not yet reached the next checkpoint.
   if(row.state==='pre'&&!row.scheduleStatus&&row.date<=day(now)&&row.date>=day(now.getTime()-8*86400000)){
@@ -83,11 +89,33 @@ function statsOnly(entry,checks,now){
  }
  return true;
 }
-function boxLinks(html,attempts){
+function boxLinks(html,attempts,limit,pending){
  const links=[...new Set([...html.matchAll(/href="(\/stats\/game\/[a-f0-9-]{36})(?:\/print)?"/gi)].map(m=>m[1]))];
+ // Only reuse a direct game URL if this fresh team page still links it.
+ // Never spend the last slot on a report for a different known game.
+ const direct=links.filter(link=>pending.some(g=>g.sourceUrl==='https://legitgm.com'+link+'/print'));
+ const directOnly=pending.every(g=>g.sourceUrl?.startsWith('https://legitgm.com/stats/game/'));
+ const choices=directOnly?direct:links;
+ if(limit<4||directOnly||direct.length){
+  if(!choices.length)return [];
+  const offset=attempts*limit%choices.length;
+  const rotated=[...choices.slice(offset),...choices.slice(0,offset)];
+  const pinned=direct.length<limit?direct:[];
+  return [...new Set([...pinned,...rotated])].slice(0,limit);
+ }
  if(links.length<=4||!attempts)return links.slice(0,4);
  const rest=links.slice(2),offset=attempts*2%rest.length;
  return [...links.slice(0,2),rest[offset],rest[(offset+1)%rest.length]];
+}
+const upgradesMedia=(old,row)=>isMediaUrl(old.sourceUrl)&&!isMediaUrl(row.sourceUrl)&&
+ row.date===old.date&&row.schoolId===old.schoolId&&row.opponent===old.opponent;
+function playerConflict(old,row){
+ for(const player of row.players||[]){
+  const prior=old.players?.find(p=>p.playerId===player.playerId);
+  if(prior&&(prior.stats&&player.dnp||prior.dnp&&player.stats))return 'DNP/ready statistics conflict';
+  if(prior?.stats&&player.stats&&Object.entries(player.stats).some(([k,v])=>prior.stats[k]!=null&&String(prior.stats[k])!==String(v)))
+   return 'confirmed player statistics conflict';
+ }
 }
 function publishSchool(previous,current,now,onConflict){
  if(!current){
@@ -111,7 +139,7 @@ function publishSchool(previous,current,now,onConflict){
   if(row.schoolId===palos.schoolId&&row.bootstrap)return old;
   const retained = sameMaxPrepsGame(row, old) ? { ...old, id: row.id, opponent: row.opponent } : old;
   if(row.state==='pre')return retained;
-  const officialUpgrade=isMediaUrl(old.sourceUrl)&&!isMediaUrl(row.sourceUrl)&&row.date===old.date&&row.schoolId===old.schoolId&&row.opponent===old.opponent;
+  const officialUpgrade=upgradesMedia(old,row);
   const conflict=message=>{
    if(!onConflict)throw new Error(message);
    onConflict(row,message);
@@ -127,6 +155,8 @@ function publishSchool(previous,current,now,onConflict){
   if(officialUpgrade&&(!old.evidence||row.players?.length))return row;
   if(old.evidence&&!row.players?.length&&old.date===row.date&&old.opponent===row.opponent)
    return {...row,players:old.players,evidence:old.evidence};
+  const disagreement=playerConflict(old,row);
+  if(disagreement)return conflict(disagreement);
   // Full rebuilds may independently rediscover a different article.
   // Merge official fields first, then replay only the new article against
   // the retained one so no field outlives its proof.
@@ -135,8 +165,6 @@ function publishSchool(previous,current,now,onConflict){
   const players=new Map((old.players||[]).map(p=>[p.playerId,p]));
   for(const player of row.players||[]){
    const prior=players.get(player.playerId);
-   if(prior&&(prior.stats&&player.dnp||prior.dnp&&player.stats))return conflict('DNP/ready statistics conflict');
-   if(prior?.stats&&player.stats&&Object.entries(player.stats).some(([k,v])=>prior.stats[k]!=null&&String(prior.stats[k])!==String(v)))return conflict('confirmed player statistics conflict');
    if(!compareReports){
     players.set(player.playerId,prior?.stats&&player.stats?{...prior,...player,stats:{...prior.stats,...player.stats}}:player);
     continue;
@@ -194,12 +222,13 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  if(postgameOnly&&!selected.size)return previous;
  // A full refresh also checks recent incomplete fixtures between postgame
  // checkpoints. Cheap postgame probes retain their no-work/no-request behavior.
- const mediaDue=postgameOnly?due:dueSchools(previous?{...previous,postgameChecks:{}}:null,now);
+ const mediaDue=postgameOnly?new Map(due):dueSchools(previous?{...previous,postgameChecks:{}}:null,now);
  const sources=[],schools=[],today=day(now);
  // One shared older page per run, even when several schools have gaps.
  const dailyPage=postgameOnly||!previous?DAILY_ARCHIVE:DAILY_PAGES[Math.floor(+now/43200000)%DAILY_PAGES.length];
  let mediaReads=0;
  let nikeFixtures,iolaniBracket;
+ const reviews=nikeReviews(previous,now);
  const previousNikeRecords=trackedEntries(previous).flatMap(entry=>entry.games);
 
  const postgameChecks={...(previous?.postgameChecks||{})};
@@ -207,15 +236,20 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   Object.hasOwn(TRACKED_SCHOOLS,id)&&now.getTime()-Date.parse(check.attemptedAt)<72*3600000));
  const accessed=new Set();let activeSchool=null;
  const {read,cache,skipped,sourceBackoff}=createReader({previous,now,fetchText,onAccess:()=>accessed.add(activeSchool)});
- for(const [schoolId,school] of Object.entries(TRACKED_SCHOOLS)){
+ // Fetch in deadline/score order but publish in stable roster order.
+ const roster=Object.keys(TRACKED_SCHOOLS);
+ const work=postgameOnly?[...new Set([...selected,...roster])]:roster;
+ for(const schoolId of work){
+  const school=TRACKED_SCHOOLS[schoolId];
   activeSchool=schoolId;
   const isPalos=schoolId===palos.schoolId;
   if(isPalos&&now.getTime()<Date.parse(palos.verifiedAt))continue;
   const old=previous?.schools?.find(s=>s.schoolId===schoolId);let records=null;
   if(postgameOnly&&!selected.has(schoolId)){const retained=publishSchool(old,null,now);if(retained)schools.push(retained);continue;}
   const checks=postgameOnly?due.get(schoolId):undefined;
-  const onlyStats=statsOnly(old,checks,now);
-  let statsRead=false;
+  const onlyStats=statsOnly(old,checks,now,previous?.postgameChecks);
+  const plan=planSources(old,checks,previous?.postgameChecks,now);
+  let statsRead=false,completePrep=false;
   const report=(source,status,message,games)=>{
    const cooldown=skipped.get(message);
    if((onlyStats||isPalos)&&!cooldown&&['maxpreps','gamebook','legitgm','nike-eybl','iolani','organizer','zhibo8-listing','hupu-listing'].includes(source)){
@@ -227,7 +261,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   };
   // The independent organizer and school hosts can overlap. The same cached
   // promise (including a rejection) is consumed and reported by collectIolani.
-  if(needsIolani(schoolId,old?.games,now,checks))read(iolaniUrl).catch(()=>{});
+  if(needsIolani(schoolId,old?.games,now,plan.scores))read(iolaniUrl).catch(()=>{});
   try{
    if(onlyStats)records=old.games.slice();
    else if(schoolId==='bella-vista'){
@@ -235,7 +269,10 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     const seeds=SEEDS.filter(r=>r.schoolId===schoolId||r.opponentSchoolId===schoolId).map(r=>({...r,bootstrap:true}));
     records=mergeSchedules(seeds,calendar,{onConflict:message=>report('calendar-identity','warning',message)});
    }
-   else if(schoolId==='notre-dame-prep-ny')records=await collectNotreDame(read,report);
+   else if(schoolId==='notre-dame-prep-ny'){
+    records=await collectNotreDame(read,report);
+    completePrep=true;
+   }
    else if(isPalos){
     records=await palosSchedule({previous:old,read,report,verifyBoxes:!postgameOnly&&palosGamebookApproved===true});
     report('verified-seed','ok','2026-12-27 reviewed varsity schedule',records.length);
@@ -272,7 +309,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   }
   if(!postgameOnly)records=await fillPrepSchedule(schoolId,records,old?.games,read,report);
   // Discover the bracket before MaxPreps/LegitGM try to match the fixture.
-  records=await collectIolani(schoolId,records,old?.games,read,report,now,checks,
+  records=await collectIolani(schoolId,records,old?.games,read,report,now,plan.scores,
    bracket=>{iolaniBracket=bracket;});
   // Supplements only confirm finals for a unique, previously identified fixture.
   const isProvidence=schoolId==='providence-tn-varsity';
@@ -307,6 +344,36 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report(provider,'ok',`${confirmed.tipoffs||0} exact varsity tipoffs enriched`,confirmed.updated);
    }catch(error){report(provider,'error',error.message);}
   }
+  // Prefer the official event and box over blind team-page detail reads.
+  let nikeUnavailable=false;
+  if(LEGIT_TEAMS[schoolId]&&plan.nike){
+   try{
+    const input=await read(NIKE_FIXTURES);
+    nikeFixtures ||= parseNikeFixtures(input);
+    const boxes=new Map();
+    records=await collectNike(schoolId,records||old?.games||[],previousNikeRecords,nikeFixtures,read,
+     {now,due:checks,shouldReadBox:reviews.shouldReadBox,onBoxRead:(game,row)=>boxes.set(row,game),onWarning:message=>report('nike-eybl','warning',message)});
+    // A box rejected at publication cannot close the fallback paths. Use
+    // the last trusted line to check those sources for compatible additions.
+    if(boxes.size)records=records.map(row=>{
+     const game=boxes.get(row);
+     if(!game)return row;
+     const prior=plan.saved.get(checkKey(row));
+     const message=prior?.state==='post'&&!upgradesMedia(prior,row)&&playerConflict(prior,row);
+     if(message){
+      sources.push({schoolId,source:'publication',status:'warning',reason:'source_conflict',gameId:row.id,message});
+      return prior;
+     }
+     if(!row.evidence)reviews.onBoxRead(game,row);
+     return row;
+    });
+    const count=records.filter(row=>row.sourceNativeId?.startsWith('nike-')).length;
+    report('nike-eybl',count?'ok':'pending',null,count);
+   }catch(error){nikeUnavailable=true;report('nike-eybl','error',error.message);}
+  }
+  if(isProvidence)records=await collectNashville(records,old?.games,read,report,now,checks);
+  records=await collectOrganizers(schoolId,records,old?.games,read,report,now,plan.scores);
+  const details=detailBudget(read,cache,skipped);
   // Only follow links from the registered team page. Bound work and require a
   // current known matchup, exact player name, final scores and consistent box.
   // An evening or unknown tipoff can put the last scheduled check on UTC day +8.
@@ -316,12 +383,16 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   const boxSlate=records?.length?records:postgameOnly&&old?.mode==='automatic'&&
    Date.parse(old.fetchedAt)>now.getTime()-72*3600000?old.games.slice():null;
   const pending=LEGIT_TEAMS[schoolId]&&boxSlate?.filter(r=>r.schoolId===schoolId&&
-   (due.get(schoolId)?.has(checkKey(r))||!postgameOnly&&r.date>=recent)&&canCheck(r));
+   (due.get(schoolId)?.has(checkKey(r))||!postgameOnly&&r.date>=recent)&&canCheck(r)&&stillNeedsData(r,plan.saved));
   if(pending?.length){
    try{
     const teamUrl=`https://legitgm.com/stats/team?team=${LEGIT_TEAMS[schoolId].id}`;
     const body=await read(teamUrl,{optional:pending.every(hasFinal)});
-    const links=boxLinks(body,checks?Math.min(...[...checks].map(key=>previous?.postgameChecks?.[key]?.attempts||0)):0);
+    const attempts=checks?Math.min(...[...checks].map(key=>previous?.postgameChecks?.[key]?.attempts||0)):0;
+    // Keep broad discovery for missing scores and absent players. Once a
+    // partial line has been checked twice, rotate two reports per probe.
+    const partial=pending.every(row=>classifyGap(row).kind==='fields');
+    const links=boxLinks(body,attempts,Math.min(details.remaining,partial&&attempts>=2?2:4),pending);
     let matched=0;
     for(const link of links){
      const url='https://legitgm.com'+link+'/print';
@@ -342,21 +413,12 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     report('legitgm',matched?'ok':'pending',matched?null:'no verified current matchup/player statistics found',matched);
    }catch(error){report('legitgm','error',error.message);}
   }
-  if(LEGIT_TEAMS[schoolId]&&(!postgameOnly||due.has(schoolId))){
-   try{
-    const input=await read(NIKE_FIXTURES);
-    nikeFixtures ||= parseNikeFixtures(input);
-    records=await collectNike(schoolId,records||old?.games||[],previousNikeRecords,nikeFixtures,read,
-     {now,due:postgameOnly?due.get(schoolId):undefined,onWarning:message=>report('nike-eybl','warning',message)});
-    const count=records.filter(row=>row.sourceNativeId?.startsWith('nike-')).length;
-    report('nike-eybl',count?'ok':'pending',null,count);
-   }catch(error){report('nike-eybl','error',error.message);}
-  }
-  if(isProvidence)records=await collectNashville(records,old?.games,read,report,now,checks);
-  records=await collectOrganizers(schoolId,records,old?.games,read,report,now,postgameOnly?due.get(schoolId):undefined);
-  // A targeted probe is not an authoritative replacement for the season.
-  if(postgameOnly&&records?.length&&old){
-   const missing=old.games.filter(g=>g.state==='pre'&&!records.some(r=>same(r,g)||
+  // A targeted probe or an unavailable fixture feed is not an
+  // authoritative replacement for its previously announced schedule.
+  const failedFeed=nikeUnavailable&&records?.some(row=>!row.bootstrap);
+  if((postgameOnly||failedFeed)&&records?.length&&old){
+   const missing=old.games.filter(g=>(postgameOnly||g.sourceUrl===NIKE_FIXTURES)&&
+    g.state==='pre'&&!records.some(r=>same(r,g)||
     r.date===g.date&&r.schoolId===g.schoolId&&r.opponentSchoolId&&r.opponentSchoolId===g.opponentSchoolId));
    records=[...records,...missing];
    // A rebuilt seed shares its ID with the verified Nike fixture. Preserve
@@ -374,7 +436,13 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
   }
   // Media may only supplement an already known exact fixture. A single cached
   // listing is shared across every due school; only followed articles are read.
+  // A verified box or DNP in this very run closes the fallback path.
   if(mediaDue.has(schoolId)){
+   const needed=new Set(mediaDue.get(schoolId));
+   for(const row of records||[])if(needed.has(checkKey(row))&&!stillNeedsData(row,plan.saved))needed.delete(checkKey(row));
+   mediaDue.set(schoolId,needed);
+  }
+  if(mediaDue.get(schoolId)?.size){
    try{
     const baseRecords=records?.length?records:old?.games;
     if(baseRecords?.length){
@@ -447,7 +515,10 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
    });
   }
   const success=onlyStats||isPalos?statsRead:!!records?.length;
-  if(accessed.has(schoolId))schoolChecks[schoolId]={attemptedAt:now.toISOString(),status:success?'ok':'source_error'};
+  // A media update can legitimately refresh fetchedAt, even if neither
+  // NEPrep page was read. Such an update cannot withdraw upcoming games.
+  if(accessed.has(schoolId))schoolChecks[schoolId]={attemptedAt:now.toISOString(),status:success?'ok':'source_error',
+   ...(schoolId==='notre-dame-prep-ny'&&!completePrep&&success?{partialSchedule:true}:{})};
   // Report a real check separately from the last verified publication.
   if(onlyStats&&JSON.stringify(records)===JSON.stringify(old.games))records=null;
   try{
@@ -456,15 +527,21 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
    if(entry)schools.push(entry);
   }catch(error){report('publication','error',error.message);const entry=publishSchool(old,null,now);if(entry)schools.push(entry);}
   for(const record of old?.games||[])if(accessed.has(schoolId)&&due.get(schoolId)?.has(checkKey(record))){
-   const g=normalizeRecord(record),last=postgameChecks[checkKey(record)];postgameChecks[checkKey(record)]={startsAt:g.startsAt,sourceDate:record.date,lastCheckedAt:now.toISOString(),attempts:Math.min((last?.startsAt===g.startsAt?last.attempts||0:0)+1,100)};
+   // Both schools may carry the same canonical game. Charge this round
+   // against the previous publication once, irrespective of school order.
+   const g=normalizeRecord(record),key=checkKey(record),last=previous?.postgameChecks?.[key];
+   postgameChecks[key]={startsAt:g.startsAt,sourceDate:record.date,lastCheckedAt:now.toISOString(),
+    attempts:Math.min((last?.startsAt===g.startsAt&&last.sourceDate===record.date?last.attempts||0:0)+1,100)};
   }
  }
+ if(postgameOnly)schools.sort((a,b)=>roster.indexOf(a.schoolId)-roster.indexOf(b.schoolId));
  if(postgameOnly&&iolaniBracket)shareIolaniFinals(iolaniBracket,schools,selected,schoolChecks,sources,now);
  reconcileNotreDameChecks(schools,postgameChecks,now,previous);
  for(const [key,check]of Object.entries(postgameChecks))
   if(!Object.hasOwn(TRACKED_SCHOOLS,key.split(':')[0])||now.getTime()-Date.parse(check.lastCheckedAt)>8*86400000)delete postgameChecks[key];
  const result={schemaVersion:1,league:LEAGUE,season:SEASON,generatedAt:now.toISOString(),schools,sources,postgameChecks,schoolChecks};
  if(Object.keys(sourceBackoff).length)result.sourceBackoff=sourceBackoff;
+ if(Object.keys(reviews.boxReviews).length)result.boxReviews=reviews.boxReviews;
  validateSnapshot(result,now);return result;
 }
 async function publishSnapshot(snapshot,{file=FILE,now=new Date(),allowCheckpoints=false}={}){

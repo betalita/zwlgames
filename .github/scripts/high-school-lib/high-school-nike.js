@@ -125,7 +125,9 @@ function parseNikeBox(input, fixture) {
   return players;
 }
 
-async function collectNike(schoolId, current, previous, fixtures, read, { now, due, onWarning = () => {} }) {
+async function collectNike(schoolId, current, previous, fixtures, read, {
+  now, due, onWarning = () => {}, shouldReadBox = () => true, onBoxRead = () => {},
+}) {
   if (!Object.hasOwn(SCHOOLS, schoolId)) return current;
   const records = new Map(current.map(row => [row.id, row]));
   const known = new Map([...previous, ...current].filter(row => Object.hasOwn(SCHOOLS, row.schoolId))
@@ -206,12 +208,13 @@ async function collectNike(schoolId, current, previous, fixtures, read, { now, d
       candidate.schoolScore = own.score;
       candidate.opponentScore = rival.score;
       candidate.players = [];
-      if (game.hasBox && game.date >= recentFrom && boxes < 4) {
+      if (game.hasBox && game.date >= recentFrom && boxes < 4 && shouldReadBox(match, game)) {
         boxes++;
         try {
           const source = NIKE_BOX_PREFIX + game.id;
           candidate.players = parseNikeBox(await read(source), game);
           candidate.sourceUrl = source;
+          onBoxRead(game, candidate);
         } catch (error) { onWarning(error.message); }
       }
     }
