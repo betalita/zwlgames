@@ -14,7 +14,7 @@ const {collectNotreDame}=require('./high-school-lib/high-school-neprep');
 const {reconcileNotreDame,isNotreDameFixture,reconcileNotreDameChecks}=require('./high-school-lib/high-school-notre-dame');
 const {normalizeRecord,gameTime}=require('./high-school-lib/high-school-records');
 const {recoverHighSchoolDeadline,highSchoolTiming}=require('./high-school-lib/high-school-postgame');
-const {inspectMediaResult,isMediaUrl}=require('./high-school-lib/high-school-media-evidence');
+const {inspectMediaResult,isMediaUrl,dailyFinalDay,DAILY_AUTHOR}=require('./high-school-lib/high-school-media-evidence');
 const {DAILY_PAGES,ZHIBO_ARCHIVE,DAILY_ARCHIVE,LISTING,HUPU_LISTINGS,parseMediaListing,parseMediaPage}=require('./high-school-media.cjs');
 const {BALLFROG_URL,prepUrl,parseBallfrog,parsePrepFinals,applyFinals}=require('./high-school-lib/high-school-result-sources');
 const {NIKE_FIXTURES,NIKE_BOX_PREFIX,parseNikeFixtures,collectNike}=require('./high-school-lib/high-school-nike');
@@ -153,6 +153,21 @@ function publishSchool(previous,current,now,onConflict){
    return {...row,evidence:undefined};
   }
   if(officialUpgrade&&(!old.evidence||row.players?.length))return row;
+  // An official tipoff can place a previously date-only roundup before the
+  // game. Keep the final and any independently verified statistics.
+  if(old.evidence?.publisher===DAILY_AUTHOR&&old.date===row.date&&old.opponent===row.opponent&&
+     dailyFinalDay(old)&&!dailyFinalDay(row)&&
+     !isMediaUrl(row.sourceUrl)&&!inspectMediaResult(old.evidence,[{...row,players:[],evidence:undefined}],now).result){
+   onConflict?.(row,'daily report no longer matches verified fixture');
+   const players=(old.players||[]).flatMap(player=>{
+    if(!player.stats)return [player];
+    const fields=Object.keys(player.stats).filter(k=>!isMediaUrl(player.statSources?.[k]||old.sourceUrl));
+    if(!fields.length)return [];
+    return [{...player,stats:Object.fromEntries(fields.map(k=>[k,player.stats[k]])),
+     statSources:Object.fromEntries(fields.map(k=>[k,player.statSources?.[k]||old.sourceUrl]))}];
+   });
+   old={...old,players,evidence:undefined};
+  }
   if(old.evidence&&!row.players?.length&&old.date===row.date&&old.opponent===row.opponent)
    return {...row,players:old.players,evidence:old.evidence};
   const disagreement=playerConflict(old,row);
@@ -448,10 +463,12 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     if(baseRecords?.length){
      const members=HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===schoolId);
      const names=members.flatMap(p=>[p.name,p.englishName,...(p.aliases||[])]);
-     const dates=new Set(baseRecords.filter(r=>r.localTime&&mediaDue.get(schoolId).has(checkKey(r))).map(r=>gameTime(r).dateKey));
+     const mediaTargets=baseRecords.filter(r=>mediaDue.get(schoolId).has(checkKey(r)));
+     const knownDates=new Set(mediaTargets.filter(r=>r.localTime).map(r=>gameTime(r).dateKey));
+     const dates=new Set([...knownDates,...mediaTargets.filter(r=>!r.localTime).map(r=>dailyFinalDay(r)).filter(Boolean)]);
      const feeds=[LISTING,...HUPU_LISTINGS];
      // The longer index is shared by the twice-daily full runs only.
-     if(!postgameOnly&&dates.size)feeds.push(ZHIBO_ARCHIVE);
+     if(!postgameOnly&&knownDates.size)feeds.push(ZHIBO_ARCHIVE);
      if(baseRecords.some(r=>r.id.includes('iolani')&&mediaDue.get(schoolId).has(checkKey(r)))||
        !postgameOnly&&[...dates].some(date=>date<today))feeds.push(dailyPage);
      const listings=await Promise.allSettled(feeds.map(async listing=>({listing,
@@ -476,7 +493,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
       if(!cache.has(link.url)&&mediaReads>=(postgameOnly?6:HIGH_SCHOOL_PLAYERS.length))break;
       if(!cache.has(link.url))mediaReads++;
       try{
-       const evidence=parseMediaPage(await read(link.url),link.url);
+       const evidence=parseMediaPage(await read(link.url),link.url,names);
        const inspection=evidence?inspectMediaResult(evidence,baseRecords,now):{result:null,reason:'article_parse_failed'};
        if(!inspection.result){
         const {reason,candidate,storedScore,reportedScore}=inspection;

@@ -48,7 +48,7 @@ function parseMediaListing(html,names,listing=LISTING,days){
  }
  return [...result.values()].slice(0,12);
 }
-function parseHupuPage(input,sourceUrl){
+function parseHupuPage(input,sourceUrl,names){
  const script=/<script\b(?=[^>]*\bid=["']__NEXT_DATA__["'])[^>]*>([\s\S]*?)<\/script>/i.exec(input);
  if(!script)return null;
  let thread;
@@ -66,6 +66,9 @@ function parseHupuPage(input,sourceUrl){
  if(thread.authorId===DAILY_AUTHOR){
   const sections=[];
   for(let i=0;i+3<paragraphs.length;i++){
+   // A long roundup may cover many schools. Keep every matching section
+   // together so duplicated or contradictory rows still reach validation.
+   if(names?.length&&!names.includes(paragraphs[i].split(/[（(]/,1)[0].trim()))continue;
    if(/^[^（(]+[（(]美高/.test(paragraphs[i])&&/^对手[：:]/.test(paragraphs[i+1])&&
       /^赛果[：:]/.test(paragraphs[i+2])&&/^数据[：:]/.test(paragraphs[i+3]))sections.push(...paragraphs.slice(i,i+4));
   }
@@ -76,8 +79,8 @@ function parseHupuPage(input,sourceUrl){
  return {sourceUrl,title,publishedAt:instant.toISOString(),paragraphs,publisher:thread.authorId,board:thread.fid,
   bodyHash:createHash('sha256').update(paragraphs.join('\n')).digest('hex')};
 }
-function parseMediaPage(input,sourceUrl){
- if(isHupuUrl(sourceUrl))return parseHupuPage(String(input),sourceUrl);
+function parseMediaPage(input,sourceUrl,names){
+ if(isHupuUrl(sourceUrl))return parseHupuPage(String(input),sourceUrl,names);
  if(!isMediaUrl(sourceUrl))return null;
  const html=String(input).replace(/<script\b[^>]*>[\s\S]*?<\/script>|<style\b[^>]*>[\s\S]*?<\/style>/gi,'');
  const title=plain(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i.exec(html)?.[1]||'');

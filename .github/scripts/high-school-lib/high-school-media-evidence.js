@@ -3,6 +3,8 @@ const {createHash}=require('node:crypto');
 const {SCHOOLS,KNOWN_HIGH_SCHOOL_PLAYERS,SEASON}=require('./high-school-roster');
 const EXTRA_SCHOOLS={'palos-verdes-varsity':['Palos Verdes','Palos Verdes Sea Kings'],'wasatch-national':['瓦萨奇学院'],'bella-vista':['贝拉维斯塔预科学院','CIA Bella Vista'],'notre-dame-prep-ny':['Notre Dame Prep']};
 const HUPU_SCHOOLS={'bella-vista':['Bella Vista'],'veritas-national':['Veritas Academy'],
+ 'providence-tn-varsity':['Providence Christian Academy','普罗维登斯基督学院'],
+ 'notre-dame-prep-ny':['纽约诺特丹预科','Notre Dame Prep (NY)'],
  'wasatch-national':['Wasatch Academy','瓦萨奇学院']};
 // Aliases are reviewed against registered fixtures and the corresponding reports.
 const OPPONENT_ALIASES={'Rolling Hills Prep':['若灵山预备学校'],'Elite Sports Academy':['精英体育学院'],'One Way Basketball Institute (FL)':['One Way Academy'],Pineview:['Pine View'],
@@ -33,9 +35,27 @@ function dailyStats(line,score,sourceUrl){
  if(threes>made||taken-threes>attempts-made)return counting;
  try{return statsMap({...counting,FG:fg,'3PT':three,FT:ft},score);}catch{return counting;}
 }
+// A daily roundup has no local timestamp. For these registered US teams
+// only, an independently confirmed final can anchor the next Beijing day.
+// It cannot create a fixture, set its tipoff or establish a final.
+function dailyFinalDay(record){
+ if(record.localTime||record.state!=='post'||record.scheduleStatus||record.opponentSchoolId||
+    !Number.isInteger(record.schoolScore)||!Number.isInteger(record.opponentScore)||
+    record.schoolScore===record.opponentScore)return null;
+ const url=record.sourceUrl||'';
+ const parts=/^https:\/\/www\.maxpreps\.com\/(ca|tn|inter-state)\/basketball\/game\/([a-z0-9-]+)\/(\d\d?)-(\d\d?)-(\d{4})\/\?c=[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/.exec(url);
+ const matchup=parts && record.date===[parts[5],parts[3].padStart(2,'0'),parts[4].padStart(2,'0')].join('-') && parts[2].split('-vs-');
+ const known=record.schoolId==='notre-dame-prep-ny'&&url==='https://www.neprepbasketball.net/team/272487/games'||
+  record.schoolId==='providence-tn-varsity'&&url===require('./high-school-records').BALLFROG_URL||
+  matchup?.length===2&&(
+   record.schoolId==='palos-verdes-varsity'&&parts[1]!=='tn'&&matchup.some(s=>/^palos-verdes-palos-verdes-estates(?:-ca)?$/.test(s))||
+   record.schoolId==='providence-tn-varsity'&&parts[1]!=='ca'&&matchup.some(s=>/^providence-christian-academy-murfreesboro(?:-tn)?$/.test(s)));
+ const date=Date.parse(record.date+'T00:00:00Z');
+ return known&&Number.isFinite(date)?new Date(date+86400000).toISOString().slice(0,10):null;
+}
 function dailyResult(e,record,members,day){
  if(e.board!=='5073'||!/^【留洋日报】/.test(e.title)||day!==new Date(Date.parse(e.publishedAt)+8*3600000).toISOString().slice(0,10)||
-    record.opponentSchoolId||members.length!==1||!record.localTime)return null;
+    record.opponentSchoolId||members.length!==1)return null;
  const [member]=members, matches=[];
  const opponents=[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])];
  // The bracket has both Orange and Black. Never alias the entire program.
@@ -43,8 +63,8 @@ function dailyResult(e,record,members,day){
     record.opponent==='Iowa United Black'&&e.sourceUrl==='https://bbs.hupu.com/644748032.html')opponents.push('Iowa United Prep');
  for(let i=0;i+3<e.paragraphs.length;i+=4){
   const [subject,other,result,line]=e.paragraphs.slice(i,i+4).map(decoded);
-  const who=/^([^()]+)\(美高(?:EYBL)?\s+([^()]+)\)$/.exec(subject);
-  const vs=/^对手:\s*([^()]+)\((中立|主|客)\)$/.exec(other);
+  const who=/^([^()]+)\(美高(?:EYBL)?\s+([^()]+(?:\([A-Z]{2}\))?)\)$/.exec(subject);
+  const vs=/^对手:\s*([^()]+(?:\([A-Z]{2}\))?)\((中立|主|客)\)$/.exec(other);
   const final=/^赛果:\s*(\d{1,3})[-–](\d{1,3})\s+([胜负])$/.exec(result);
   if(!who||who[1]!==member.name||!exactName(who[2],hupuNames(record.schoolId))||
     !vs||!exactName(vs[1],opponents)||
@@ -248,13 +268,15 @@ function matchRecord(e,record){
  if(localDates.length&&!explicitLocal)return null;
  const nextDay=new Date(Date.parse(time.dateKey+'T00:00:00Z')+86400000).toISOString().slice(0,10);
  const nearbyDay=chinaDay===time.dateKey||chinaDay===nextDay&&published-start<=36*3600000;
- if(time.timeKnown ? published<start||published>start+73*3600000||!nearbyDay&&!explicitLocal : !explicitLocal)return null;
  const hupu=isHupuUrl(e.sourceUrl);
  const members=KNOWN_HIGH_SCHOOL_PLAYERS.filter(p=>p.schoolId===record.schoolId||hupu&&p.schoolId===record.opponentSchoolId);
  const daily=hupu&&e.publisher===DAILY_AUTHOR;
+ const finalDay=daily&&!time.timeKnown?dailyFinalDay(record):null;
+ if(time.timeKnown ? published<start||published>start+73*3600000||!nearbyDay&&!explicitLocal :
+    daily ? !finalDay || chinaDay!==finalDay : !explicitLocal)return null;
  const recap=!hupu&&members.length===1?compactRecap(e,record,members[0]):null;
- const reported=recap|| (daily?dailyResult(e,record,members,time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)});
- if(!reported?.score||daily&&published-start<60*60000)return null;
+ const reported=recap|| (daily?dailyResult(e,record,members,finalDay||time.dateKey):hupu?hupuScore(e,record):{score:scoreIn(e,record)});
+ if(!reported?.score||daily&&time.timeKnown&&published-start<60*60000)return null;
  const {score}=reported;
  const candidates=daily||recap?[reported]:members.map(member=>({member,stats:hupu?
   hupuPlayerStats(e,member,score[member.schoolId===record.schoolId?0:1],members.length===1&&reported.scoreLines===1,reported.friendly):
@@ -308,6 +330,11 @@ function inspectMediaResult(e,records,now=null){
  const matches=[...unique.values()].map(record=>({record,candidate:matchRecord(e,record)})).filter(m=>m.candidate);
  if(matches.length!==1)return {result:null,reason:matches.length?'ambiguous_fixture':'unmatched_report'};
  const {record,candidate}=matches[0];
+ if(e.publisher===DAILY_AUTHOR&&!record.localTime&&[...unique.values()].some(other=>
+    other!==record&&other.schoolId===record.schoolId&&!other.scheduleStatus&&
+    Math.abs(Date.parse(other.date)-Date.parse(record.date))<=86400000&&
+    exactName(other.opponent,[record.opponent,...(OPPONENT_ALIASES[record.opponent]||[])])))
+   return {result:null,reason:'ambiguous_fixture'};
  if(record.state==='post'&&(record.schoolScore!==candidate.schoolScore||record.opponentScore!==candidate.opponentScore))
   return {result:null,reason:'final_score_conflict',candidate,storedScore:[record.schoolScore,record.opponentScore],reportedScore:[candidate.schoolScore,candidate.opponentScore]};
  // Resolve fixture identity before applying stored-statistic protection. A
@@ -320,7 +347,9 @@ function validateMediaRecord(record){
  const evidence=record.evidence;
  if(!evidence)return;
  if(evidence.kind!=='media-report')throw Error('invalid media evidence kind');
- const base={...record,state:'pre',players:undefined,sourceUrl:SCHOOLS[record.schoolId]?.url,evidence:undefined};
+ const anchored=evidence.publisher===DAILY_AUTHOR&&isHupuUrl(evidence.sourceUrl)&&dailyFinalDay(record);
+ const base={...record,state:anchored?'post':'pre',players:undefined,
+  sourceUrl:anchored?record.sourceUrl:SCHOOLS[record.schoolId]?.url,evidence:undefined};
  const expected=mediaResult(evidence,[base]);
  if(!expected||expected.schoolScore!==record.schoolScore||expected.opponentScore!==record.opponentScore)throw Error('media evidence matchup/final mismatch');
  const primaryHupu=isHupuUrl(record.sourceUrl);
@@ -334,4 +363,4 @@ function validateMediaRecord(record){
  }
  if(isMediaUrl(record.sourceUrl)&&!(record.players||[]).some(p=>p.statSources&&Object.values(p.statSources).includes(record.sourceUrl)))throw Error('media evidence provenance missing');
 }
-module.exports={mediaResult,inspectMediaResult,isHupuUrl,isMediaUrl,validateMediaRecord,HUPU_AUTHORS,DAILY_AUTHOR};
+module.exports={mediaResult,inspectMediaResult,isHupuUrl,isMediaUrl,validateMediaRecord,HUPU_AUTHORS,DAILY_AUTHOR,dailyFinalDay};
