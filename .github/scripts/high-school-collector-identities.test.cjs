@@ -5,13 +5,13 @@ const {collect,publishSchool,dueSchools}=require('./high-school-collector.cjs');
 const {NIKE_SEASON,NIKE_BOX_PREFIX,NIKE_FIXTURES}=require('./high-school-lib/high-school-nike');
 const {schoolUrl}=require('./high-school-lib/high-school-supplements');
 const {normalizeRecord}=require('./high-school-lib/high-school-records');
-const {cnhoops,NjcaaActions}=require('./high-school-collector-evidence.json');
+const {cnhoops,'cnhoops-collectors':archive}=require('./high-school-collector-evidence.json');
 const now=new Date('2026-12-28T02:00:00Z');
 const entry=(games,at=now)=>({schoolId:games[0].schoolId,mode:'automatic',games,
   fetchedAt:new Date(+at-3600000).toISOString()});
 const publish=(before,after,warn,at=now)=>publishSchool(before && entry(before,at),entry(after,at),at,warn).games;
 const [legacy,prince]=cnhoops.games;
-const [home]=NjcaaActions.games;
+const [home]=archive.games;
 const veritas=legacy.schoolId;
 const iowa={...legacy,id:legacy.sourceNativeId,sourceUrl:NIKE_FIXTURES,players:[]};
 const fid='nike-85116f58-fd57-5326-81ec-7a3b3f3d2050';

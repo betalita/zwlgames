@@ -53,7 +53,7 @@
       }
     ]
   },
-  "NjcaaActions": {
+  "cnhoops-collectors": {
     "revision": "28b32826fcb89a985fe1a0ed233793e2bc609683",
     "path": "data/high-school-2026-27.json",
     "publishedAt": "2026-11-22T17:12:08.000Z",

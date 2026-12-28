@@ -4,7 +4,7 @@ const { normalizeRecord, BALLFROG_URL } = require('./high-school-lib/high-school
 const { NIKE_FIXTURES, NIKE_BOX_PREFIX } = require('./high-school-lib/high-school-nike');
 const { schoolUrl } = require('./high-school-lib/high-school-supplements');
 const { DUPLICATES } = require('./high-school-lib/high-school-reviewed-identities');
-const {cnhoops:manual,NjcaaActions:archive} = require('./high-school-collector-evidence.json');
+const {cnhoops:manual,'cnhoops-collectors':archive} = require('./high-school-collector-evidence.json');
 
 // Reviewed for these squads and dates only. The Nov 23 Iowa box once used
 // the same storage key that MaxPreps subsequently assigned to Nov 24.
