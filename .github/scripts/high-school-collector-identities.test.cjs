@@ -149,6 +149,16 @@ test('Prince George’s keeps verified information only for the exact neutral-si
   assert.equal(warnings.length,1);
 });
 
+test('retaining the reviewed tipoff stops at replacement, cancellation or tipoff',()=>{
+  const other={...calendar,id:'other',date:'2027-01-15',opponent:'Other Academy'};
+  for (const row of [{...calendar,scheduleStatus:'cancelled'}, {...calendar,date:'2027-01-19',id:'moved'},
+      {...other,date:prince.date}]) {
+    assert.deepEqual(publish([prince],[row],assert.fail),[row]);
+  }
+  assert.deepEqual(publish([prince],[other],assert.fail,new Date('2027-01-18T15:45:00Z')),[other]);
+  assert.deepEqual(publish(null,[other],assert.fail),[other]);
+});
+
 test('full refresh and failed targeted rounds do not merge adjacent dates or refresh a failed school',async()=>{
   const at=new Date('2026-11-25T08:00:00Z');
   const pair=['2027-02-26','2027-02-27'].map((date,n)=>({...cliff,id:'adjacent-'+n,date,

@@ -178,6 +178,15 @@ function reconcileReviewed(previous,current,now,onConflict) {
   } else if (school==='bella-vista') {
     const saved=past.find(g=>g.id===prince);
     const next=fresh.find(g=>g.id===prince);
+    // After enrichment this record carries the original MaxPreps evidence
+    // URL. A rolling school schedule only retains its own URLs. Carry this
+    // verified pregame forward until tipoff, never across a replacement.
+    if (saved && !next && princeMatch(saved) && saved.sourceUrl===princeUrl &&
+        saved.localTime==='10:45' && saved.location==='West Virginia' &&
+        now<new Date('2027-01-18T15:45:00Z') && past.filter(g=>g.id===prince).length===1 &&
+        !fresh.some(g=>g.date===saved.date || g.opponent===saved.opponent)) {
+      fresh=[...fresh,saved];
+    }
     if (next && next.state==='pre' && !next.scheduleStatus && (saved && princeMatch(saved)||princeMatch(next)))
       resolve([prince],'2027-01-18',princeMatch,()=>{
         if (saved?.localTime && next.localTime && saved.localTime!==next.localTime) return;

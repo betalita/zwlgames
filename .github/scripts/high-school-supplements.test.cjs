@@ -199,6 +199,22 @@ test('do not publish old games as a new read after a failed supplement, or reope
   assert.equal(normalizeRecord(final).startsAt,'2027-01-30 20:30:00');
   assert.throws(()=>normalizeRecord({...final,opponent:'Other'}));
 });
+test('a school listing enriched from MaxPreps survives repeated rolling calendar publications',async()=>{
+  const {publishSchool}=require('./high-school-collector.cjs');
+  const {cnhoops}=require('./high-school-collector-evidence.json');
+  const prior=cnhoops.games.find(g=>g.date==='2027-01-18');
+  const other=parseBellaSchool(school,now).find(g=>g.date==='2027-01-15');
+  let previous=null;
+  for(let i=0;i<4;i++){
+    const at=new Date(+now+i*3600000);
+    const games=await collectSupplements('bella-vista',[other],{
+      now:at,budget:1,previous,enabled:{bellaVistaSchool:true},read:async()=>school,
+    });
+    previous=publishSchool(previous,{schoolId:'bella-vista',games},at,assert.fail);
+    assert.deepEqual(previous.games.filter(g=>g.id===prior.id),[prior]);
+  }
+});
+
 test('exact school fixtures preserve IDs, known local time and final evidence across rolling calendars',async()=>{
   const base=parseBellaSchool(school,now);
   const game={...base.find(g=>g.date==='2027-01-18'),id:'existing',localTime:'10:45',timeZone:'America/New_York'};
