@@ -9,7 +9,7 @@
   "transform.js": "59276a8d3ddb7af2f20b86503efc0ebd2934f5cc320bcf8c39c70a2e58077302",
   "high-school-bella-vista.js": "f1d17cd5e20ee6851ff959e6a04b6a24e26a745b09f5a8fc94673b1bc92d3c84",
   "high-school-neprep.js": "a945d26ddbb4d2c5be3bcd72a47721980589fee96c5bc1f2349d6643eb3df4ba",
-  "high-school-postgame.js": "c2dd29c4798a1faf56941aed92bf6ed5b17070c4a05c0db16e753b2099034cd9",
+  "high-school-postgame.js": "0482f133cb08905f89dbc3eeb569911e5aa76b72a55add86ab08c99e189bd55a",
   "high-school-media-evidence.js": "33e8d54e16779e27f6959cfd350c8e87f15c53cdf7833c22b37298b993e5f529",
   "high-school-result-sources.js": "fb8a45dd82292fa8bea3a1458f4c24f4569179e9d61acf29aa7f7ef625c5a1ad",
   "high-school-nike.js": "7a793606e153ad9853cb6c41a3a7431793c17da6b61d43b0f7d9a03937d726e6",
@@ -23,5 +23,6 @@
   "high-school-palos-verdes.js": "9c2858ef7522dbd9760023515f4ea83cc7577a5f979ebe734bc34fd9a7e753a9",
   "high-school-gamebook-detail.js": "d0d8c155477968af3a01cbcfbf681e7a1fc30f2b71f0539bfd7f221d4d7ef3a4",
   "high-school-checkpoint.js": "003ce0da182b01c6c1f18d8d9ece5504c71f5dd9c7a6ce4b31c75b0617bde8e1",
-  "high-school-supplements.js": "215a9593cdc0d8ae5541b75a857b871249661e46611638e7a69faab68fa9a339"
+  "high-school-supplements.js": "215a9593cdc0d8ae5541b75a857b871249661e46611638e7a69faab68fa9a339",
+  "high-school-reviewed-identities.js": "197d7a0bf099cd71d25442c0de7afb567e17b0e6325858fae646b8ac9e4de2f7"
 }

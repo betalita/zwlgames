@@ -1,4 +1,5 @@
 'use strict';
+const { DUPLICATES, isDuplicateRow } = require('./high-school-reviewed-identities');
 const MINUTE=60000,HOUR=60*MINUTE;
 const CHECK_MINUTES=[120,140,160,180,240,360,480,720,1440,2880,4320,5760,7200,8640,10080];
 const REQUIRED_STATS=['MIN','PTS','REB','AST','FG','3PT','FT','STL','BLK','TO','PF'];
@@ -6,8 +7,13 @@ const decode=value=>typeof value==='string'?JSON.parse(value):value;
 const timestamp=value=>value instanceof Date?value.getTime():Date.parse(String(value||'').replace(' ','T').replace(/Z?$/,'Z'));
 function highSchoolTiming(game){
  const sides=[decode(game.home_json||game.home||{}),decode(game.away_json||game.away||{})];
+ // gameState() only selects the two sides. Resolve the known copy from
+ // its original school key there, without making another database call.
+ const home=sides[0];
+ const eventId=game.event_id||game.eventId||game.id||(home?.duplicateOf&&DUPLICATES.find(pair=>
+  pair.schoolId===home.sourceSchoolId&&pair.date===home.sourceDate&&pair.duplicateSourceId===home.sourceRecordId)?.duplicateId);
  return {time_known:sides.some(t=>t.timeKnown===true),source_date:sides[0]?.sourceDate,
-  schedule_status:sides.find(t=>t.scheduleStatus)?.scheduleStatus||null};
+  schedule_status:isDuplicateRow({eventId,home})?'duplicate':sides.find(t=>t.scheduleStatus)?.scheduleStatus||null};
 }
 function complete(players){
  return Array.isArray(players)&&players.length>0&&players.every(p=>{

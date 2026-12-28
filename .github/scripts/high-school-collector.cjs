@@ -22,6 +22,7 @@ const {needsIolani,collectIolani,shareIolaniFinals,url:iolaniUrl}=require('./hig
 const {fillPrepSchedule}=require('./high-school-lib/high-school-result-sources');
 const {collectNashville}=require('./high-school-lib/high-school-nashville');
 const {collectSupplements}=require('./high-school-lib/high-school-supplements');
+const {reconcileReviewed,reconcileReviewedChecks,nikeIdentity,nikeDue,reviewedId}=require('./high-school-collector-identities.cjs');
 const {collectOrganizers,organizerFor,preferOrganizerScore}=require('./high-school-lib/high-school-tournaments');
 const tournamentReports=new Map(Object.entries({
  'seed2027-wasatch-iolani-kahuku':require('./high-school-lib/kahuku-2026-report.json'),
@@ -37,12 +38,14 @@ function maxPrepsGame(row) {
  return !linkedId || linkedId === row.id.toLowerCase() ? row.id.toLowerCase() : null;
 }
 function sameMaxPrepsGame(a, b) {
+ if(a.id!==b.id&&(reviewedId(a)||reviewedId(b)))return false;
  const sourceId = maxPrepsGame(a);
  const name = row => row.opponent.replace(/\s*\*+$/, '').trim().toLowerCase();
  return !!sourceId && sourceId === maxPrepsGame(b) &&
   a.schoolId === b.schoolId && a.date === b.date && name(a) === name(b);
 }
 const same=(a,b)=>a.id===b.id||sameMaxPrepsGame(a,b)||
+ !reviewedId(a)&&!reviewedId(b)&&
  !isNotreDameFixture(a)&&!isNotreDameFixture(b)&&
  a.schoolId===b.schoolId&&a.date===b.date&&a.opponent.toLowerCase()===b.opponent.toLowerCase()&&
  (!maxPrepsGame(a)||!maxPrepsGame(b)||maxPrepsGame(a)===maxPrepsGame(b));
@@ -133,8 +136,10 @@ function publishSchool(previous,current,now,onConflict){
  if(previous?.games.some(isNotreDameFixture)&&(Date.parse(previous.fetchedAt)>=now.getTime()||
    current.games.every(row=>previous.games.includes(row))))return publishSchool(previous,null,now);
  ({previous,current}=reconcileNotreDame(previous,current,now,onConflict));
+ ({previous,current}=reconcileReviewed(previous,current,now,onConflict));
  const preserveFinal = (row, old) => {
   if(!old||old.state!=='post')return row;
+  if(row===old&&reviewedId(row))return row;
   // A reviewed bootstrap final cannot overwrite an enriched publication or
   // acquire extra properties from an earlier run (the full seed is pinned).
   if(row.schoolId===palos.schoolId&&row.bootstrap)return old;
@@ -256,7 +261,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  let mediaReads=0;
  let nikeFixtures,iolaniBracket;
  const reviews=nikeReviews(previous,now);
- const previousNikeRecords=trackedEntries(previous).flatMap(entry=>entry.games);
+ const previousNikeRecords=trackedEntries(previous).flatMap(entry=>entry.games).map(nikeIdentity);
 
  const postgameChecks={...(previous?.postgameChecks||{})};
  const schoolChecks=Object.fromEntries(Object.entries(previous?.schoolChecks||{}).filter(([id,check])=>
@@ -378,8 +383,8 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
     const input=await read(NIKE_FIXTURES);
     nikeFixtures ||= parseNikeFixtures(input);
     const boxes=new Map();
-    records=await collectNike(schoolId,records||old?.games||[],previousNikeRecords,nikeFixtures,read,
-     {now,due:checks,shouldReadBox:reviews.shouldReadBox,onBoxRead:(game,row)=>boxes.set(row,game),onWarning:message=>report('nike-eybl','warning',message)});
+    records=await collectNike(schoolId,(records||old?.games||[]).map(nikeIdentity),previousNikeRecords,nikeFixtures,read,
+     {now,due:nikeDue(checks,old),shouldReadBox:reviews.shouldReadBox,onBoxRead:(game,row)=>boxes.set(row,game),onWarning:message=>report('nike-eybl','warning',message)});
     // A box rejected at publication cannot close the fallback paths. Use
     // the last trusted line to check those sources for compatible additions.
     if(boxes.size)records=records.map(row=>{
@@ -572,6 +577,7 @@ async function collect({now=new Date(),previous=null,fetchText=defaultFetch,post
  if(postgameOnly)schools.sort((a,b)=>roster.indexOf(a.schoolId)-roster.indexOf(b.schoolId));
  if(postgameOnly&&iolaniBracket)shareIolaniFinals(iolaniBracket,schools,selected,schoolChecks,sources,now);
  reconcileNotreDameChecks(schools,postgameChecks,now,previous);
+ reconcileReviewedChecks(schools,postgameChecks,now,previous);
  for(const [key,check]of Object.entries(postgameChecks))
   if(!Object.hasOwn(TRACKED_SCHOOLS,key.split(':')[0])||now.getTime()-Date.parse(check.lastCheckedAt)>8*86400000)delete postgameChecks[key];
  const result={schemaVersion:1,league:LEAGUE,season:SEASON,generatedAt:now.toISOString(),schools,sources,postgameChecks,schoolChecks};

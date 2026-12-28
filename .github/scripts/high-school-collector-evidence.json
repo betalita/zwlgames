@@ -1,0 +1,80 @@
+{
+  "cnhoops": {
+    "revision": "18bb749266d7eebfd8d004e7c8103f5286b8e784",
+    "path": "backend/manual/2026-12-09-high-school-coverage.json",
+    "publishedAt": "2026-12-09T07:41:18.000Z",
+    "games": [
+      {
+        "id": "mp-3099d503-8efc-49eb-83ce-19d39d1db51d",
+        "sourceNativeId": "nike-e881ad10-6303-5fab-a532-259bc7ccce7c",
+        "schoolId": "veritas-national",
+        "season": 2027,
+        "date": "2026-11-23",
+        "localTime": "13:00",
+        "timeZone": "America/Denver",
+        "location": "Pleasant Grove High School, Pleasant Grove, UT",
+        "opponent": "Iowa United",
+        "venue": "unknown",
+        "state": "post",
+        "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/e881ad10-6303-5fab-a532-259bc7ccce7c",
+        "schoolScore": 80,
+        "opponentScore": 50,
+        "players": [
+          {
+            "playerId": "yangyixuan",
+            "stats": {
+              "MIN": "22:13",
+              "PTS": 5,
+              "REB": 7,
+              "AST": 2,
+              "STL": 0,
+              "BLK": 0,
+              "TO": 2,
+              "PF": 2,
+              "FG": "2-3",
+              "3PT": "0-1",
+              "FT": "1-1"
+            }
+          }
+        ]
+      },
+      {
+        "id": "mp-ab62d5da-f0ab-4d63-b588-42cd53312d0a",
+        "schoolId": "bella-vista",
+        "season": 2027,
+        "date": "2027-01-18",
+        "opponent": "Prince George’s Christian Academy",
+        "sourceUrl": "https://www.maxpreps.com/inter-state/basketball/game/cia-bella-vista-eybl-phoenix-az-vs-prince-georges-christian-academy-landover-md/1-18-2027/?c=ab62d5da-f0ab-4d63-b588-42cd53312d0a",
+        "location": "West Virginia",
+        "venue": "neutral",
+        "state": "pre",
+        "timeZone": "America/New_York",
+        "localTime": "10:45"
+      }
+    ]
+  },
+  "NjcaaActions": {
+    "revision": "28b32826fcb89a985fe1a0ed233793e2bc609683",
+    "path": "data/high-school-2026-27.json",
+    "publishedAt": "2026-11-22T17:12:08.000Z",
+    "games": [
+      {
+        "id": "03ef2b45c96405b4601ad3f05b22da40",
+        "schoolId": "providence-tn-varsity",
+        "season": 2027,
+        "date": "2026-11-20",
+        "opponent": "Baylor",
+        "sourceUrl": "https://api.v2.ballfrog.com/api/v1/teams/12146/events?school_uuid=543f9cc1-5486-442f-8de3-e9632883c6f4&event_types=game&limit=100",
+        "state": "post",
+        "venue": "home",
+        "timeZone": "America/Chicago",
+        "scheduleStatus": null,
+        "schoolScore": 44,
+        "opponentScore": 60,
+        "bootstrap": false,
+        "localTime": "18:00",
+        "players": []
+      }
+    ]
+  }
+}
