@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-28T04:40:56.563Z",
+  "generatedAt": "2026-12-28T04:44:54.160Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -513,23 +513,10 @@
           "location": "Millennium High School, Goodyear, AZ",
           "schoolScore": 64,
           "opponentScore": 54
-        },
-        {
-          "id": "mp-ab62d5da-f0ab-4d63-b588-42cd53312d0a",
-          "schoolId": "bella-vista",
-          "season": 2027,
-          "date": "2027-01-18",
-          "opponent": "Prince George’s Christian Academy",
-          "sourceUrl": "https://www.maxpreps.com/inter-state/basketball/game/cia-bella-vista-eybl-phoenix-az-vs-prince-georges-christian-academy-landover-md/1-18-2027/?c=ab62d5da-f0ab-4d63-b588-42cd53312d0a",
-          "location": "West Virginia",
-          "venue": "neutral",
-          "state": "pre",
-          "timeZone": "America/New_York",
-          "localTime": "10:45"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -1169,7 +1156,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -1375,7 +1362,7 @@
           "schoolId": "providence-tn-varsity",
           "date": "2026-11-20",
           "opponent": "Baylor",
-          "venue": "unknown",
+          "venue": "home",
           "sourceUrl": "https://www.maxpreps.com/tn/basketball/game/baylor-chattanooga-vs-providence-christian-academy-murfreesboro/11-20-2026/?c=987a7478-3745-42e5-bc82-6555d44126e3",
           "state": "post",
           "schoolScore": 44,
@@ -1383,7 +1370,8 @@
           "localTime": "18:00",
           "timeZone": "America/Chicago",
           "players": [],
-          "sourceNativeId": "mp-987a7478-3745-42e5-bc82-6555d44126e3"
+          "sourceNativeId": "mp-987a7478-3745-42e5-bc82-6555d44126e3",
+          "location": "Murfreesboro, TN"
         },
         {
           "id": "mp-de8b9ac4-6932-45be-83de-283181f60e63",
@@ -1462,7 +1450,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     },
     {
       "schoolId": "veritas-national",
@@ -1936,7 +1924,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2427,7 +2415,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     },
     {
       "schoolId": "palos-verdes-varsity",
@@ -2863,7 +2851,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-28T04:40:56.563Z"
+      "fetchedAt": "2026-12-28T04:44:54.160Z"
     }
   ],
   "sources": [
@@ -2901,27 +2889,6 @@
       "status": "ok",
       "message": null,
       "games": 17
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "grind-session",
-      "status": "warning",
-      "message": "grind-daytona-bella-southeastern period totals transposed; only independently confirmed final and player row used",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "grind-session",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "grind-session",
-      "status": "ok",
-      "message": null,
-      "games": 1
     },
     {
       "schoolId": "bella-vista",
@@ -2992,13 +2959,6 @@
       "status": "ok",
       "message": null,
       "games": 14
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "opponent-paul-vi",
-      "status": "ok",
-      "message": null,
-      "games": 1
     },
     {
       "schoolId": "wasatch-national",
@@ -3286,27 +3246,27 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     },
     "palos-verdes-varsity": {
-      "attemptedAt": "2026-12-28T04:40:56.563Z",
+      "attemptedAt": "2026-12-28T04:44:54.160Z",
       "status": "ok"
     }
   }
