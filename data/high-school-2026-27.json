@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-29T20:43:40.198Z",
+  "generatedAt": "2026-12-29T21:12:48.645Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2293,8 +2293,10 @@
           "venue": "home",
           "timeZone": "America/New_York",
           "localTime": "14:00",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+          "state": "post",
+          "sourceUrl": "https://www.neprepbasketball.net/team/272487/games",
+          "schoolScore": 129,
+          "opponentScore": 76
         },
         {
           "id": "neprep-9810928",
@@ -2487,7 +2489,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-29T20:12:43.255Z"
+      "fetchedAt": "2026-12-29T21:12:48.645Z"
     },
     {
       "schoolId": "palos-verdes-varsity",
@@ -2931,46 +2933,63 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "organizer",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
       "status": "ok",
-      "message": "Battle for Nashville",
-      "games": 3
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 32
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "article_parse_failed",
-      "sourceUrl": "https://bbs.hupu.com/645012095.html"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -3105,6 +3124,12 @@
       "sourceDate": "2026-12-29",
       "lastCheckedAt": "2026-12-29T20:43:40.198Z",
       "attempts": 1
+    },
+    "notre-dame-prep-ny:neprep-9872620": {
+      "startsAt": "2026-12-29 19:00:00",
+      "sourceDate": "2026-12-29",
+      "lastCheckedAt": "2026-12-29T21:12:48.645Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
@@ -3125,7 +3150,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-29T20:12:43.255Z",
+      "attemptedAt": "2026-12-29T21:12:48.645Z",
       "status": "ok"
     },
     "palos-verdes-varsity": {
