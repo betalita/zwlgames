@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-29T00:42:25.227Z",
+  "generatedAt": "2026-12-29T01:12:27.343Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1204,8 +1204,11 @@
           "opponent": "Knox Webb",
           "venue": "neutral",
           "location": "Battle Ground Academy, Franklin, TN",
-          "state": "pre",
-          "sourceUrl": "https://battle-for-nashville.com/boys"
+          "state": "post",
+          "sourceUrl": "https://battle-for-nashville.com/boys",
+          "schoolScore": 56,
+          "opponentScore": 66,
+          "players": []
         },
         {
           "id": "74a06f9faa9f425a73594af65fb97707",
@@ -1483,7 +1486,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-29T00:42:25.227Z"
+      "fetchedAt": "2026-12-29T01:12:27.343Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2916,7 +2919,7 @@
       "source": "organizer",
       "status": "ok",
       "message": "Battle for Nashville",
-      "games": 1
+      "games": 2
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -2928,9 +2931,8 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
+      "status": "error",
+      "message": "fetch failed"
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -3059,8 +3061,8 @@
     "providence-tn-varsity:0e4b53b5fe32444bef5ab4e719e12399": {
       "startsAt": "2026-12-28 22:30:00",
       "sourceDate": "2026-12-28",
-      "lastCheckedAt": "2026-12-29T00:42:25.227Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-29T01:12:27.343Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -3073,7 +3075,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-29T00:42:25.227Z",
+      "attemptedAt": "2026-12-29T01:12:27.343Z",
       "status": "ok"
     },
     "veritas-national": {
