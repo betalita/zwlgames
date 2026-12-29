@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-29T01:12:27.343Z",
+  "generatedAt": "2026-12-29T01:42:31.550Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2895,27 +2895,6 @@
   "sources": [
     {
       "schoolId": "providence-tn-varsity",
-      "source": "official",
-      "status": "ok",
-      "message": null,
-      "games": 10
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "maxpreps",
-      "status": "pending",
-      "message": "no individually dated current matchups",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "ballfrog",
-      "status": "ok",
-      "message": "5 exact varsity tipoffs enriched",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
       "source": "organizer",
       "status": "ok",
       "message": "Battle for Nashville",
@@ -2931,8 +2910,9 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "hupu-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -3061,8 +3041,8 @@
     "providence-tn-varsity:0e4b53b5fe32444bef5ab4e719e12399": {
       "startsAt": "2026-12-28 22:30:00",
       "sourceDate": "2026-12-28",
-      "lastCheckedAt": "2026-12-29T01:12:27.343Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-29T01:42:31.550Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
@@ -3075,7 +3055,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-29T01:12:27.343Z",
+      "attemptedAt": "2026-12-29T01:42:31.550Z",
       "status": "ok"
     },
     "veritas-national": {
