@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T07:12:58.706Z",
+  "generatedAt": "2026-12-30T08:13:00.243Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2982,33 +2982,47 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-30T05:12:56.065Z"
+      "fetchedAt": "2026-12-30T08:13:00.243Z"
     }
   ],
   "sources": [
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-12-27 reviewed varsity schedule",
+      "games": 26
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "palos-verdes-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3163,8 +3177,8 @@
     "palos-verdes-varsity:pv-varsity-2026-12-29": {
       "startsAt": "2026-12-29 12:00:00",
       "sourceDate": "2026-12-29",
-      "lastCheckedAt": "2026-12-30T05:12:56.065Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-30T08:13:00.243Z",
+      "attempts": 2
     }
   },
   "schoolChecks": {
@@ -3190,7 +3204,7 @@
       "partialSchedule": true
     },
     "palos-verdes-varsity": {
-      "attemptedAt": "2026-12-30T05:12:56.065Z",
+      "attemptedAt": "2026-12-30T08:13:00.243Z",
       "status": "ok"
     }
   },
