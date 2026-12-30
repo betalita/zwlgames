@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T08:13:00.243Z",
+  "generatedAt": "2026-12-30T14:13:03.228Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2982,7 +2982,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-30T08:13:00.243Z"
+      "fetchedAt": "2026-12-30T14:13:03.228Z"
     }
   ],
   "sources": [
@@ -3177,8 +3177,8 @@
     "palos-verdes-varsity:pv-varsity-2026-12-29": {
       "startsAt": "2026-12-29 12:00:00",
       "sourceDate": "2026-12-29",
-      "lastCheckedAt": "2026-12-30T08:13:00.243Z",
-      "attempts": 2
+      "lastCheckedAt": "2026-12-30T14:13:03.228Z",
+      "attempts": 3
     }
   },
   "schoolChecks": {
@@ -3204,7 +3204,7 @@
       "partialSchedule": true
     },
     "palos-verdes-varsity": {
-      "attemptedAt": "2026-12-30T08:13:00.243Z",
+      "attemptedAt": "2026-12-30T14:13:03.228Z",
       "status": "ok"
     }
   },
