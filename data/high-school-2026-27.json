@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T06:12:55.035Z",
+  "generatedAt": "2026-12-30T07:12:58.706Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2987,56 +2987,28 @@
   ],
   "sources": [
     {
-      "schoolId": "wasatch-national",
-      "source": "legitgm",
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
       "status": "pending",
-      "message": "no verified current matchup/player statistics found",
+      "message": null,
       "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "zhibo8-listing",
-      "status": "ok",
-      "message": null,
-      "games": 2
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
-      "schoolId": "wasatch-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
-      "status": "ok",
+      "status": "pending",
       "message": null,
-      "games": 1
+      "games": 0
     },
     {
-      "schoolId": "wasatch-national",
-      "source": "hupu-listing",
-      "status": "ok",
-      "message": null,
-      "games": 1
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://bbs.hupu.com/645012095.html"
-    },
-    {
-      "schoolId": "wasatch-national",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "unmatched_report",
-      "sourceUrl": "https://news.zhibo8.com/nba/2026-12-29/6b330ad494e38native.htm"
-    },
-    {
-      "schoolId": "wasatch-national",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3173,8 +3145,8 @@
     "notre-dame-prep-ny:neprep-9872620": {
       "startsAt": "2026-12-29 19:00:00",
       "sourceDate": "2026-12-29",
-      "lastCheckedAt": "2026-12-30T03:12:50.858Z",
-      "attempts": 5
+      "lastCheckedAt": "2026-12-30T07:12:58.706Z",
+      "attempts": 6
     },
     "wasatch-national:nike-030b66da-2e12-5561-9c94-64b20c9f2b6d": {
       "startsAt": "2026-12-29 20:45:00",
@@ -3213,7 +3185,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-30T05:12:56.065Z",
+      "attemptedAt": "2026-12-30T07:12:58.706Z",
       "status": "ok",
       "partialSchedule": true
     },
