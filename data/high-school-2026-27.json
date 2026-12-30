@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T05:12:56.065Z",
+  "generatedAt": "2026-12-30T06:12:55.035Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -2987,84 +2987,56 @@
   ],
   "sources": [
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "verified-seed",
-      "status": "ok",
-      "message": "2026-12-27 reviewed varsity schedule",
-      "games": 26
+      "schoolId": "wasatch-national",
+      "source": "legitgm",
+      "status": "pending",
+      "message": "no verified current matchup/player statistics found",
+      "games": 0
     },
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "maxpreps",
+      "schoolId": "wasatch-national",
+      "source": "zhibo8-listing",
       "status": "ok",
       "message": null,
       "games": 2
     },
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "ok",
       "message": null,
       "games": 1
     },
     {
-      "schoolId": "palos-verdes-varsity",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "article_parse_failed",
-      "sourceUrl": "https://bbs.hupu.com/645012095.html"
-    },
-    {
-      "schoolId": "palos-verdes-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
       "source": "hupu-listing",
       "status": "ok",
       "message": null,
       "games": 1
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "media-article",
       "status": "warning",
-      "reason": "article_parse_failed",
+      "reason": "unmatched_report",
       "sourceUrl": "https://bbs.hupu.com/645012095.html"
     },
     {
-      "schoolId": "notre-dame-prep-ny",
+      "schoolId": "wasatch-national",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "unmatched_report",
+      "sourceUrl": "https://news.zhibo8.com/nba/2026-12-29/6b330ad494e38native.htm"
+    },
+    {
+      "schoolId": "wasatch-national",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3153,8 +3125,8 @@
     "wasatch-national:iolani-2026-game-32": {
       "startsAt": "2026-12-23 06:00:00",
       "sourceDate": "2026-12-22",
-      "lastCheckedAt": "2026-12-29T06:12:35.061Z",
-      "attempts": 11
+      "lastCheckedAt": "2026-12-30T06:12:55.035Z",
+      "attempts": 12
     },
     "palos-verdes-varsity:pv-varsity-2026-12-26": {
       "startsAt": "2026-12-26 12:00:00",
@@ -3229,7 +3201,7 @@
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2026-12-30T01:53:06.752Z",
+      "attemptedAt": "2026-12-30T06:12:55.035Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
