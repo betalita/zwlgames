@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T21:13:10.817Z",
+  "generatedAt": "2026-12-30T22:30:28.825Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -1571,7 +1571,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-30T21:13:10.817Z"
+      "fetchedAt": "2026-12-30T22:30:28.825Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2353,20 +2353,6 @@
           "players": []
         },
         {
-          "id": "neprep-9810928",
-          "sourceNativeId": "neprep-9810928",
-          "schoolId": "notre-dame-prep-ny",
-          "season": 2027,
-          "date": "2026-12-30",
-          "opponent": "Shots With Patience (NY)",
-          "location": "Notre Dame",
-          "venue": "home",
-          "timeZone": "America/New_York",
-          "localTime": "12:00",
-          "state": "pre",
-          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
-        },
-        {
           "id": "neprep-10174724",
           "sourceNativeId": "neprep-10174724",
           "schoolId": "notre-dame-prep-ny",
@@ -2540,10 +2526,24 @@
           "timeZone": "America/New_York",
           "state": "pre",
           "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
+        },
+        {
+          "id": "neprep-9810928",
+          "sourceNativeId": "neprep-9810928",
+          "schoolId": "notre-dame-prep-ny",
+          "season": 2027,
+          "date": "2026-12-30",
+          "opponent": "Shots With Patience (NY)",
+          "location": "Notre Dame",
+          "venue": "home",
+          "timeZone": "America/New_York",
+          "localTime": "12:00",
+          "state": "pre",
+          "sourceUrl": "https://www.neprepbasketball.net/team/272487/schedule"
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-30T19:13:06.426Z"
+      "fetchedAt": "2026-12-30T22:30:28.825Z"
     },
     {
       "schoolId": "palos-verdes-varsity",
@@ -3041,6 +3041,65 @@
       "status": "pending",
       "message": "no unambiguous current report",
       "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
+      "status": "ok",
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 31
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
     }
   ],
   "postgameChecks": {
@@ -3149,8 +3208,8 @@
     "providence-tn-varsity:0e4b53b5fe32444bef5ab4e719e12399": {
       "startsAt": "2026-12-28 22:30:00",
       "sourceDate": "2026-12-28",
-      "lastCheckedAt": "2026-12-30T00:02:48.015Z",
-      "attempts": 8
+      "lastCheckedAt": "2026-12-30T22:30:28.825Z",
+      "attempts": 9
     },
     "palos-verdes-varsity:pv-varsity-2026-12-28": {
       "startsAt": "2026-12-28 12:00:00",
@@ -3197,14 +3256,14 @@
     "notre-dame-prep-ny:neprep-9810928": {
       "startsAt": "2026-12-30 17:00:00",
       "sourceDate": "2026-12-30",
-      "lastCheckedAt": "2026-12-30T19:13:06.426Z",
-      "attempts": 1
+      "lastCheckedAt": "2026-12-30T22:30:28.825Z",
+      "attempts": 2
     },
     "providence-tn-varsity:bfn-2026-cs1": {
       "startsAt": "2026-12-30 18:00:00",
       "sourceDate": "2026-12-30",
-      "lastCheckedAt": "2026-12-30T21:13:10.817Z",
-      "attempts": 3
+      "lastCheckedAt": "2026-12-30T22:30:28.825Z",
+      "attempts": 4
     }
   },
   "schoolChecks": {
@@ -3217,7 +3276,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-30T21:13:10.817Z",
+      "attemptedAt": "2026-12-30T22:30:28.825Z",
       "status": "ok"
     },
     "veritas-national": {
@@ -3225,7 +3284,7 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-30T19:13:06.426Z",
+      "attemptedAt": "2026-12-30T22:30:28.825Z",
       "status": "ok"
     },
     "palos-verdes-varsity": {
