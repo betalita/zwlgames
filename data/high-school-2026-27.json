@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-30T03:12:50.858Z",
+  "generatedAt": "2026-12-30T03:42:53.632Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -181,8 +181,28 @@
           "location": "336 Ernest Rice Lane, Franklin, TN",
           "opponent": "Montverde Academy",
           "venue": "unknown",
-          "state": "pre",
-          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/fixtures"
+          "state": "post",
+          "sourceUrl": "https://scholastic.nikeeyb.com/api/current/games/b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c",
+          "schoolScore": 59,
+          "opponentScore": 48,
+          "players": [
+            {
+              "playerId": "zhangyuchen",
+              "stats": {
+                "MIN": "13:00",
+                "PTS": "6",
+                "REB": "1",
+                "AST": "1",
+                "STL": "0",
+                "BLK": "0",
+                "TO": "1",
+                "PF": "0",
+                "FG": "2-4",
+                "3PT": "2-4",
+                "FT": "0-0"
+              }
+            }
+          ]
         },
         {
           "id": "nike-a08d5d25-2221-5bda-9ff7-d177c500a75a",
@@ -529,7 +549,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2026-12-30T03:12:50.858Z"
+      "fetchedAt": "2026-12-30T03:42:53.632Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -2975,115 +2995,10 @@
     },
     {
       "schoolId": "bella-vista",
-      "source": "legitgm",
-      "status": "pending",
-      "message": "no verified current matchup/player statistics found",
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "bella-vista",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Battle for Nashville",
-      "games": 3
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "hupu-listing",
+      "source": "nike-eybl",
       "status": "ok",
       "message": null,
       "games": 1
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "media-article",
-      "status": "warning",
-      "reason": "article_parse_failed",
-      "sourceUrl": "https://bbs.hupu.com/645012095.html"
-    },
-    {
-      "schoolId": "providence-tn-varsity",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "zhibo8-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "hupu-listing",
-      "status": "pending",
-      "message": null,
-      "games": 0
-    },
-    {
-      "schoolId": "notre-dame-prep-ny",
-      "source": "verified-media",
-      "status": "pending",
-      "message": "no unambiguous current report",
-      "games": 0
     }
   ],
   "postgameChecks": {
@@ -3224,11 +3139,17 @@
       "sourceDate": "2026-12-29",
       "lastCheckedAt": "2026-12-29T22:57:49.889Z",
       "attempts": 1
+    },
+    "bella-vista:nike-b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c": {
+      "startsAt": "2026-12-30 01:30:00",
+      "sourceDate": "2026-12-29",
+      "lastCheckedAt": "2026-12-30T03:42:53.632Z",
+      "attempts": 1
     }
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2026-12-30T03:12:50.858Z",
+      "attemptedAt": "2026-12-30T03:42:53.632Z",
       "status": "ok"
     },
     "wasatch-national": {
@@ -3261,6 +3182,10 @@
     "030b66da-2e12-5561-9c94-64b20c9f2b6d": {
       "day": "2026-12-30",
       "signature": "a00d4649085930fee29163eea617f07161cd6c074a5619a7dc68148164fe1487"
+    },
+    "b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c": {
+      "day": "2026-12-30",
+      "signature": "aaa6ccfd7045add78a997f3f19f8e76c6287acdc39d66cc9a9cc66d869e98ca1"
     }
   }
 }
