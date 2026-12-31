@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-31T22:43:22.072Z",
+  "generatedAt": "2026-12-31T23:46:47.612Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3020,35 +3020,28 @@
   ],
   "sources": [
     {
-      "schoolId": "providence-tn-varsity",
-      "source": "organizer",
-      "status": "ok",
-      "message": "Battle for Nashville",
-      "games": 3
-    },
-    {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "zhibo8-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "hupu-listing",
       "status": "pending",
       "message": null,
       "games": 0
     },
     {
-      "schoolId": "providence-tn-varsity",
+      "schoolId": "notre-dame-prep-ny",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3179,8 +3172,8 @@
     "notre-dame-prep-ny:neprep-9872620": {
       "startsAt": "2026-12-29 19:00:00",
       "sourceDate": "2026-12-29",
-      "lastCheckedAt": "2026-12-30T19:13:06.426Z",
-      "attempts": 7
+      "lastCheckedAt": "2026-12-31T23:46:47.612Z",
+      "attempts": 8
     },
     "wasatch-national:nike-030b66da-2e12-5561-9c94-64b20c9f2b6d": {
       "startsAt": "2026-12-29 20:45:00",
@@ -3231,8 +3224,9 @@
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2026-12-31T18:47:51.514Z",
-      "status": "ok"
+      "attemptedAt": "2026-12-31T23:46:47.612Z",
+      "status": "ok",
+      "partialSchedule": true
     },
     "palos-verdes-varsity": {
       "attemptedAt": "2026-12-31T18:47:51.514Z",
