@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2026-12-31T06:13:20.891Z",
+  "generatedAt": "2026-12-31T15:13:21.825Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -3005,8 +3005,9 @@
     {
       "schoolId": "providence-tn-varsity",
       "source": "zhibo8-listing",
-      "status": "error",
-      "message": "fetch failed"
+      "status": "pending",
+      "message": null,
+      "games": 0
     },
     {
       "schoolId": "providence-tn-varsity",
@@ -3148,8 +3149,8 @@
     "providence-tn-varsity:bfn-2026-c1": {
       "startsAt": "2026-12-29 15:00:00",
       "sourceDate": "2026-12-29",
-      "lastCheckedAt": "2026-12-30T15:13:05.184Z",
-      "attempts": 4
+      "lastCheckedAt": "2026-12-31T15:13:21.825Z",
+      "attempts": 5
     },
     "notre-dame-prep-ny:neprep-9872620": {
       "startsAt": "2026-12-29 19:00:00",
@@ -3198,7 +3199,7 @@
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2026-12-31T06:13:20.891Z",
+      "attemptedAt": "2026-12-31T15:13:21.825Z",
       "status": "ok"
     },
     "veritas-national": {
