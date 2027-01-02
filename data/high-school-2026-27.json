@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "league": "high-school-basketball",
   "season": 2027,
-  "generatedAt": "2027-01-01T22:43:36.356Z",
+  "generatedAt": "2027-01-02T01:59:28.156Z",
   "schools": [
     {
       "schoolId": "bella-vista",
@@ -569,7 +569,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     },
     {
       "schoolId": "wasatch-national",
@@ -1249,27 +1249,11 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     },
     {
       "schoolId": "providence-tn-varsity",
       "games": [
-        {
-          "id": "0e4b53b5fe32444bef5ab4e719e12399",
-          "schoolId": "providence-tn-varsity",
-          "season": 2027,
-          "date": "2026-12-28",
-          "localTime": "16:30",
-          "timeZone": "America/Chicago",
-          "opponent": "Knox Webb",
-          "venue": "neutral",
-          "location": "Battle Ground Academy, Franklin, TN",
-          "state": "post",
-          "sourceUrl": "https://battle-for-nashville.com/boys",
-          "schoolScore": 56,
-          "opponentScore": 66,
-          "players": []
-        },
         {
           "id": "74a06f9faa9f425a73594af65fb97707",
           "schoolId": "providence-tn-varsity",
@@ -1411,6 +1395,22 @@
           "venue": "away",
           "timeZone": "America/Chicago",
           "scheduleStatus": null
+        },
+        {
+          "id": "0e4b53b5fe32444bef5ab4e719e12399",
+          "schoolId": "providence-tn-varsity",
+          "season": 2027,
+          "date": "2026-12-28",
+          "localTime": "16:30",
+          "timeZone": "America/Chicago",
+          "opponent": "Knox Webb",
+          "venue": "neutral",
+          "location": "Battle Ground Academy, Franklin, TN",
+          "state": "post",
+          "sourceUrl": "https://battle-for-nashville.com/boys",
+          "schoolScore": 56,
+          "opponentScore": 66,
+          "players": []
         },
         {
           "id": "bfn-2026-c1",
@@ -1618,7 +1618,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     },
     {
       "schoolId": "veritas-national",
@@ -2092,7 +2092,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     },
     {
       "schoolId": "notre-dame-prep-ny",
@@ -2576,7 +2576,7 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     },
     {
       "schoolId": "palos-verdes-varsity",
@@ -3015,10 +3015,79 @@
         }
       ],
       "mode": "automatic",
-      "fetchedAt": "2027-01-01T18:52:44.584Z"
+      "fetchedAt": "2027-01-02T01:59:28.156Z"
     }
   ],
   "sources": [
+    {
+      "schoolId": "bella-vista",
+      "source": "school-ical",
+      "status": "error",
+      "message": "Bella Vista calendar has no verified current EYBL matchups"
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "google-ical",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "bella-vista-eybl",
+      "status": "warning",
+      "message": "2026-11-12 ESA final score conflict; reviewed result retained",
+      "games": 0
+    },
+    {
+      "schoolId": "bella-vista",
+      "source": "bella-vista-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 17
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 8
+    },
+    {
+      "schoolId": "wasatch-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 14
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "official",
+      "status": "ok",
+      "message": null,
+      "games": 11
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "ballfrog",
+      "status": "ok",
+      "message": "5 exact varsity tipoffs enriched",
+      "games": 0
+    },
     {
       "schoolId": "providence-tn-varsity",
       "source": "organizer",
@@ -3049,6 +3118,170 @@
     },
     {
       "schoolId": "providence-tn-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "hupu-listing",
+      "status": "ok",
+      "message": null,
+      "games": 1
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "media-article",
+      "status": "warning",
+      "reason": "article_parse_failed",
+      "sourceUrl": "https://bbs.hupu.com/645062170.html"
+    },
+    {
+      "schoolId": "providence-tn-varsity",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-11-11 transcription; source availability rechecked",
+      "games": 4
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "maxpreps",
+      "status": "pending",
+      "message": "no individually dated current matchups",
+      "games": 0
+    },
+    {
+      "schoolId": "veritas-national",
+      "source": "nike-eybl",
+      "status": "ok",
+      "message": null,
+      "games": 13
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "neprep",
+      "status": "ok",
+      "message": "exact Elmira prep squad; explicit Finals only",
+      "games": 31
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "verified-media",
+      "status": "pending",
+      "message": "no unambiguous current report",
+      "games": 0
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9159073",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9860994",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "notre-dame-prep-ny",
+      "source": "publication",
+      "status": "warning",
+      "reason": "source_conflict",
+      "gameId": "neprep-9752685",
+      "message": "confirmed final score conflict"
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "verified-seed",
+      "status": "ok",
+      "message": "2026-12-27 reviewed varsity schedule",
+      "games": 26
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "maxpreps",
+      "status": "ok",
+      "message": null,
+      "games": 2
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "zhibo8-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
+      "source": "hupu-listing",
+      "status": "pending",
+      "message": null,
+      "games": 0
+    },
+    {
+      "schoolId": "palos-verdes-varsity",
       "source": "verified-media",
       "status": "pending",
       "message": "no unambiguous current report",
@@ -3056,12 +3289,6 @@
     }
   ],
   "postgameChecks": {
-    "veritas-national:tarkanian-44055276": {
-      "startsAt": "2026-12-18 01:00:00",
-      "sourceDate": "2026-12-17",
-      "lastCheckedAt": "2026-12-25T01:21:13.580Z",
-      "attempts": 8
-    },
     "providence-tn-varsity:450fcb11e2e9b6543226bd8062edf39b": {
       "startsAt": "2026-12-19 01:30:00",
       "sourceDate": "2026-12-18",
@@ -3209,46 +3436,45 @@
   },
   "schoolChecks": {
     "bella-vista": {
-      "attemptedAt": "2027-01-01T18:52:44.584Z",
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
       "status": "ok"
     },
     "wasatch-national": {
-      "attemptedAt": "2027-01-01T18:52:44.584Z",
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
       "status": "ok"
     },
     "providence-tn-varsity": {
-      "attemptedAt": "2027-01-01T22:43:36.356Z",
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
       "status": "ok"
     },
     "veritas-national": {
-      "attemptedAt": "2027-01-01T18:52:44.584Z",
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
       "status": "ok"
     },
     "notre-dame-prep-ny": {
-      "attemptedAt": "2027-01-01T19:13:31.487Z",
-      "status": "ok",
-      "partialSchedule": true
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
+      "status": "ok"
     },
     "palos-verdes-varsity": {
-      "attemptedAt": "2027-01-01T18:52:44.584Z",
+      "attemptedAt": "2027-01-02T01:59:28.156Z",
       "status": "ok"
     }
   },
   "boxReviews": {
     "b98f39fc-9bc2-53a4-a9e4-e3e66f6f242c": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "signature": "aaa6ccfd7045add78a997f3f19f8e76c6287acdc39d66cc9a9cc66d869e98ca1"
     },
     "a08d5d25-2221-5bda-9ff7-d177c500a75a": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "signature": "92f7b741dcfe7cc02eeaace3bd79fcf83660b3453e12c7ceef6aef6975509ec9"
     },
     "ed999139-b148-5f15-adc0-7317ba7c24ba": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "signature": "d3bf3b406ae1a7669922aa393ed06ead7d19aeee6d13a893538ed1cc674361f3"
     },
     "030b66da-2e12-5561-9c94-64b20c9f2b6d": {
-      "day": "2027-01-01",
+      "day": "2027-01-02",
       "signature": "a00d4649085930fee29163eea617f07161cd6c074a5619a7dc68148164fe1487"
     }
   }
